@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Schibsted_Grotesk } from "next/font/google";
+import { Instrument_Serif, Newsreader, IBM_Plex_Mono } from "next/font/google";
 import { site, person } from "@/data/profile";
 import { ScrollFX } from "@/components/ScrollFX";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-  axes: ["wdth"],
-  display: "swap",
-});
-const body = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display", display: "swap" });
+const body = Newsreader({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -29,15 +25,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f6f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#070d10" },
-  ],
+  themeColor: "#f1ead9",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <div className="scroll-progress" aria-hidden="true" />

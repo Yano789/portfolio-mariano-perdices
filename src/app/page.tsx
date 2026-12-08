@@ -24,7 +24,7 @@ function SectionHead({ index, id, title, children }: { index: string; id: string
   return (
     <div className="section-head" data-reveal>
       <div className="section-label">
-        <span className="section-index">{index}</span>
+        <span className="section-index">No. {index}</span>
         <h2 id={id}>
           <span className="mask"><span>{title}</span></span>
         </h2>
@@ -48,43 +48,39 @@ export default function Home() {
   };
 
   const allSkills = skills.flatMap((s) => s.items);
-  const half = Math.ceil(allSkills.length / 2);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <TopBar />
       <main id="main">
-        <section className="hero" data-spotlight>
-          <div className="hero-bg" aria-hidden="true">
-            <span className="blob b1" />
-            <span className="blob b2" />
-            <span className="blob b3" />
-            <span className="hero-grid" />
-            <span className="hero-spot" />
-          </div>
+        <section className="hero">
 
           <div className="wrap hero-inner">
-            <p className="eyebrow">
-              <span className="status">Open to work in {person.location}</span>
-              <span className="eyebrow-sep" aria-hidden="true" />
-              <span>Computer Science and Design, SUTD</span>
-            </p>
+            <div className="masthead" aria-hidden="true">
+              <span>Portfolio</span>
+              <span>Singapore</span>
+              <span>Edition {new Date().getFullYear()}</span>
+            </div>
             <h1 className="hero-title">
-              <SplitText text="Mariano" />
+              <SplitText text="Mariano" />{" "}
               <span className="surname">
                 <SplitText text="Perdices" offset={7} />
               </span>
             </h1>
             <Typed prefix="I build" words={["machine learning models.", "AI apps.", "tools that automate busywork.", "things people enjoy using."]} />
             <div className="hero-meta">
+              <div>
               <p className="hero-intro">
                 Hi, I&rsquo;m <strong>Yano</strong>. {person.intro}
               </p>
+              <p className="status">Open to work in {person.location}</p>
+              </div>
               <div className="hero-side">
-                <div className="avatar-ring">
-                  <Image className="avatar" src={person.avatar} alt="Portrait of Mariano Perdices" width={176} height={176} priority />
-                </div>
+                <figure className="photo">
+                  <Image className="avatar" src={person.avatar} alt="Portrait of Mariano Perdices" width={320} height={320} priority />
+                  <figcaption>Yano, Singapore</figcaption>
+                </figure>
               </div>
             </div>
             <div className="actions hero-actions">
@@ -98,29 +94,25 @@ export default function Home() {
             </div>
           </div>
 
-          <a className="scroll-cue" href="#highlights" aria-label="Scroll to highlights">
-            <span>Scroll</span>
-            <i aria-hidden="true" />
-          </a>
         </section>
 
         <section className="wrap highlights" id="highlights" aria-label="Highlights">
           <div className="bento">
-            <div className="tile tile-now" data-reveal data-spotlight style={{ ["--i" as string]: 0 }}>
+            <div className="tile tile-now" data-reveal style={{ ["--i" as string]: 0 }}>
               <span className="tile-kicker">Currently</span>
               <p className="tile-big">
                 Final year of Computer Science and Design at <strong>SUTD</strong>, graduating in 2027.
               </p>
               <p className="tile-small">Previously at FUJIFILM Business Innovation and Aboitiz Data Innovation.</p>
             </div>
-            <div className="tile tile-clock" data-reveal data-spotlight style={{ ["--i" as string]: 1 }}>
+            <div className="tile tile-clock" data-reveal style={{ ["--i" as string]: 1 }}>
               <span className="tile-kicker">{person.location} time</span>
               <LocalTime timeZone={person.timeZone} />
             </div>
-            <a className="tile tile-cta" href={`mailto:${person.email}`} data-reveal data-spotlight style={{ ["--i" as string]: 2 }}>
+            <a className="tile tile-cta" href={`mailto:${person.email}`} data-reveal style={{ ["--i" as string]: 2 }}>
               <span className="tile-kicker"><span className="status">Available</span></span>
               <span className="tile-cta-text">{person.availability}</span>
-              <span className="tile-arrow" aria-hidden="true">↗</span>
+              <span className="tile-arrow" aria-hidden="true">→</span>
             </a>
             <ul className="stats" data-reveal>
               {stats.map((s, i) => (
@@ -135,8 +127,7 @@ export default function Home() {
         </section>
 
         <div className="skills-band" aria-label="Skills">
-          <Marquee items={allSkills.slice(0, half)} />
-          <Marquee items={allSkills.slice(half)} reverse />
+          <Marquee items={allSkills} />
         </div>
 
         <section className="wrap section" id="work" aria-labelledby="work-title">
@@ -150,7 +141,7 @@ export default function Home() {
                   <b>{job.start} to {job.end}</b>
                   {job.kind}, {job.place}
                 </div>
-                <div className="job-card" data-spotlight>
+                <div className="job-card">
                   <h3>{job.role}</h3>
                   <div className="org">{job.org}</div>
                   <ul>
@@ -179,15 +170,14 @@ export default function Home() {
                     key={p.slug}
                     href={`/work/${p.slug}`}
                     className="project"
-                    data-tilt
                     data-reveal
-                    style={{ ["--i" as string]: i, ["--hue" as string]: (i * 13) % 40 }}
+                    style={{ ["--i" as string]: i }}
                   >
                     <div className={`shot${p.cover ? "" : " art"}`}>
                       {p.cover ? (
                         <Image src={p.cover} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
                       ) : (
-                        <span className="art-mono" aria-hidden="true">{p.title.charAt(0)}</span>
+                        <span className="art-mono" aria-hidden="true">{p.title}</span>
                       )}
                       <span className="shot-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     </div>
@@ -203,7 +193,6 @@ export default function Home() {
                       </ul>
                       <span className="project-cta" aria-hidden="true">Read the case study →</span>
                     </div>
-                    <span className="glare" aria-hidden="true" />
                   </Link>
                 ))}
               </div>

@@ -10,8 +10,6 @@ import { useEffect } from "react";
  * - [data-count]      counts up from 0 to its value when revealed.
  * - [data-progress]   gets `--p` (0 to 1) as it travels through the viewport.
  * - [data-hscroll]    pins its child and scrolls the track sideways (desktop only).
- * - [data-tilt]       tilts towards the pointer and moves a glare highlight.
- * - [data-spotlight]  gets `--mx` / `--my` so a glow can follow the pointer.
  * - nav a[href^="/#"] gets aria-current while its section is on screen.
  *
  * The root also gets `--sy` (scroll in px), `--scroll` (page progress 0 to 1) and
@@ -165,85 +163,14 @@ export function ScrollFX() {
     running = true;
     frame();
 
-    // ---------- Pointer: tilt + spotlight ----------
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const onMove = (ev: PointerEvent) => {
-      const t = ev.target as Element | null;
-      const spot = t?.closest<HTMLElement>("[data-spotlight]");
-      if (spot) {
-        const r = spot.getBoundingClientRect();
-        spot.style.setProperty("--mx", `${ev.clientX - r.left}px`);
-        spot.style.setProperty("--my", `${ev.clientY - r.top}px`);
-      }
-      const card = t?.closest<HTMLElement>("[data-tilt]");
-      if (card) {
-        const r = card.getBoundingClientRect();
-        const x = (ev.clientX - r.left) / r.width;
-        const y = (ev.clientY - r.top) / r.height;
-        card.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${((x - 0.5) * 10).toFixed(2)}deg`);
-        card.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-        card.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
-      }
-    };
-    const onLeave = (ev: PointerEvent) => {
-      const card = (ev.target as Element | null)?.closest?.<HTMLElement>("[data-tilt]");
-      if (card && !card.contains(ev.relatedTarget as Node)) {
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-      }
-    };
-    // ---------- Cursor follower: a soft ring that trails the pointer and grows over links ----------
-    let cursor: HTMLDivElement | null = null;
-    let cx = -100, cy = -100, tx = -100, ty = -100, craf = 0, cmoving = false;
-    const cursorFrame = () => {
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
-      cursor!.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) craf = requestAnimationFrame(cursorFrame);
-      else cmoving = false;
-    };
-    const onCursor = (ev: PointerEvent) => {
-      if (!cursor) return;
-      tx = ev.clientX;
-      ty = ev.clientY;
-      const t = ev.target as Element | null;
-      cursor.classList.toggle("is-link", !!t?.closest("a, button"));
-      cursor.classList.toggle("is-card", !!t?.closest("[data-tilt]"));
-      cursor.classList.add("is-on");
-      if (!cmoving) {
-        cmoving = true;
-        craf = requestAnimationFrame(cursorFrame);
-      }
-    };
-    const hideCursor = () => cursor?.classList.remove("is-on");
-
-    if (fine) {
-      document.addEventListener("pointermove", onMove, { passive: true });
-      document.addEventListener("pointerout", onLeave, { passive: true });
-      cursor = document.createElement("div");
-      cursor.className = "cursor";
-      cursor.setAttribute("aria-hidden", "true");
-      cursor.innerHTML = "<span>View</span>";
-      document.body.appendChild(cursor);
-      document.addEventListener("pointermove", onCursor, { passive: true });
-      document.documentElement.addEventListener("pointerleave", hideCursor);
-    }
-
     return () => {
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(craf);
-      cursor?.remove();
-      document.removeEventListener("pointermove", onCursor);
-      document.documentElement.removeEventListener("pointerleave", hideCursor);
       revealIO.disconnect();
       navIO.disconnect();
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", onResize);
       desktop.removeEventListener("change", onResize);
-      document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerout", onLeave);
     };
   }, []);
 

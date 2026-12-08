@@ -3,8 +3,7 @@ import { Marquee } from "@/components/Marquee";
 
 export function Contact() {
   return (
-    <footer className="contact" id="contact" data-spotlight>
-      <div className="contact-glow" aria-hidden="true" />
+    <footer className="contact" id="contact">
       <Marquee className="contact-marquee" items={["Let’s build something", "Open to work", "Singapore and remote"]} />
       <div className="wrap" data-progress>
         <h2 className="contact-title">
@@ -13,7 +12,7 @@ export function Contact() {
         <div data-reveal className="reveal">
           <p>{person.availability} Email is the quickest way to reach me, or you can book a 30-minute call.</p>
           <div className="actions">
-            <a className="btn primary magnetic" href={`mailto:${person.email}`}>
+            <a className="btn primary" href={`mailto:${person.email}`}>
               Email me <span aria-hidden="true">→</span>
             </a>
             <a className="btn ghost" href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
