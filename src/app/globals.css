@@ -2,22 +2,22 @@
    Tokens
    ========================================================= */
 :root {
-  --paper: #f4f5f1;
+  --paper: #f2f6f4;
   --paper-raised: #ffffff;
   --glass: rgb(255 255 255 / 0.62);
   --ink: #11141c;
   --ink-soft: #4a5060;
   --ink-faint: #868c98;
   --rule: #dfe2dc;
-  --teal: #0e6b66;
-  --teal-soft: #d3e8e4;
-  --marigold: #d8920c;
-  --violet: #6d5ce8;
+  --teal: #0f7a50;
+  --teal-soft: #d2ece0;
+  --marigold: #0284c7;
+  --violet: #2563eb;
   --lead: #9aa3b0;
-  --focus: #0e6b66;
-  --glow-a: rgb(14 107 102 / 0.22);
-  --glow-b: rgb(216 146 12 / 0.2);
-  --glow-c: rgb(109 92 232 / 0.18);
+  --focus: #0f7a50;
+  --glow-a: rgb(16 185 129 / 0.22);
+  --glow-b: rgb(14 165 233 / 0.18);
+  --glow-c: rgb(37 99 235 / 0.18);
   --shadow: 0 1px 2px rgb(17 20 28 / 0.04), 0 12px 32px -12px rgb(17 20 28 / 0.18);
 
   --display: var(--font-display), "Segoe UI", system-ui, sans-serif;
@@ -42,22 +42,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0a0d13;
-    --paper-raised: #11161f;
+    --paper: #070d10;
+    --paper-raised: #0e171b;
     --glass: rgb(14 18 26 / 0.6);
     --ink: #eef0ea;
     --ink-soft: #aab1bd;
     --ink-faint: #6f7785;
     --rule: #222937;
-    --teal: #5fd1c2;
-    --teal-soft: #12302e;
-    --marigold: #f5b942;
-    --violet: #8b7cf6;
+    --teal: #34d399;
+    --teal-soft: #0f2e24;
+    --marigold: #38bdf8;
+    --violet: #4f7cff;
     --lead: #5d6676;
-    --focus: #5fd1c2;
-    --glow-a: rgb(95 209 194 / 0.2);
-    --glow-b: rgb(245 185 66 / 0.13);
-    --glow-c: rgb(139 124 246 / 0.22);
+    --focus: #34d399;
+    --glow-a: rgb(52 211 153 / 0.2);
+    --glow-b: rgb(56 189 248 / 0.15);
+    --glow-c: rgb(79 124 255 / 0.22);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 48px -16px rgb(0 0 0 / 0.6);
     color-scheme: dark;
   }
@@ -181,7 +181,7 @@ ol {
   z-index: 60;
   transform-origin: 0 50%;
   transform: scaleX(var(--scroll));
-  background: linear-gradient(90deg, var(--teal), var(--violet), var(--marigold));
+  background: linear-gradient(90deg, var(--teal), var(--marigold), var(--violet));
 }
 
 /* =========================================================
@@ -298,7 +298,7 @@ ol {
   width: 2.1rem;
   height: 2.1rem;
   border-radius: 50%;
-  background: conic-gradient(from 180deg, var(--teal), var(--violet), var(--marigold), var(--teal));
+  background: conic-gradient(from 180deg, var(--teal), var(--marigold), var(--violet), var(--teal));
   color: #fff;
   font-size: 0.95rem;
   transition: transform 0.6s var(--ease-out);
@@ -507,7 +507,7 @@ ol {
   padding-bottom: 0.06em;
 }
 .hero-title .surname .ch {
-  background: linear-gradient(100deg, var(--teal) 0%, var(--violet) 45%, var(--marigold) 90%);
+  background: linear-gradient(100deg, var(--teal) 0%, var(--marigold) 45%, var(--violet) 90%);
   background-size: 300% 100%;
   background-position: calc(var(--i) * 6%) 0;
   -webkit-background-clip: text;
@@ -576,7 +576,7 @@ ol {
 .avatar-ring {
   padding: 4px;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--teal), var(--violet), var(--marigold), var(--teal));
+  background: conic-gradient(from 0deg, var(--teal), var(--marigold), var(--violet), var(--teal));
   animation: spin 10s linear infinite;
 }
 .avatar {
@@ -762,7 +762,7 @@ ol {
 }
 @media (prefers-color-scheme: dark) {
   .bar.study {
-    color: #06201d;
+    color: #04221a;
   }
 }
 .bar.lead {
@@ -1013,7 +1013,7 @@ ol {
   background: var(--rule);
 }
 .jobs::after {
-  background: linear-gradient(var(--teal), var(--violet), var(--marigold));
+  background: linear-gradient(var(--teal), var(--marigold), var(--violet));
   transform-origin: top;
   transform: scaleY(clamp(0, calc(var(--p, 1) * 1.6 - 0.25), 1));
 }
@@ -1152,7 +1152,7 @@ ol {
 .hscroll-bar {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--teal), var(--violet), var(--marigold));
+  background: linear-gradient(90deg, var(--teal), var(--marigold), var(--violet));
   transform-origin: 0 50%;
   transform: scaleX(var(--hp, 0));
 }
@@ -1220,9 +1220,9 @@ ol {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 20% 20%, hsl(calc(170 + var(--hue)) 60% 55% / 0.85), transparent 55%),
-    radial-gradient(circle at 80% 30%, hsl(calc(250 + var(--hue)) 70% 65% / 0.8), transparent 55%),
-    radial-gradient(circle at 50% 90%, hsl(calc(40 + var(--hue)) 85% 60% / 0.8), transparent 60%),
+    radial-gradient(circle at 20% 20%, hsl(calc(150 + var(--hue)) 65% 50% / 0.85), transparent 55%),
+    radial-gradient(circle at 80% 30%, hsl(calc(220 + var(--hue)) 80% 60% / 0.8), transparent 55%),
+    radial-gradient(circle at 50% 90%, hsl(calc(190 + var(--hue)) 85% 55% / 0.8), transparent 60%),
     var(--ink);
   background-size: 160% 160%;
   animation: art 14s ease-in-out infinite alternate;
@@ -1381,9 +1381,9 @@ ol {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(600px circle at var(--mx, 70%) var(--my, 40%), rgb(95 209 194 / 0.18), transparent 60%),
-    radial-gradient(50% 60% at 10% 100%, rgb(139 124 246 / 0.25), transparent 70%),
-    radial-gradient(40% 50% at 90% 0%, rgb(245 185 66 / 0.14), transparent 70%);
+    radial-gradient(600px circle at var(--mx, 70%) var(--my, 40%), rgb(52 211 153 / 0.18), transparent 60%),
+    radial-gradient(50% 60% at 10% 100%, rgb(79 124 255 / 0.25), transparent 70%),
+    radial-gradient(40% 50% at 90% 0%, rgb(56 189 248 / 0.16), transparent 70%);
 }
 .contact-marquee {
   padding: 1.25rem 0;
@@ -1411,7 +1411,7 @@ ol {
 }
 .contact-title em {
   font-style: normal;
-  background: linear-gradient(100deg, #5fd1c2, #8b7cf6 50%, #f5b942);
+  background: linear-gradient(100deg, #34d399, #38bdf8 50%, #4f7cff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1431,8 +1431,8 @@ ol {
   color: #07090d;
 }
 .contact .btn.primary:hover {
-  background: #f5b942;
-  border-color: #f5b942;
+  background: #34d399;
+  border-color: #34d399;
   color: #07090d;
 }
 .contact .btn.ghost:hover {

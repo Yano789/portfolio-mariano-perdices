@@ -160,7 +160,7 @@ export default function Home() {
                     className="project"
                     data-tilt
                     data-reveal
-                    style={{ ["--i" as string]: i, ["--hue" as string]: (i * 47) % 360 }}
+                    style={{ ["--i" as string]: i, ["--hue" as string]: (i * 13) % 40 }}
                   >
                     <div className={`shot${p.cover ? "" : " art"}`}>
                       {p.cover ? (
