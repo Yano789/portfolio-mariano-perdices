@@ -5,6 +5,8 @@ import { Contact } from "@/components/Contact";
 import { Timeline } from "@/components/Timeline";
 import { Marquee } from "@/components/Marquee";
 import { SplitText } from "@/components/SplitText";
+import { LocalTime } from "@/components/LocalTime";
+import { Typed } from "@/components/Typed";
 import { person, experience, leadership, education, honors, certifications, skills, site } from "@/data/profile";
 import { projects } from "@/data/projects";
 
@@ -74,6 +76,7 @@ export default function Home() {
                 <SplitText text="Perdices" offset={7} />
               </span>
             </h1>
+            <Typed prefix="I build" words={["machine learning models.", "AI apps.", "tools that automate busywork.", "things people enjoy using."]} />
             <div className="hero-meta">
               <p className="hero-intro">
                 Hi, I&rsquo;m <strong>Yano</strong>. {person.intro}
@@ -102,14 +105,32 @@ export default function Home() {
         </section>
 
         <section className="wrap highlights" id="highlights" aria-label="Highlights">
-          <ul className="stats" data-reveal>
-            {stats.map((s, i) => (
-              <li key={s.label} style={{ ["--i" as string]: i }}>
-                <span className="stat-num" data-count={s.value}>{s.value}</span>
-                <span className="stat-label">{s.label}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="bento">
+            <div className="tile tile-now" data-reveal data-spotlight style={{ ["--i" as string]: 0 }}>
+              <span className="tile-kicker">Currently</span>
+              <p className="tile-big">
+                Final year of Computer Science and Design at <strong>SUTD</strong>, graduating in 2027.
+              </p>
+              <p className="tile-small">Previously at FUJIFILM Business Innovation and Aboitiz Data Innovation.</p>
+            </div>
+            <div className="tile tile-clock" data-reveal data-spotlight style={{ ["--i" as string]: 1 }}>
+              <span className="tile-kicker">{person.location} time</span>
+              <LocalTime timeZone={person.timeZone} />
+            </div>
+            <a className="tile tile-cta" href={`mailto:${person.email}`} data-reveal data-spotlight style={{ ["--i" as string]: 2 }}>
+              <span className="tile-kicker"><span className="status">Available</span></span>
+              <span className="tile-cta-text">{person.availability}</span>
+              <span className="tile-arrow" aria-hidden="true">↗</span>
+            </a>
+            <ul className="stats" data-reveal>
+              {stats.map((s, i) => (
+                <li key={s.label} className="tile" style={{ ["--i" as string]: i }}>
+                  <span className="stat-num" data-count={s.value}>{s.value}</span>
+                  <span className="stat-label">{s.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <Timeline />
         </section>
 

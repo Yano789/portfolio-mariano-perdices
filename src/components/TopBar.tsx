@@ -6,7 +6,7 @@ export function TopBar() {
       <div className="wrap topbar">
         <Link className="home" href="/">
           <span className="home-mark" aria-hidden="true">Y</span>
-          Yano
+          <span>yano<span className="home-caret" aria-hidden="true">_</span></span>
         </Link>
         <nav aria-label="Sections">
           <Link href="/#work">Work</Link>

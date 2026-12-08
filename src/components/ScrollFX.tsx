@@ -193,13 +193,49 @@ export function ScrollFX() {
         card.style.setProperty("--ry", "0deg");
       }
     };
+    // ---------- Cursor follower: a soft ring that trails the pointer and grows over links ----------
+    let cursor: HTMLDivElement | null = null;
+    let cx = -100, cy = -100, tx = -100, ty = -100, craf = 0, cmoving = false;
+    const cursorFrame = () => {
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      cursor!.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) craf = requestAnimationFrame(cursorFrame);
+      else cmoving = false;
+    };
+    const onCursor = (ev: PointerEvent) => {
+      if (!cursor) return;
+      tx = ev.clientX;
+      ty = ev.clientY;
+      const t = ev.target as Element | null;
+      cursor.classList.toggle("is-link", !!t?.closest("a, button"));
+      cursor.classList.toggle("is-card", !!t?.closest("[data-tilt]"));
+      cursor.classList.add("is-on");
+      if (!cmoving) {
+        cmoving = true;
+        craf = requestAnimationFrame(cursorFrame);
+      }
+    };
+    const hideCursor = () => cursor?.classList.remove("is-on");
+
     if (fine) {
       document.addEventListener("pointermove", onMove, { passive: true });
       document.addEventListener("pointerout", onLeave, { passive: true });
+      cursor = document.createElement("div");
+      cursor.className = "cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      cursor.innerHTML = "<span>View</span>";
+      document.body.appendChild(cursor);
+      document.addEventListener("pointermove", onCursor, { passive: true });
+      document.documentElement.addEventListener("pointerleave", hideCursor);
     }
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(craf);
+      cursor?.remove();
+      document.removeEventListener("pointermove", onCursor);
+      document.documentElement.removeEventListener("pointerleave", hideCursor);
       revealIO.disconnect();
       navIO.disconnect();
       window.removeEventListener("scroll", kick);
