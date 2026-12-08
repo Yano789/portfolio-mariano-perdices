@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Newsreader, IBM_Plex_Mono } from "next/font/google";
+import { Playfair_Display, Newsreader, IBM_Plex_Mono, UnifrakturMaguntia } from "next/font/google";
 import { site, person } from "@/data/profile";
 import { ScrollFX } from "@/components/ScrollFX";
 import "./globals.css";
 
-const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display", display: "swap" });
+const display = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
+const flag = UnifrakturMaguntia({ subsets: ["latin"], weight: "400", variable: "--font-flag", display: "swap" });
 const body = Newsreader({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
@@ -30,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${flag.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <div className="scroll-progress" aria-hidden="true" />

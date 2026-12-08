@@ -1,31 +1,35 @@
 import { person } from "@/data/profile";
-import { Marquee } from "@/components/Marquee";
 
 export function Contact() {
   return (
     <footer className="contact" id="contact">
-      <Marquee className="contact-marquee" items={["Let’s build something", "Open to work", "Singapore and remote"]} />
-      <div className="wrap" data-progress>
-        <h2 className="contact-title">
-          Let&rsquo;s work on something <em>together.</em>
-        </h2>
-        <div data-reveal className="reveal">
-          <p>{person.availability} Email is the quickest way to reach me, or you can book a 30-minute call.</p>
-          <div className="actions">
-            <a className="btn primary" href={`mailto:${person.email}`}>
-              Email me <span aria-hidden="true">→</span>
-            </a>
-            <a className="btn ghost" href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
+      <div className="wrap">
+        <div className="advert" data-progress>
+          <p className="advert-label">Advertisement</p>
+          <div className="advert-box" data-reveal>
+            <p className="advert-kicker">Situations wanted</p>
+            <h2 className="contact-title">
+              Let&rsquo;s work on something <em>together.</em>
+            </h2>
+            <p className="advert-rule" aria-hidden="true">✦ ✦ ✦</p>
+            <p>{person.availability} Email is the quickest way to reach me, or you can book a 30-minute call.</p>
+            <div className="actions">
+              <a className="btn primary" href={`mailto:${person.email}`}>
+                Email me <span aria-hidden="true">→</span>
+              </a>
+              <a className="btn ghost" href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
+            </div>
+            <p className="advert-small">Apply in confidence. Replies within a day or two.</p>
           </div>
         </div>
         <div className="footer">
-          <span>© {new Date().getFullYear()} {person.name}</span>
+          <span>Printed and published in {person.location} by {person.name}. © {new Date().getFullYear()}</span>
           <nav aria-label="Profiles">
             {person.links.map((l) => (
               <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
             ))}
           </nav>
-          <a href="#main" className="to-top">Back to top ↑</a>
+          <a href="#main" className="to-top">Back to front page ↑</a>
         </div>
       </div>
     </footer>

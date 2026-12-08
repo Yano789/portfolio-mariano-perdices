@@ -1,18 +1,15 @@
 import Link from "next/link";
 
-export function TopBar() {
+export function TopBar({ front = false }: { front?: boolean }) {
   return (
-    <header className="topbar-shell">
+    <header className={`topbar-shell${front ? " front" : ""}`}>
       <div className="wrap topbar">
-        <Link className="home" href="/">
-          <span className="home-mark" aria-hidden="true">Y</span>
-          <span>Mariano Perdices</span>
-        </Link>
+        <Link className="home" href="/">The Yano Chronicle</Link>
         <nav aria-label="Sections">
-          <Link href="/#work">Work</Link>
-          <Link href="/#projects">Projects</Link>
-          <Link href="/#about">About</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/#work"><span className="sec">B</span>Work</Link>
+          <Link href="/#projects"><span className="sec">C</span>Features</Link>
+          <Link href="/#about"><span className="sec">D</span>Notices</Link>
+          <Link href="/#contact"><span className="sec">E</span>Contact</Link>
         </nav>
       </div>
     </header>

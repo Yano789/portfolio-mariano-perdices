@@ -4,8 +4,8 @@ import { TopBar } from "@/components/TopBar";
 import { Contact } from "@/components/Contact";
 import { Timeline } from "@/components/Timeline";
 import { Marquee } from "@/components/Marquee";
-import { SplitText } from "@/components/SplitText";
 import { LocalTime } from "@/components/LocalTime";
+import { NewsDate } from "@/components/NewsDate";
 import { Typed } from "@/components/Typed";
 import { person, experience, leadership, education, honors, certifications, skills, site } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -20,15 +20,17 @@ const stats = [
   { value: COUNTRIES_STUDIED, label: "Countries studied in" },
 ];
 
-function SectionHead({ index, id, title, children }: { index: string; id: string; title: string; children: React.ReactNode }) {
+/** A newspaper section front: "Section B" label, big title, and a standfirst. */
+function SectionFront({ letter, name, id, title, children }: { letter: string; name: string; id: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="section-head" data-reveal>
-      <div className="section-label">
-        <span className="section-index">No. {index}</span>
-        <h2 id={id}>
-          <span className="mask"><span>{title}</span></span>
-        </h2>
+    <div className="section-front" data-reveal>
+      <div className="section-tab">
+        <span>Section {letter}</span>
+        <span>{name}</span>
       </div>
+      <h2 id={id}>
+        <span className="mask"><span>{title}</span></span>
+      </h2>
       <p>{children}</p>
     </div>
   );
@@ -48,219 +50,237 @@ export default function Home() {
   };
 
   const allSkills = skills.flatMap((s) => s.items);
+  const [lead, ...features] = projects;
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <TopBar />
-      <main id="main">
-        <section className="hero">
+      <TopBar front />
 
-          <div className="wrap hero-inner">
-            <div className="masthead" aria-hidden="true">
-              <span>Portfolio</span>
-              <span>Singapore</span>
-              <span>Edition {new Date().getFullYear()}</span>
-            </div>
-            <h1 className="hero-title">
-              <SplitText text="Mariano" />{" "}
-              <span className="surname">
-                <SplitText text="Perdices" offset={7} />
-              </span>
-            </h1>
-            <Typed prefix="I build" words={["machine learning models.", "AI apps.", "tools that automate busywork.", "things people enjoy using."]} />
-            <div className="hero-meta">
-              <div>
-              <p className="hero-intro">
+      {/* ---------- Nameplate ---------- */}
+      <header className="wrap nameplate">
+        <div className="ear">
+          <span className="ear-title">Singapore time</span>
+          <LocalTime timeZone={person.timeZone} />
+        </div>
+        <div className="flag-wrap">
+          <p className="flag-motto">All the work that&rsquo;s fit to print</p>
+          <p className="flag">The Yano Chronicle</p>
+        </div>
+        <a className="ear ear-right" href={`mailto:${person.email}`}>
+          <span className="ear-title">Now hiring?</span>
+          <span className="ear-body">{person.availability}</span>
+        </a>
+      </header>
+      <div className="wrap">
+        <div className="dateline">
+          <span>Vol. {new Date().getFullYear()}</span>
+          <NewsDate timeZone={person.timeZone} />
+          <span>{person.location} edition</span>
+          <span>Price: one email</span>
+        </div>
+      </div>
+
+      <main id="main">
+        {/* ---------- Front page lead story ---------- */}
+        <article className="wrap front-page" aria-labelledby="lead-title">
+          <p className="kicker">Front page · Profile</p>
+          <h1 id="lead-title" className="headline">
+            <span className="hl-line">Mariano Perdices</span>{" "}
+            <span className="hl-line">builds where data, software <em>and design</em> meet</span>
+          </h1>
+          <p className="deck">
+            The {person.headline} studies Computer Science and Design at SUTD, ships AI apps and machine learning models, and is open to
+            roles in {person.location}.
+          </p>
+          <div className="byline">
+            <span>By <strong>Yano</strong>, staff writer</span>
+            <Typed prefix="Latest wire: I build" words={["machine learning models.", "AI apps.", "tools that automate busywork.", "things people enjoy using."]} />
+          </div>
+
+          <div className="front-grid">
+            <div className="story columns-3">
+              <p className="dropcap">
                 Hi, I&rsquo;m <strong>Yano</strong>. {person.intro}
               </p>
-              <p className="status">Open to work in {person.location}</p>
-              </div>
-              <div className="hero-side">
-                <figure className="photo">
-                  <Image className="avatar" src={person.avatar} alt="Portrait of Mariano Perdices" width={320} height={320} priority />
-                  <figcaption>Yano, Singapore</figcaption>
-                </figure>
-              </div>
-            </div>
-            <div className="actions hero-actions">
-              <a className="btn primary" href={`mailto:${person.email}`}>
-                Email me <span aria-hidden="true">→</span>
-              </a>
-              <a className="btn ghost" href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
-              {person.links.map((l) => (
-                <a key={l.href} className="btn ghost" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
-              ))}
-            </div>
-          </div>
-
-        </section>
-
-        <section className="wrap highlights" id="highlights" aria-label="Highlights">
-          <div className="bento">
-            <div className="tile tile-now" data-reveal style={{ ["--i" as string]: 0 }}>
-              <span className="tile-kicker">Currently</span>
-              <p className="tile-big">
-                Final year of Computer Science and Design at <strong>SUTD</strong>, graduating in 2027.
+              <p>
+                I grew up in Cebu in the Philippines and came to Singapore as an ASEAN Scholar. Along the way I&rsquo;ve studied at UC
+                Berkeley, done an exchange at IE University, competed in the CFA Research Challenge, and earned an AI product certificate
+                from MIT.
               </p>
-              <p className="tile-small">Previously at FUJIFILM Business Innovation and Aboitiz Data Innovation.</p>
+              <p>
+                Most recently I was a Digital Transformation intern at FUJIFILM Business Innovation, building internal apps and
+                automating workflows, after an internship at Aboitiz Data Innovation turning PDFs into a partner database.
+              </p>
+              <p className="pull">&ldquo;Tools that take repetitive work off people&rsquo;s plates.&rdquo;</p>
+              <p>
+                I&rsquo;m in the final stretch of my degree and graduate in 2027. {person.availability} Email is the quickest way to
+                reach me, or book a 30-minute call.
+              </p>
+              <p className="story-links">
+                <a href={`mailto:${person.email}`}>Write to the editor</a>
+                <a href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
+                {person.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+                ))}
+              </p>
             </div>
-            <div className="tile tile-clock" data-reveal style={{ ["--i" as string]: 1 }}>
-              <span className="tile-kicker">{person.location} time</span>
-              <LocalTime timeZone={person.timeZone} />
-            </div>
-            <a className="tile tile-cta" href={`mailto:${person.email}`} data-reveal style={{ ["--i" as string]: 2 }}>
-              <span className="tile-kicker"><span className="status">Available</span></span>
-              <span className="tile-cta-text">{person.availability}</span>
-              <span className="tile-arrow" aria-hidden="true">→</span>
-            </a>
-            <ul className="stats" data-reveal>
-              {stats.map((s, i) => (
-                <li key={s.label} className="tile" style={{ ["--i" as string]: i }}>
-                  <span className="stat-num" data-count={s.value}>{s.value}</span>
-                  <span className="stat-label">{s.label}</span>
-                </li>
-              ))}
-            </ul>
+
+            <aside className="front-side">
+              <figure className="plate">
+                <div className="halftone">
+                  <Image className="avatar" src={person.avatar} alt="Portrait of Mariano Perdices" width={480} height={480} priority />
+                </div>
+                <figcaption>
+                  <strong>Fig. 1.</strong> Mariano &ldquo;Yano&rdquo; Perdices, photographed in {person.location}.
+                </figcaption>
+              </figure>
+              <div className="brief" data-reveal>
+                <h2 className="brief-title">In brief</h2>
+                <ul className="stats">
+                  {stats.map((s, i) => (
+                    <li key={s.label} style={{ ["--i" as string]: i }}>
+                      <span className="stat-num" data-count={s.value}>{s.value}</span>
+                      <span className="stat-label">{s.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
           </div>
+        </article>
+
+        {/* ---------- Chronology ---------- */}
+        <section className="wrap chronology" id="highlights" aria-label="Timeline">
           <Timeline />
         </section>
 
-        <div className="skills-band" aria-label="Skills">
+        <div className="wire" aria-label="Skills">
+          <span className="wire-label">Skills wire</span>
           <Marquee items={allSkills} />
         </div>
 
+        {/* ---------- Section B: Work ---------- */}
         <section className="wrap section" id="work" aria-labelledby="work-title">
-          <SectionHead index="01" id="work-title" title="Work">
+          <SectionFront letter="B" name="Work" id="work-title" title="The Work Report">
             Two internships so far: one turning documents into data, one turning manual processes into apps.
-          </SectionHead>
-          <ol className="jobs" data-progress>
-            {experience.map((job) => (
-              <li className="job" key={job.org} data-reveal>
-                <div className="job-when">
-                  <b>{job.start} to {job.end}</b>
-                  {job.kind}, {job.place}
+          </SectionFront>
+          <div className="jobs">
+            {experience.map((job, i) => (
+              <article className="job" key={job.org} data-reveal style={{ ["--i" as string]: i }}>
+                <p className="kicker">
+                  {job.start} to {job.end} · {job.place}
+                </p>
+                <h3>
+                  {job.role}, <em>{job.org}</em>
+                </h3>
+                <div className="job-body">
+                  {job.points.map((p, k) => (
+                    <p key={p} className={k === 0 ? "dropcap small" : undefined}>{p}</p>
+                  ))}
                 </div>
-                <div className="job-card">
-                  <h3>{job.role}</h3>
-                  <div className="org">{job.org}</div>
-                  <ul>
-                    {job.points.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
-                  <ul className="chips" aria-label="Skills used">
-                    {job.skills.map((s) => <li key={s}>{s}</li>)}
-                  </ul>
-                </div>
-              </li>
+                <p className="filed">Filed under: {job.skills.join(", ")}</p>
+              </article>
             ))}
-          </ol>
+          </div>
         </section>
 
-        <section className="section projects-section" id="projects" aria-labelledby="projects-title">
-          <div className="wrap">
-            <SectionHead index="02" id="projects-title" title="Projects">
-              Hackathon builds, coursework, and things I made because I wanted them to exist.
-            </SectionHead>
-          </div>
-          <div className="hscroll" data-hscroll>
-            <div className="hscroll-pin">
-              <div className="hscroll-track" data-track>
-                {projects.map((p, i) => (
-                  <Link
-                    key={p.slug}
-                    href={`/work/${p.slug}`}
-                    className="project"
-                    data-reveal
-                    style={{ ["--i" as string]: i }}
-                  >
-                    <div className={`shot${p.cover ? "" : " art"}`}>
-                      {p.cover ? (
-                        <Image src={p.cover} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
-                      ) : (
-                        <span className="art-mono" aria-hidden="true">{p.title}</span>
-                      )}
-                      <span className="shot-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                    </div>
-                    <div className="body">
-                      <div className="top">
-                        <span>{p.myRole}</span>
-                        <span>{p.year}</span>
-                      </div>
-                      <h3>{p.title}</h3>
-                      <p>{p.summary}</p>
-                      <ul className="chips">
-                        {p.tags.map((t) => <li key={t}>{t}</li>)}
-                      </ul>
-                      <span className="project-cta" aria-hidden="true">Read the case study →</span>
-                    </div>
-                  </Link>
-                ))}
+        {/* ---------- Section C: Projects ---------- */}
+        <section className="wrap section" id="projects" aria-labelledby="projects-title">
+          <SectionFront letter="C" name="Features" id="projects-title" title="Features">
+            Hackathon builds, coursework, and things I made because I wanted them to exist.
+          </SectionFront>
+
+          <Link href={`/work/${lead.slug}`} className="feature-lead" data-reveal>
+            {lead.cover && (
+              <div className="halftone feature-img">
+                <Image src={lead.cover} alt="" fill sizes="(max-width: 900px) 100vw, 700px" />
               </div>
-              <div className="hscroll-meter" aria-hidden="true">
-                <span className="hscroll-bar" />
-              </div>
+            )}
+            <div>
+              <p className="kicker">{lead.myRole} · {lead.year}</p>
+              <h3>{lead.title}</h3>
+              <p className="dropcap small">{lead.summary}</p>
+              <p className="filed">Filed under: {lead.tags.join(", ")}</p>
+              <span className="continued">Continued on page C2 →</span>
             </div>
+          </Link>
+
+          <div className="features">
+            {features.map((p, i) => (
+              <Link key={p.slug} href={`/work/${p.slug}`} className="feature" data-reveal style={{ ["--i" as string]: i % 3 }}>
+                {p.cover ? (
+                  <div className="halftone feature-img">
+                    <Image src={p.cover} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px" />
+                  </div>
+                ) : (
+                  <div className="feature-rule" aria-hidden="true">❦</div>
+                )}
+                <p className="kicker">{p.myRole} · {p.year}</p>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <span className="continued">Continued on page C{i + 3} →</span>
+              </Link>
+            ))}
           </div>
         </section>
 
+        {/* ---------- Section D: Notices (about) ---------- */}
         <section className="wrap section" id="about" aria-labelledby="about-title">
-          <SectionHead index="03" id="about-title" title="About">
-            I grew up in Cebu in the Philippines and came to Singapore as an ASEAN Scholar. Along the way I&rsquo;ve
-            studied at UC Berkeley, done an exchange at IE University, competed in the CFA Research Challenge, and earned an AI product
-            certificate from MIT.
-          </SectionHead>
-          <div className="columns">
-            <div data-reveal className="col" style={{ ["--i" as string]: 0 }}>
+          <SectionFront letter="D" name="Notices" id="about-title" title="Notices & Classifieds">
+            Schooling, honours, skills and the clubs that kept me busy, in small print.
+          </SectionFront>
+          <div className="classifieds">
+            <div className="ad" data-reveal style={{ ["--i" as string]: 0 }}>
               <h3>Education</h3>
               <ul className="list">
                 {education.map((e) => (
                   <li key={e.school}>
                     <span className="t">{e.school}</span>
-                    <span className="y">{e.when}</span>
-                    <span className="s">{e.detail}</span>
+                    <span className="s">{e.detail}. {e.when}.</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div data-reveal className="col" style={{ ["--i" as string]: 1 }}>
-              <h3>Recognition</h3>
+            <div className="ad" data-reveal style={{ ["--i" as string]: 1 }}>
+              <h3>Honours</h3>
               <ul className="list">
                 {honors.map((h) => (
                   <li key={h.title}>
                     <span className="t">{h.title}</span>
-                    <span className="y">{h.year}</span>
-                    <span className="s">{h.by}</span>
+                    <span className="s">{h.by}, {h.year}.</span>
                   </li>
                 ))}
               </ul>
-              <h3 className="sub">Certifications</h3>
+              <h3 className="sub">Certified</h3>
               <ul className="list">
                 {certifications.map((c) => (
                   <li key={c.title}>
                     <span className="t">{c.title}</span>
-                    <span className="y">{c.year}</span>
-                    <span className="s">{c.by}</span>
+                    <span className="s">{c.by}, {c.year}.</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div data-reveal className="col" style={{ ["--i" as string]: 2 }}>
-              <h3>Skills</h3>
+            <div className="ad ad-boxed" data-reveal style={{ ["--i" as string]: 2 }}>
+              <h3>Skills for hire</h3>
               <dl className="skills">
                 {skills.map((s) => (
                   <div key={s.group}>
                     <dt>{s.group}</dt>
-                    <dd>{s.items.join(", ")}</dd>
+                    <dd>{s.items.join(", ")}.</dd>
                   </div>
                 ))}
               </dl>
-              <h3 className="sub">Leadership</h3>
+              <p className="ad-foot">Enquiries: <a href={`mailto:${person.email}`}>email</a></p>
+            </div>
+            <div className="ad" data-reveal style={{ ["--i" as string]: 3 }}>
+              <h3>Clubs & Societies</h3>
               <ul className="list">
                 {leadership.map((l) => (
                   <li key={l.role}>
                     <span className="t">{l.role}</span>
-                    <span className="y">{l.when}</span>
-                    <span className="s">{l.org}</span>
+                    <span className="s">{l.org}, {l.when}.</span>
                   </li>
                 ))}
               </ul>

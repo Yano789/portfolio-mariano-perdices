@@ -24,7 +24,7 @@ export function Timeline() {
   return (
     <figure className="chart" data-reveal style={{ margin: 0 }} aria-labelledby="chart-title">
       <div className="chart-head">
-        <h2 id="chart-title">2020 to now</h2>
+        <h2 id="chart-title">Chronology, 2020 to now</h2>
         <div className="legend" aria-hidden="true">
           <span><i style={{ background: "var(--ink)" }} />Work</span>
           <span><i style={{ background: "var(--teal)" }} />Study</span>
