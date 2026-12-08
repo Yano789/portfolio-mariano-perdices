@@ -468,12 +468,14 @@ ol {
 .topbar nav a[aria-current="true"] {
   color: var(--green);
 }
-.topbar nav a[aria-current="true"] .sec,
 .topbar nav a:hover .sec {
-  background: currentColor;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
-.topbar nav a[aria-current="true"] .sec::first-letter,
-.topbar nav a:hover .sec::first-letter {
+.topbar nav a[aria-current="true"] .sec {
+  background: var(--green);
+  border-color: var(--green);
   color: var(--paper);
 }
 
@@ -482,7 +484,7 @@ ol {
    ========================================================= */
 .nameplate {
   display: grid;
-  grid-template-columns: minmax(0, 11rem) 1fr minmax(0, 11rem);
+  grid-template-columns: 10.5rem minmax(0, 1fr) 10.5rem;
   align-items: center;
   gap: 1.5rem;
   padding-top: clamp(1.5rem, 4vw, 2.5rem);
@@ -549,7 +551,7 @@ ol {
 }
 .flag {
   font-family: var(--flag);
-  font-size: clamp(2.6rem, 8.5vw, 7rem);
+  font-size: clamp(2.2rem, 5.4vw, 4.9rem);
   line-height: 1;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -1096,6 +1098,14 @@ a:hover .continued {
 .feature .feature-img {
   margin-bottom: 0.6rem;
 }
+.editors-note {
+  justify-content: center;
+  text-align: center;
+  border-top: 4px double var(--ink);
+}
+.editors-note h3 {
+  font-style: italic;
+}
 .feature-rule {
   display: grid;
   place-items: center;
@@ -1106,7 +1116,15 @@ a:hover .continued {
   font-size: 2.5rem;
   color: var(--green);
 }
-.feature:nth-child(even) .feature-rule {
+.feature:nth-child(even) .editors-note {
+  justify-content: center;
+  text-align: center;
+  border-top: 4px double var(--ink);
+}
+.editors-note h3 {
+  font-style: italic;
+}
+.feature-rule {
   color: var(--blue);
 }
 .feature h3 {

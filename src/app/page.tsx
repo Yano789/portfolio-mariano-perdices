@@ -213,15 +213,21 @@ export default function Home() {
                   <div className="halftone feature-img">
                     <Image src={p.cover} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px" />
                   </div>
-                ) : (
-                  <div className="feature-rule" aria-hidden="true">❦</div>
-                )}
+                ) : null}
                 <p className="kicker">{p.myRole} · {p.year}</p>
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
                 <span className="continued">Continued on page C{i + 3} →</span>
               </Link>
             ))}
+            {features.length % 3 !== 0 && (
+              <a className="feature editors-note" href="https://github.com/Yano789" target="_blank" rel="noreferrer" data-reveal>
+                <p className="kicker">Editor&rsquo;s note</p>
+                <h3>More in the archive</h3>
+                <p>Coursework, labs and smaller experiments live on GitHub.</p>
+                <span className="continued">Visit the archive →</span>
+              </a>
+            )}
           </div>
         </section>
 
