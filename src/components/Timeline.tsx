@@ -22,7 +22,7 @@ export function Timeline() {
     setSelected((cur) => (cur.label === item.label ? defaultSelected : item));
 
   return (
-    <figure className="chart" style={{ margin: 0 }} aria-labelledby="chart-title">
+    <figure className="chart" data-reveal style={{ margin: 0 }} aria-labelledby="chart-title">
       <div className="chart-head">
         <h2 id="chart-title">2020 to now</h2>
         <div className="legend" aria-hidden="true">
@@ -36,18 +36,18 @@ export function Timeline() {
       <p className="chart-hint">Swipe sideways to see the whole timeline.</p>
       <div className="chart-scroll">
       <div className="chart-grid" style={{ ["--years" as string]: span }}>
-        {timeline.rows.map((row) => (
+        {timeline.rows.map((row, r) => (
           <div key={row.name} style={{ display: "contents" }}>
             <div className="row-name">{row.name}</div>
             <div className="track">
-              {row.bars.map((bar) => {
+              {row.bars.map((bar, b) => {
                 const narrow = (bar.end - bar.start) / span < 0.1;
                 return (
                   <button
                     key={bar.label}
                     type="button"
                     className={`bar ${bar.kind}${narrow ? " narrow" : ""}`}
-                    style={{ left: pct(bar.start), width: `calc(${pct(bar.end)} - ${pct(bar.start)} - 3px)` }}
+                    style={{ left: pct(bar.start), width: `calc(${pct(bar.end)} - ${pct(bar.start)} - 3px)`, ["--i" as string]: r * 2 + b }}
                     aria-pressed={selected.label === bar.label}
                     onClick={() => pick(bar)}
                   >
@@ -61,12 +61,12 @@ export function Timeline() {
         ))}
         <div className="row-name">Awards</div>
         <div className="track short">
-          {timeline.milestones.map((m) => (
+          {timeline.milestones.map((m, i) => (
             <button
               key={m.label}
               type="button"
               className="milestone"
-              style={{ left: pct(m.at) }}
+              style={{ left: pct(m.at), ["--i" as string]: 10 + i }}
               aria-pressed={selected.label === m.label}
               onClick={() => pick(m)}
             >

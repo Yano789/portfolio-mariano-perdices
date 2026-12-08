@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Schibsted_Grotesk } from "next/font/google";
 import { site, person } from "@/data/profile";
+import { ScrollFX } from "@/components/ScrollFX";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -39,7 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
+        <div className="scroll-progress" aria-hidden="true" />
+        <div className="grain" aria-hidden="true" />
         {children}
+        <ScrollFX />
       </body>
     </html>
   );

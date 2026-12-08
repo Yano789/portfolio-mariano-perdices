@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TopBar } from "@/components/TopBar";
 import { Contact } from "@/components/Contact";
+import { SplitText } from "@/components/SplitText";
 import { projects, getProject } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,7 +28,7 @@ export default async function ProjectPage({ params }: Props) {
       <TopBar />
       <main id="main" className="wrap case">
         <Link className="back" href="/#projects">Back to all projects</Link>
-        <h1>{project.title}</h1>
+        <h1><SplitText text={project.title} /></h1>
         <p className="lede">{project.summary}</p>
         <dl className="facts">
           <div><dt>Year</dt><dd>{project.year}</dd></div>
@@ -39,7 +40,7 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
 
         {project.cover && (
-          <div className="case-cover">
+          <div className="case-cover" data-progress>
             <Image
               src={project.cover}
               alt={`${project.title} overview slide`}
@@ -54,7 +55,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="case-body">
           {project.sections.map((s) => (
-            <section key={s.heading}>
+            <section key={s.heading} data-reveal>
               <h2>{s.heading}</h2>
               {s.body && <p>{s.body}</p>}
               {s.list && <ul>{s.list.map((li) => <li key={li}>{li}</li>)}</ul>}
@@ -78,8 +79,8 @@ export default async function ProjectPage({ params }: Props) {
         {project.images && project.images.length > 0 && (
           <div className="gallery">
             {project.images.map((src, i) => (
+              <div key={src} data-reveal style={{ ["--i" as string]: i % 2 }}>
               <Image
-                key={src}
                 src={src}
                 alt={`${project.title} screen ${i + 1}`}
                 width={1600}
@@ -87,6 +88,7 @@ export default async function ProjectPage({ params }: Props) {
                 sizes="(max-width: 640px) 100vw, 560px"
                 style={{ width: "100%", height: "auto" }}
               />
+              </div>
             ))}
           </div>
         )}

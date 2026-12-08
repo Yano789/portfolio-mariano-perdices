@@ -3,8 +3,34 @@ import Image from "next/image";
 import { TopBar } from "@/components/TopBar";
 import { Contact } from "@/components/Contact";
 import { Timeline } from "@/components/Timeline";
+import { Marquee } from "@/components/Marquee";
+import { SplitText } from "@/components/SplitText";
 import { person, experience, leadership, education, honors, certifications, skills, site } from "@/data/profile";
 import { projects } from "@/data/projects";
+
+// Philippines, Singapore, the US (Berkeley) and Spain (IE University), from `education`.
+const COUNTRIES_STUDIED = 4;
+
+const stats = [
+  { value: projects.length, label: "Projects shipped" },
+  { value: experience.length, label: "Internships" },
+  { value: honors.length + certifications.length, label: "Awards and certificates" },
+  { value: COUNTRIES_STUDIED, label: "Countries studied in" },
+];
+
+function SectionHead({ index, id, title, children }: { index: string; id: string; title: string; children: React.ReactNode }) {
+  return (
+    <div className="section-head" data-reveal>
+      <div className="section-label">
+        <span className="section-index">{index}</span>
+        <h2 id={id}>
+          <span className="mask"><span>{title}</span></span>
+        </h2>
+      </div>
+      <p>{children}</p>
+    </div>
+  );
+}
 
 export default function Home() {
   const jsonLd = {
@@ -19,47 +45,91 @@ export default function Home() {
     sameAs: person.links.map((l) => l.href),
   };
 
+  const allSkills = skills.flatMap((s) => s.items);
+  const half = Math.ceil(allSkills.length / 2);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <TopBar />
       <main id="main">
-        <section className="wrap hero">
-          <h1>
-            Mariano <span className="surname">Perdices</span>
-          </h1>
-          <div className="hero-meta">
-            <p className="hero-intro">
-              Hi, I&rsquo;m <strong>Yano</strong>. {person.intro}
-            </p>
-            <div className="hero-side">
-              <Image className="avatar" src={person.avatar} alt="Portrait of Mariano Perdices" width={176} height={176} priority />
+        <section className="hero" data-spotlight>
+          <div className="hero-bg" aria-hidden="true">
+            <span className="blob b1" />
+            <span className="blob b2" />
+            <span className="blob b3" />
+            <span className="hero-grid" />
+            <span className="hero-spot" />
+          </div>
+
+          <div className="wrap hero-inner">
+            <p className="eyebrow">
               <span className="status">Open to work in {person.location}</span>
+              <span className="eyebrow-sep" aria-hidden="true" />
+              <span>Computer Science and Design, SUTD</span>
+            </p>
+            <h1 className="hero-title">
+              <SplitText text="Mariano" />
+              <span className="surname">
+                <SplitText text="Perdices" offset={7} />
+              </span>
+            </h1>
+            <div className="hero-meta">
+              <p className="hero-intro">
+                Hi, I&rsquo;m <strong>Yano</strong>. {person.intro}
+              </p>
+              <div className="hero-side">
+                <div className="avatar-ring">
+                  <Image className="avatar" src={person.avatar} alt="Portrait of Mariano Perdices" width={176} height={176} priority />
+                </div>
+              </div>
+            </div>
+            <div className="actions hero-actions">
+              <a className="btn primary" href={`mailto:${person.email}`}>
+                Email me <span aria-hidden="true">→</span>
+              </a>
+              <a className="btn ghost" href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
+              {person.links.map((l) => (
+                <a key={l.href} className="btn ghost" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+              ))}
             </div>
           </div>
-          <div className="actions">
-            <a className="btn primary" href={`mailto:${person.email}`}>Email me</a>
-            <a className="btn ghost" href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
-            {person.links.map((l) => (
-              <a key={l.href} className="btn ghost" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+
+          <a className="scroll-cue" href="#highlights" aria-label="Scroll to highlights">
+            <span>Scroll</span>
+            <i aria-hidden="true" />
+          </a>
+        </section>
+
+        <section className="wrap highlights" id="highlights" aria-label="Highlights">
+          <ul className="stats" data-reveal>
+            {stats.map((s, i) => (
+              <li key={s.label} style={{ ["--i" as string]: i }}>
+                <span className="stat-num" data-count={s.value}>{s.value}</span>
+                <span className="stat-label">{s.label}</span>
+              </li>
             ))}
-          </div>
+          </ul>
           <Timeline />
         </section>
 
+        <div className="skills-band" aria-label="Skills">
+          <Marquee items={allSkills.slice(0, half)} />
+          <Marquee items={allSkills.slice(half)} reverse />
+        </div>
+
         <section className="wrap section" id="work" aria-labelledby="work-title">
-          <div className="section-head">
-            <h2 id="work-title">Work</h2>
-            <p>Two internships so far: one turning documents into data, one turning manual processes into apps.</p>
-          </div>
-          <ul className="jobs">
+          <SectionHead index="01" id="work-title" title="Work">
+            Two internships so far: one turning documents into data, one turning manual processes into apps.
+          </SectionHead>
+          <ol className="jobs" data-progress>
             {experience.map((job) => (
-              <li className="job" key={job.org}>
+              <li className="job" key={job.org} data-reveal>
                 <div className="job-when">
                   <b>{job.start} to {job.end}</b>
                   {job.kind}, {job.place}
                 </div>
-                <div>
+                <div className="job-card" data-spotlight>
                   <h3>{job.role}</h3>
                   <div className="org">{job.org}</div>
                   <ul>
@@ -71,49 +141,66 @@ export default function Home() {
                 </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
 
-        <section className="wrap section" id="projects" aria-labelledby="projects-title">
-          <div className="section-head">
-            <h2 id="projects-title">Projects</h2>
-            <p>Hackathon builds, coursework, and things I made because I wanted them to exist.</p>
+        <section className="section projects-section" id="projects" aria-labelledby="projects-title">
+          <div className="wrap">
+            <SectionHead index="02" id="projects-title" title="Projects">
+              Hackathon builds, coursework, and things I made because I wanted them to exist.
+            </SectionHead>
           </div>
-          <div className="projects">
-            {projects.map((p, i) => (
-              <Link key={p.slug} href={`/work/${p.slug}`} className={`project${i < 2 ? " feature" : ""}`}>
-                {p.cover && (
-                  <div className="shot">
-                    <Image src={p.cover} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 560px" />
-                  </div>
-                )}
-                <div className="body">
-                  <div className="top">
-                    <span>{p.myRole}</span>
-                    <span>{p.year}</span>
-                  </div>
-                  <h3>{p.title}</h3>
-                  <p>{p.summary}</p>
-                  <ul className="chips">
-                    {p.tags.map((t) => <li key={t}>{t}</li>)}
-                  </ul>
-                </div>
-              </Link>
-            ))}
+          <div className="hscroll" data-hscroll>
+            <div className="hscroll-pin">
+              <div className="hscroll-track" data-track>
+                {projects.map((p, i) => (
+                  <Link
+                    key={p.slug}
+                    href={`/work/${p.slug}`}
+                    className="project"
+                    data-tilt
+                    data-reveal
+                    style={{ ["--i" as string]: i, ["--hue" as string]: (i * 47) % 360 }}
+                  >
+                    <div className={`shot${p.cover ? "" : " art"}`}>
+                      {p.cover ? (
+                        <Image src={p.cover} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
+                      ) : (
+                        <span className="art-mono" aria-hidden="true">{p.title.charAt(0)}</span>
+                      )}
+                      <span className="shot-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                    <div className="body">
+                      <div className="top">
+                        <span>{p.myRole}</span>
+                        <span>{p.year}</span>
+                      </div>
+                      <h3>{p.title}</h3>
+                      <p>{p.summary}</p>
+                      <ul className="chips">
+                        {p.tags.map((t) => <li key={t}>{t}</li>)}
+                      </ul>
+                      <span className="project-cta" aria-hidden="true">Read the case study →</span>
+                    </div>
+                    <span className="glare" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+              <div className="hscroll-meter" aria-hidden="true">
+                <span className="hscroll-bar" />
+              </div>
+            </div>
           </div>
         </section>
 
         <section className="wrap section" id="about" aria-labelledby="about-title">
-          <div className="section-head">
-            <h2 id="about-title">About</h2>
-            <p>
-              I grew up in Cebu in the Philippines and came to Singapore as an ASEAN Scholar. Along the way I&rsquo;ve
-              studied at UC Berkeley, done an exchange at IE University, competed in the CFA Research Challenge, and earned an AI product
-              certificate from MIT.
-            </p>
-          </div>
+          <SectionHead index="03" id="about-title" title="About">
+            I grew up in Cebu in the Philippines and came to Singapore as an ASEAN Scholar. Along the way I&rsquo;ve
+            studied at UC Berkeley, done an exchange at IE University, competed in the CFA Research Challenge, and earned an AI product
+            certificate from MIT.
+          </SectionHead>
           <div className="columns">
-            <div>
+            <div data-reveal className="col" style={{ ["--i" as string]: 0 }}>
               <h3>Education</h3>
               <ul className="list">
                 {education.map((e) => (
@@ -125,7 +212,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div>
+            <div data-reveal className="col" style={{ ["--i" as string]: 1 }}>
               <h3>Recognition</h3>
               <ul className="list">
                 {honors.map((h) => (
@@ -147,7 +234,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div>
+            <div data-reveal className="col" style={{ ["--i" as string]: 2 }}>
               <h3>Skills</h3>
               <dl className="skills">
                 {skills.map((s) => (
