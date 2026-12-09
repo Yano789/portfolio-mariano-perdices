@@ -34,7 +34,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${flag.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <div className="scroll-progress" aria-hidden="true" />
         <div className="grain" aria-hidden="true" />
         {children}
         <ScrollFX />

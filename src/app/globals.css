@@ -432,10 +432,16 @@ ol {
 }
 /* On the front page the small flag only appears once the big one has scrolled away. */
 .topbar-shell.front {
-  border-bottom-color: color-mix(in srgb, var(--ink) calc(clamp(0, (var(--sy) - 200) / 80, 1) * 100%), transparent);
+  border-bottom-color: transparent;
+}
+.scrolled .topbar-shell.front {
+  border-bottom-color: var(--ink);
 }
 .topbar-shell.front .home {
-  opacity: clamp(0, calc((var(--sy) - 200) / 80), 1);
+  visibility: hidden;
+}
+.scrolled .topbar-shell.front .home {
+  visibility: visible;
 }
 .topbar nav {
   display: flex;
@@ -1603,4 +1609,31 @@ a:hover .continued {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* =========================================================
+   Print edition: newspapers don't move. No animations,
+   transitions or smooth scrolling anywhere.
+   ========================================================= */
+html {
+  scroll-behavior: auto;
+}
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+.marquee-inner {
+  width: auto;
+}
+.marquee-run {
+  flex-wrap: wrap;
+  row-gap: 0.2rem;
+}
+.marquee-run li {
+  white-space: normal;
+}
+.wire .marquee {
+  padding-left: 1.25rem;
 }
