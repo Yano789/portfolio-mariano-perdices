@@ -1670,6 +1670,12 @@ html {
 .pictorial > :first-child {
   grid-row: span 2;
 }
+.pictorial .golf-photo img {
+  object-position: 50% 62%;
+}
+.plate .avatar {
+  object-position: 50% 15%;
+}
 @media (max-width: 900px) {
   .pictorial {
     grid-template-columns: 1fr;

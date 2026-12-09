@@ -131,10 +131,10 @@ export default function Home() {
             <aside className="front-side">
               <figure className="plate">
                 <div className="halftone">
-                  <Image className="avatar" src={person.avatar} alt="Portrait of Mariano Perdices" width={480} height={480} priority />
+                  <Image className="avatar" src={press.headshot.src} alt={press.headshot.alt} width={press.headshot.w} height={press.headshot.h} sizes="(max-width: 900px) 100vw, 20rem" priority />
                 </div>
                 <figcaption>
-                  <strong>Fig. 1.</strong> Mariano &ldquo;Yano&rdquo; Perdices, photographed in {person.location}.
+                  <strong>Fig. 1.</strong> Mariano &ldquo;Yano&rdquo; Perdices, photographed in October 2022.
                 </figcaption>
               </figure>
               <div className="brief" data-reveal>
@@ -244,6 +244,9 @@ export default function Home() {
             <PressFigure photo={press.campRock} fig="Fig. 4." className="crop-wide" />
             <PressFigure photo={press.serve} fig="Fig. 5." className="crop-wide" />
             <PressFigure photo={press.berkeley} fig="Fig. 6." className="crop-wide low" />
+            <PressFigure photo={press.golf} fig="Fig. 7." className="crop-tall golf-photo" />
+            <PressFigure photo={press.paref} fig="Fig. 8." className="crop-tall" />
+            <PressFigure photo={press.guitar} fig="Fig. 9." className="crop-tall" />
           </div>
         </section>
 
