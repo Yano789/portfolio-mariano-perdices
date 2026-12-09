@@ -188,7 +188,7 @@ export default function Home() {
         {/* ---------- Section C: Projects ---------- */}
         <section className="wrap section" id="projects" aria-labelledby="projects-title">
           <SectionFront letter="C" name="Features" id="projects-title" title="Features">
-            Hackathon builds, coursework, and things I made because I wanted them to exist.
+            Hackathon builds, coursework and personal projects.
           </SectionFront>
 
           <Link href={`/work/${lead.slug}`} className="feature-lead" data-reveal>
