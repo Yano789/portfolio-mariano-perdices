@@ -10,8 +10,9 @@ export function TopBar({ front = false }: { front?: boolean }) {
           <Link href="/#projects"><span className="sec">C</span>Tech</Link>
           <Link href="/#campus"><span className="sec">D</span>Campus</Link>
           <Link href="/#sports"><span className="sec">E</span>Sports</Link>
-          <Link href="/#comics"><span className="sec">G</span>Comics</Link>
-          <Link href="/#puzzles"><span className="sec">H</span>Puzzles</Link>
+          <Link href="/#arts"><span className="sec">F</span>Arts</Link>
+          <Link href="/#comics"><span className="sec">H</span>Comics</Link>
+          <Link href="/#puzzles"><span className="sec">I</span>Puzzles</Link>
           <Link href="/#contact"><span className="sec">✉</span>Contact</Link>
         </nav>
       </div>

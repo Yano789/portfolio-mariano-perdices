@@ -9,7 +9,7 @@ import { NewsDate } from "@/components/NewsDate";
 import { Typed } from "@/components/Typed";
 import { Crossword } from "@/components/Crossword";
 import { Comic } from "@/components/Comic";
-import { person, experience, leadership, education, honors, certifications, skills, site } from "@/data/profile";
+import { person, experience, leadership, education, honors, certifications, skills, site, performances, fixtures, campusLife, currentCourses } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 // Philippines, Singapore, the US (Berkeley) and Spain (IE University), from `education`.
@@ -257,6 +257,29 @@ export default function Home() {
             <div className="campus-chart">
               <Timeline />
             </div>
+            <div className="campus-extra">
+              <div>
+                <h3 className="col-head">Around campus</h3>
+                <ul className="list">
+                  {campusLife.map((c) => (
+                    <li key={c.title}>
+                      <span className="t">{c.title}</span>
+                      <span className="s">{c.detail} {c.when}.</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <aside className="timetable">
+                <h3 className="col-head">On the timetable</h3>
+                <p className="timetable-term">September term, 2026</p>
+                <ol>
+                  {currentCourses.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ol>
+                <p className="timetable-note">Final year. Capstone in progress.</p>
+              </aside>
+            </div>
           </div>
         </section>
 
@@ -269,7 +292,7 @@ export default function Home() {
             <article className="match" data-reveal>
               <p className="kicker">Volleyball · 2024 to 2025</p>
               <h3>Perdices named Vice President of SUTD Volleyball Club</h3>
-              <p>Served a season as Vice President of the SUTD Volleyball Club, helping run the club alongside a full course load.</p>
+              <p>Served a season as Vice President of the SUTD Volleyball Club, helping run the club alongside a full course load. Represented SUTD at the Singapore University Games in 2024 and was back on court for the 2025 edition.</p>
             </article>
             <article className="match" data-reveal style={{ ["--i" as string]: 1 }}>
               <p className="kicker">Golf · 2025 to now</p>
@@ -297,12 +320,63 @@ export default function Home() {
                 </tbody>
               </table>
             </div>
+            <div className="scoreboard fixtures">
+              <h3 className="col-head">Fixtures and appearances</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Event</th>
+                    <th scope="col">Team</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {fixtures.map((f) => (
+                    <tr key={f.event}>
+                      <td>{f.event}</td>
+                      <td>{f.team}</td>
+                      <td>{f.role}</td>
+                      <td>{f.when}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        {/* ---------- Section F: Society (honours) ---------- */}
+        {/* ---------- Section F: Arts ---------- */}
+        <section className="wrap section" id="arts" aria-labelledby="arts-title">
+          <SectionFront letter="F" name="Arts" id="arts-title" title="Arts &amp; Entertainment">
+            Reviews, listings, and the occasional encore.
+          </SectionFront>
+          <div className="arts">
+            <article className="review">
+              <p className="kicker">Live music · 2023 to 2025</p>
+              <h3>On stage with the SUTD Bands Club</h3>
+              <p>Between problem sets, Perdices played six shows with the SUTD Bands Club, from Camp Rock in September 2023 to SpringHeads 2025. Along the way came SpookyDookie, Night Fiesta, and the 2024 Freshmen Welcome Dinner.</p>
+              <p className="review-verdict">Verdict: would book again.</p>
+            </article>
+            <div className="listings">
+              <h3 className="col-head">What was on</h3>
+              <ul>
+                {performances.map((p) => (
+                  <li key={p.show}>
+                    <span className="show">{p.show}</span>
+                    <span className="dots" aria-hidden="true" />
+                    <span className="when">{p.when}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="listings-foot">All performances with the SUTD Bands Club.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Section G: Society (honours) ---------- */}
         <section className="wrap section" id="society" aria-labelledby="society-title">
-          <SectionFront letter="F" name="Society" id="society-title" title="Honours List">
+          <SectionFront letter="G" name="Society" id="society-title" title="Honours List">
             Awards and recognition, announced with the usual ceremony.
           </SectionFront>
           <ul className="honours">
@@ -316,9 +390,9 @@ export default function Home() {
           </ul>
         </section>
 
-        {/* ---------- Section G: Comics ---------- */}
+        {/* ---------- Section H: Comics ---------- */}
         <section className="wrap section" id="comics" aria-labelledby="comics-title">
-          <SectionFront letter="G" name="Comics" id="comics-title" title="The Funny Pages">
+          <SectionFront letter="H" name="Comics" id="comics-title" title="The Funny Pages">
             A strip about every developer&rsquo;s favourite way to spend an afternoon.
           </SectionFront>
           <div data-reveal>
@@ -326,9 +400,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Section H: Puzzles ---------- */}
+        {/* ---------- Section I: Puzzles ---------- */}
         <section className="wrap section" id="puzzles" aria-labelledby="puzzles-title">
-          <SectionFront letter="H" name="Puzzles" id="puzzles-title" title="The Yano Crossword">
+          <SectionFront letter="I" name="Puzzles" id="puzzles-title" title="The Yano Crossword">
             Every answer is somewhere on this page. Click a square, type, and press Check when you&rsquo;re done.
           </SectionFront>
           <Crossword />
@@ -336,7 +410,7 @@ export default function Home() {
 
         {/* ---------- Classifieds ---------- */}
         <section className="wrap section" id="about" aria-labelledby="about-title">
-          <SectionFront letter="I" name="Classifieds" id="about-title" title="Classifieds">
+          <SectionFront letter="J" name="Classifieds" id="about-title" title="Classifieds">
             Skills available for hire. Enquire within.
           </SectionFront>
           <div className="classifieds classifieds-skills">

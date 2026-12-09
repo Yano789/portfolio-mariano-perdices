@@ -67,9 +67,11 @@ export const experience: Experience[] = [
 ];
 
 export const leadership = [
+  { role: "House Guardian, Senior Member", org: "SUTD", when: "2026 to 2027" },
   { role: "Secretary, Golf Interest Group", org: "SUTD", when: "2025 to now" },
   { role: "Residential Assistant (House Guardian)", org: "SUTD", when: "2024 to 2025" },
   { role: "Vice President, Volleyball Club", org: "SUTD", when: "2024 to 2025" },
+  { role: "Orientation Group Leader", org: "SUTD Student Government", when: "2024" },
   { role: "Student Body Vice President", org: "PAREF Springdale School", when: "2021 to 2022" },
   { role: "Student Body Secretary", org: "PAREF Springdale School", when: "2020 to 2021" },
 ];
@@ -105,6 +107,7 @@ export const education = [
 export const honors = [
   { title: "Singtel Information Systems and Programming Award", by: "Singtel, at SUTD", year: "2025" },
   { title: "CFA Institute Research Challenge, national finalist", by: "CFA Institute", year: "2024" },
+  { title: "CFA Institute Research Challenge, 1st place in SUTD's internal selection", by: "CFA Institute, at SUTD", year: "2023" },
   { title: "Bene Award", by: "PAREF Springdale School", year: "2022" },
   { title: "Best Research Presenter", by: "PAREF Springdale School", year: "2022" },
   { title: "Top of Batch 2022", by: "PAREF Springdale School", year: "2021" },
@@ -159,7 +162,13 @@ export const timeline: { range: [number, number]; now: number; rows: { name: str
       name: "Leadership",
       bars: [
         { label: "Student body", start: 2020.45, end: 2022.2, kind: "lead", note: "Secretary, then Vice President of the student body at PAREF Springdale." },
-        { label: "Res. Assistant", start: 2024.67, end: 2025.65, kind: "lead", note: "House Guardian in the SUTD residences, Sep 2024 to Aug 2025." },
+        { label: "Orientation, then RA", start: 2024.27, end: 2025.65, kind: "lead", note: "Orientation Group Leader for Freshmen Orientation 2024, then House Guardian in the SUTD residences, Sep 2024 to Aug 2025." },
+      ],
+    },
+    {
+      name: "Stage",
+      bars: [
+        { label: "Bands Club", start: 2023.7, end: 2025.15, kind: "lead", note: "Performed with the SUTD Bands Club at Camp Rock, SpringHeads 2024 and 2025, Night Fiesta and more." },
       ],
     },
     {
@@ -175,3 +184,40 @@ export const timeline: { range: [number, number]; now: number; rows: { name: str
     { label: "Singtel award", at: 2025.45, note: "Singtel Information Systems and Programming Award." },
   ],
 };
+
+// From SUTD MyJourney (verified co-curricular records), Dec 2026.
+
+/** Bands Club performances, oldest first. */
+export const performances = [
+  { show: "Camp Rock", when: "Sep 2023" },
+  { show: "SpookyDookie", when: "Nov 2023" },
+  { show: "SpringHeads 2024 Concert", when: "Nov 2023 to Jan 2024" },
+  { show: "Night Fiesta 2024", when: "Oct 2023 to Feb 2024" },
+  { show: "Freshmen Welcome Dinner", when: "Sep 2024" },
+  { show: "SpringHeads 2025", when: "Dec 2024 to Feb 2025" },
+];
+
+/** Inter-university games and club appearances. */
+export const fixtures = [
+  { event: "Singapore University Games 2025", team: "SUTD Volleyball", role: "Player", when: "Sep 2025" },
+  { event: "Singapore University Games 2024", team: "SUTD Volleyball", role: "SUTD representative", when: "Sep to Oct 2024" },
+  { event: "Fifth Row Showcase", team: "SUTD Volleyball", role: "Club representative", when: "Sep 2024" },
+  { event: "SUTD Soccer Club", team: "Soccer", role: "Member", when: "2023" },
+];
+
+/** Campus and community roles outside the classroom. */
+export const campusLife = [
+  { title: "Orientation Group Leader", detail: "Led a group of freshmen through SUTD Freshmen Orientation 2024, for Student Government.", when: "Apr to Sep 2024" },
+  { title: "Open House campus guide", detail: "House Guardian guide at SUTD Open House 2024 and 2025, plus volunteering at the Volleyball Club's booth.", when: "2024 and 2025" },
+  { title: "Senior House Guardian", detail: "Back in the residences as a senior House Guardian.", when: "Sep 2026 to May 2027" },
+  { title: "Marketwatch Club", detail: "Member of SUTD's investing and markets club.", when: "Jul 2023 to Jan 2024" },
+  { title: "Rotaract beach cleanup", detail: "Volunteered with the Rotaract Club.", when: "Oct 2023" },
+];
+
+/** On the timetable this term (Sep 2026). */
+export const currentCourses = [
+  "Capstone 1",
+  "Compiler Design and Program Analysis",
+  "Cloud Computing and Internet of Things",
+  "Philosophy of Artificial Intelligence",
+];
