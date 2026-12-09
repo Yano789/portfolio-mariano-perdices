@@ -8,8 +8,9 @@ export function TopBar({ front = false }: { front?: boolean }) {
         <nav aria-label="Sections">
           <Link href="/#work"><span className="sec">B</span>Work</Link>
           <Link href="/#projects"><span className="sec">C</span>Features</Link>
-          <Link href="/#about"><span className="sec">D</span>Notices</Link>
-          <Link href="/#contact"><span className="sec">E</span>Contact</Link>
+          <Link href="/#pictures"><span className="sec">D</span>Pictures</Link>
+          <Link href="/#about"><span className="sec">E</span>Notices</Link>
+          <Link href="/#contact"><span className="sec">✉</span>Contact</Link>
         </nav>
       </div>
     </header>

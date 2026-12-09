@@ -7,6 +7,8 @@ import { Marquee } from "@/components/Marquee";
 import { LocalTime } from "@/components/LocalTime";
 import { NewsDate } from "@/components/NewsDate";
 import { Typed } from "@/components/Typed";
+import { PressFigure } from "@/components/PressFigure";
+import { press } from "@/data/press";
 import { person, experience, leadership, education, honors, certifications, skills, site, performances, fixtures, campusLife, currentCourses } from "@/data/profile";
 import { projects } from "@/data/projects";
 
@@ -231,9 +233,23 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Section D: Notices (about) ---------- */}
+        {/* ---------- Section D: Pictures ---------- */}
+        <section className="wrap section" id="pictures" aria-labelledby="pictures-title">
+          <SectionFront letter="D" name="Pictures" id="pictures-title" title="In Pictures">
+            On stage, on court and abroad, from the photo desk.
+          </SectionFront>
+          <div className="pictorial">
+            <PressFigure photo={press.stage} fig="Fig. 2." className="crop-tall low" />
+            <PressFigure photo={press.team} fig="Fig. 3." className="crop-wide" />
+            <PressFigure photo={press.campRock} fig="Fig. 4." className="crop-wide" />
+            <PressFigure photo={press.serve} fig="Fig. 5." className="crop-wide" />
+            <PressFigure photo={press.berkeley} fig="Fig. 6." className="crop-wide low" />
+          </div>
+        </section>
+
+        {/* ---------- Section E: Notices (about) ---------- */}
         <section className="wrap section" id="about" aria-labelledby="about-title">
-          <SectionFront letter="D" name="Notices" id="about-title" title="Notices & Classifieds">
+          <SectionFront letter="E" name="Notices" id="about-title" title="Notices & Classifieds">
             Schooling, honours, skills and the clubs that kept me busy, in small print.
           </SectionFront>
           <div className="classifieds">
