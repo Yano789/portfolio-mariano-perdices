@@ -7,7 +7,7 @@ import { Marquee } from "@/components/Marquee";
 import { LocalTime } from "@/components/LocalTime";
 import { NewsDate } from "@/components/NewsDate";
 import { Typed } from "@/components/Typed";
-import { person, experience, leadership, education, honors, certifications, skills, site } from "@/data/profile";
+import { person, experience, leadership, education, honors, certifications, skills, site, performances, fixtures, campusLife, currentCourses } from "@/data/profile";
 import { projects } from "@/data/projects";
 
 // Philippines, Singapore, the US (Berkeley) and Spain (IE University), from `education`.
@@ -247,6 +247,8 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <h3 className="sub">This term</h3>
+              <p className="s-note">{currentCourses.join(" · ")}. Final year, capstone in progress.</p>
             </div>
             <div className="ad" data-reveal style={{ ["--i" as string]: 1 }}>
               <h3>Honours</h3>
@@ -290,6 +292,23 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <h3 className="sub">Around campus</h3>
+              <ul className="list">
+                {campusLife.filter((c) => c.title !== "Orientation Group Leader" && c.title !== "Senior House Guardian").map((c) => (
+                  <li key={c.title}>
+                    <span className="t">{c.title}</span>
+                    <span className="s">{c.when}.</span>
+                  </li>
+                ))}
+                {fixtures.slice(0, 2).map((f) => (
+                  <li key={f.event}>
+                    <span className="t">{f.event}</span>
+                    <span className="s">{f.team}: {f.role}. {f.when}.</span>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="sub">On stage</h3>
+              <p className="s-note">Six shows with the SUTD Bands Club: {performances.map((p) => p.show).join(", ")}.</p>
             </div>
           </div>
         </section>

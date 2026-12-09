@@ -1637,3 +1637,9 @@ html {
 .wire .marquee {
   padding-left: 1.25rem;
 }
+.ad .s-note {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
