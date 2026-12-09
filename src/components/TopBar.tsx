@@ -6,10 +6,13 @@ export function TopBar({ front = false }: { front?: boolean }) {
       <div className="wrap topbar">
         <Link className="home" href="/">The Yano Chronicle</Link>
         <nav aria-label="Sections">
-          <Link href="/#work"><span className="sec">B</span>Work</Link>
-          <Link href="/#projects"><span className="sec">C</span>Features</Link>
-          <Link href="/#about"><span className="sec">D</span>Notices</Link>
-          <Link href="/#contact"><span className="sec">E</span>Contact</Link>
+          <Link href="/#work"><span className="sec">B</span>Business</Link>
+          <Link href="/#projects"><span className="sec">C</span>Tech</Link>
+          <Link href="/#campus"><span className="sec">D</span>Campus</Link>
+          <Link href="/#sports"><span className="sec">E</span>Sports</Link>
+          <Link href="/#comics"><span className="sec">G</span>Comics</Link>
+          <Link href="/#puzzles"><span className="sec">H</span>Puzzles</Link>
+          <Link href="/#contact"><span className="sec">✉</span>Contact</Link>
         </nav>
       </div>
     </header>

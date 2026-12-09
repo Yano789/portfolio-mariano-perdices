@@ -7,6 +7,8 @@ import { Marquee } from "@/components/Marquee";
 import { LocalTime } from "@/components/LocalTime";
 import { NewsDate } from "@/components/NewsDate";
 import { Typed } from "@/components/Typed";
+import { Crossword } from "@/components/Crossword";
+import { Comic } from "@/components/Comic";
 import { person, experience, leadership, education, honors, certifications, skills, site } from "@/data/profile";
 import { projects } from "@/data/projects";
 
@@ -150,19 +152,14 @@ export default function Home() {
           </div>
         </article>
 
-        {/* ---------- Chronology ---------- */}
-        <section className="wrap chronology" id="highlights" aria-label="Timeline">
-          <Timeline />
-        </section>
-
         <div className="wire" aria-label="Skills">
           <span className="wire-label">Skills wire</span>
           <Marquee items={allSkills} />
         </div>
 
-        {/* ---------- Section B: Work ---------- */}
+        {/* ---------- Section B: Business (work) ---------- */}
         <section className="wrap section" id="work" aria-labelledby="work-title">
-          <SectionFront letter="B" name="Work" id="work-title" title="The Work Report">
+          <SectionFront letter="B" name="Business" id="work-title" title="Business">
             Two internships so far: one turning documents into data, one turning manual processes into apps.
           </SectionFront>
           <div className="jobs">
@@ -185,9 +182,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Section C: Projects ---------- */}
+        {/* ---------- Section C: Technology (projects) ---------- */}
         <section className="wrap section" id="projects" aria-labelledby="projects-title">
-          <SectionFront letter="C" name="Features" id="projects-title" title="Features">
+          <SectionFront letter="C" name="Technology" id="projects-title" title="Technology">
             Hackathon builds, coursework and personal projects.
           </SectionFront>
 
@@ -231,14 +228,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Section D: Notices (about) ---------- */}
-        <section className="wrap section" id="about" aria-labelledby="about-title">
-          <SectionFront letter="D" name="Notices" id="about-title" title="Notices & Classifieds">
-            Schooling, honours, skills and the clubs that kept me busy, in small print.
+        {/* ---------- Section D: Campus (education + timeline) ---------- */}
+        <section className="wrap section" id="campus" aria-labelledby="campus-title">
+          <SectionFront letter="D" name="Campus" id="campus-title" title="Campus">
+            Five schools in four countries, and what happened when.
           </SectionFront>
-          <div className="classifieds">
-            <div className="ad" data-reveal style={{ ["--i" as string]: 0 }}>
-              <h3>Education</h3>
+          <div className="campus">
+            <div className="campus-list" data-reveal>
+              <h3 className="col-head">Schools attended</h3>
               <ul className="list">
                 {education.map((e) => (
                   <li key={e.school}>
@@ -247,18 +244,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="ad" data-reveal style={{ ["--i" as string]: 1 }}>
-              <h3>Honours</h3>
-              <ul className="list">
-                {honors.map((h) => (
-                  <li key={h.title}>
-                    <span className="t">{h.title}</span>
-                    <span className="s">{h.by}, {h.year}.</span>
-                  </li>
-                ))}
-              </ul>
-              <h3 className="sub">Certified</h3>
+              <h3 className="col-head sub">Certificates on file</h3>
               <ul className="list">
                 {certifications.map((c) => (
                   <li key={c.title}>
@@ -268,29 +254,99 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="ad ad-boxed" data-reveal style={{ ["--i" as string]: 2 }}>
-              <h3>Skills for hire</h3>
-              <dl className="skills">
-                {skills.map((s) => (
-                  <div key={s.group}>
-                    <dt>{s.group}</dt>
-                    <dd>{s.items.join(", ")}.</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="ad-foot">Enquiries: <a href={`mailto:${person.email}`}>email</a></p>
+            <div className="campus-chart">
+              <Timeline />
             </div>
-            <div className="ad" data-reveal style={{ ["--i" as string]: 3 }}>
-              <h3>Clubs & Societies</h3>
-              <ul className="list">
-                {leadership.map((l) => (
-                  <li key={l.role}>
-                    <span className="t">{l.role}</span>
-                    <span className="s">{l.org}, {l.when}.</span>
-                  </li>
-                ))}
-              </ul>
+          </div>
+        </section>
+
+        {/* ---------- Section E: Sports ---------- */}
+        <section className="wrap section" id="sports" aria-labelledby="sports-title">
+          <SectionFront letter="E" name="Sports" id="sports-title" title="Sports">
+            Off the keyboard: volleyball, golf, and a few seasons in student leadership.
+          </SectionFront>
+          <div className="sports">
+            <article className="match" data-reveal>
+              <p className="kicker">Volleyball · 2024 to 2025</p>
+              <h3>Perdices named Vice President of SUTD Volleyball Club</h3>
+              <p>Served a season as Vice President of the SUTD Volleyball Club, helping run the club alongside a full course load.</p>
+            </article>
+            <article className="match" data-reveal style={{ ["--i" as string]: 1 }}>
+              <p className="kicker">Golf · 2025 to now</p>
+              <h3>Keeping score: Secretary of the Golf Interest Group</h3>
+              <p>Secretary of SUTD&rsquo;s Golf Interest Group since 2025, handling the club&rsquo;s paperwork between rounds.</p>
+            </article>
+            <div className="scoreboard" data-reveal style={{ ["--i" as string]: 2 }}>
+              <h3 className="col-head">Leadership standings</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Position</th>
+                    <th scope="col">Team</th>
+                    <th scope="col">Season</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {leadership.map((l) => (
+                    <tr key={l.role}>
+                      <td>{l.role}</td>
+                      <td>{l.org}</td>
+                      <td>{l.when}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+          </div>
+        </section>
+
+        {/* ---------- Section F: Society (honours) ---------- */}
+        <section className="wrap section" id="society" aria-labelledby="society-title">
+          <SectionFront letter="F" name="Society" id="society-title" title="Honours List">
+            Awards and recognition, announced with the usual ceremony.
+          </SectionFront>
+          <ul className="honours">
+            {honors.map((h, i) => (
+              <li key={h.title} data-reveal style={{ ["--i" as string]: i }}>
+                <span className="honour-year">{h.year}</span>
+                <span className="honour-title">{h.title}</span>
+                <span className="honour-by">{h.by}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ---------- Section G: Comics ---------- */}
+        <section className="wrap section" id="comics" aria-labelledby="comics-title">
+          <SectionFront letter="G" name="Comics" id="comics-title" title="The Funny Pages">
+            A strip about every developer&rsquo;s favourite way to spend an afternoon.
+          </SectionFront>
+          <div data-reveal>
+            <Comic />
+          </div>
+        </section>
+
+        {/* ---------- Section H: Puzzles ---------- */}
+        <section className="wrap section" id="puzzles" aria-labelledby="puzzles-title">
+          <SectionFront letter="H" name="Puzzles" id="puzzles-title" title="The Yano Crossword">
+            Every answer is somewhere on this page. Click a square, type, and press Check when you&rsquo;re done.
+          </SectionFront>
+          <Crossword />
+        </section>
+
+        {/* ---------- Classifieds ---------- */}
+        <section className="wrap section" id="about" aria-labelledby="about-title">
+          <SectionFront letter="I" name="Classifieds" id="about-title" title="Classifieds">
+            Skills available for hire. Enquire within.
+          </SectionFront>
+          <div className="classifieds classifieds-skills">
+            {skills.map((s, i) => (
+              <div className="ad ad-boxed" key={s.group} data-reveal style={{ ["--i" as string]: i }}>
+                <h3>{s.group}</h3>
+                <p className="ad-body">{s.items.join(" · ")}</p>
+                <p className="ad-foot">Enquiries: <a href={`mailto:${person.email}`}>email</a></p>
+              </div>
+            ))}
           </div>
         </section>
       </main>

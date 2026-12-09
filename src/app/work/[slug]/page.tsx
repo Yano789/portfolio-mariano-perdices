@@ -28,7 +28,7 @@ export default async function ProjectPage({ params }: Props) {
       <TopBar />
       <main id="main" className="wrap case">
         <div className="case-head">
-          <Link className="back" href="/#projects">Back to Features</Link>
+          <Link className="back" href="/#projects">Back to Technology</Link>
           <span className="case-page">Section C · Page C{page}</span>
         </div>
         <p className="kicker">{project.myRole} · {project.year}</p>
