@@ -133,10 +133,10 @@ export default function Home() {
             <aside className="front-side">
               <figure className="plate">
                 <div className="halftone">
-                  <Image className="avatar" src={person.avatar} alt="Portrait of Mariano Perdices" width={480} height={480} priority />
+                  <Image className="avatar" src={press.headshot.src} alt={press.headshot.alt} width={press.headshot.w} height={press.headshot.h} sizes="(max-width: 900px) 100vw, 20rem" priority />
                 </div>
                 <figcaption>
-                  <strong>Fig. 1.</strong> Mariano &ldquo;Yano&rdquo; Perdices, photographed in {person.location}.
+                  <strong>Fig. 1.</strong> Mariano &ldquo;Yano&rdquo; Perdices, photographed in October 2022.
                 </figcaption>
               </figure>
               <div className="brief" data-reveal>
@@ -295,7 +295,8 @@ export default function Home() {
           </SectionFront>
           <div className="sports-photos">
             <PressFigure photo={press.team} fig="Fig. 3." className="crop-wide" />
-            <PressFigure photo={press.serve} fig="Fig. 4." className="crop-wide" />
+            <PressFigure photo={press.golf} fig="Fig. 4." className="crop-tall golf-photo" />
+            <PressFigure photo={press.serve} fig="Fig. 5." className="crop-wide" />
           </div>
           <div className="sports">
             <article className="match" data-reveal>
@@ -364,7 +365,7 @@ export default function Home() {
             <article className="review">
               <p className="kicker">Live music · 2023 to 2025</p>
               <h3>On stage with the SUTD Bands Club</h3>
-              <PressFigure photo={press.stage} fig="Fig. 5." className="crop-tall low" />
+              <PressFigure photo={press.stage} fig="Fig. 6." className="crop-tall low" />
               <p>Between problem sets, Perdices played six shows with the SUTD Bands Club, from Camp Rock in September 2023 to SpringHeads 2025. Along the way came SpookyDookie, Night Fiesta, and the 2024 Freshmen Welcome Dinner.</p>
               <p className="review-verdict">Verdict: would book again.</p>
             </article>
@@ -380,7 +381,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="listings-foot">All performances with the SUTD Bands Club.</p>
-              <PressFigure photo={press.campRock} fig="Fig. 6." className="crop-wide" />
+              <PressFigure photo={press.campRock} fig="Fig. 7." className="crop-wide" />
             </div>
           </div>
         </section>
@@ -390,6 +391,7 @@ export default function Home() {
           <SectionFront letter="G" name="Society" id="society-title" title="Honours List">
             Awards and recognition, announced with the usual ceremony.
           </SectionFront>
+          <div className="honours-wrap">
           <ul className="honours">
             {honors.map((h, i) => (
               <li key={h.title} data-reveal style={{ ["--i" as string]: i }}>
@@ -399,6 +401,8 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <PressFigure photo={press.paref} fig="Fig. 8." className="crop-tall honours-photo" />
+          </div>
         </section>
 
         {/* ---------- Section H: Comics ---------- */}

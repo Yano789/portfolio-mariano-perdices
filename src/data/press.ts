@@ -32,4 +32,19 @@ export const press: Record<string, PressPhoto> = {
     alt: "Yano trying out a red electric guitar in a guitar shop",
     caption: "Trying one out, November 2026.",
   },
+  headshot: {
+    src: "/images/press/headshot-2022.jpg", w: 933, h: 1400,
+    alt: "Portrait of Yano in a navy blazer, arms crossed",
+    caption: "October 2022.",
+  },
+  golf: {
+    src: "/images/press/golf-2024.jpg", w: 960, h: 1280,
+    alt: "Yano and a friend on a golf course in San Francisco, aiming their club grips at the camera",
+    caption: "A foggy round in San Francisco, June 2024.",
+  },
+  paref: {
+    src: "/images/press/paref-recognition-2022.jpg", w: 1050, h: 1400,
+    alt: "Yano wearing a medal at PAREF Springdale School's Recognition Day",
+    caption: "Recognition Day at PAREF Springdale School, Cebu, June 2022.",
+  },
 };
