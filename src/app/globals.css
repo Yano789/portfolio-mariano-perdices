@@ -2138,3 +2138,88 @@ html {
     overflow-x: auto;
   }
 }
+
+/* Press photos */
+.press-fig .halftone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.press-fig.crop-wide .halftone {
+  aspect-ratio: 16 / 9;
+}
+.press-fig.crop-tall .halftone {
+  aspect-ratio: 4 / 5;
+}
+.press-fig.crop-wide img,
+.press-fig.crop-tall img {
+  height: 100%;
+  object-fit: cover;
+}
+.press-fig.low img {
+  object-position: 50% 72%;
+}
+.sports-photos {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+.review .press-fig {
+  margin-bottom: 1.25rem;
+}
+.listings .press-fig {
+  margin-top: 1.75rem;
+}
+.campus-photo {
+  margin-bottom: 1.5rem;
+}
+.ad-photo .press-fig {
+  margin: 0.25rem 0 0.75rem;
+}
+@media (max-width: 900px) {
+  .sports-photos {
+    grid-template-columns: 1fr;
+  }
+}
+.classifieds-skills .ad-wanted {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 3px double var(--ink);
+}
+.ad-wanted h3 {
+  font-size: 2.2rem;
+  letter-spacing: 0.12em;
+}
+.ad-wanted .ad-body {
+  font-size: 1.2rem;
+}
+.press-fig.crop-tall.low img {
+  object-position: 50% 88%;
+}
+@media (max-width: 600px) {
+  .classifieds-skills .ad-wanted {
+    grid-template-columns: 7rem 1fr;
+  }
+}
+.classifieds-skills .ad-wanted h3,
+.classifieds-skills .ad-wanted .ad-body {
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+.classifieds-skills .ad-wanted .ad-foot {
+  text-align: left;
+}
+.classifieds-skills .ad-wanted {
+  width: auto;
+  box-sizing: border-box;
+}
+.classifieds-skills .ad.ad-wanted {
+  padding: 1rem 1.25rem;
+}

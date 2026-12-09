@@ -9,6 +9,8 @@ import { NewsDate } from "@/components/NewsDate";
 import { Typed } from "@/components/Typed";
 import { Crossword } from "@/components/Crossword";
 import { Comic } from "@/components/Comic";
+import { PressFigure } from "@/components/PressFigure";
+import { press } from "@/data/press";
 import { person, experience, leadership, education, honors, certifications, skills, site, performances, fixtures, campusLife, currentCourses } from "@/data/profile";
 import { projects } from "@/data/projects";
 
@@ -269,6 +271,8 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
+              <div>
+              <PressFigure photo={press.berkeley} fig="Fig. 2." className="crop-tall campus-photo" />
               <aside className="timetable">
                 <h3 className="col-head">On the timetable</h3>
                 <p className="timetable-term">September term, 2026</p>
@@ -279,6 +283,7 @@ export default function Home() {
                 </ol>
                 <p className="timetable-note">Final year. Capstone in progress.</p>
               </aside>
+              </div>
             </div>
           </div>
         </section>
@@ -288,6 +293,10 @@ export default function Home() {
           <SectionFront letter="E" name="Sports" id="sports-title" title="Sports">
             Off the keyboard: volleyball, golf, and a few seasons in student leadership.
           </SectionFront>
+          <div className="sports-photos">
+            <PressFigure photo={press.team} fig="Fig. 3." className="crop-wide" />
+            <PressFigure photo={press.serve} fig="Fig. 4." className="crop-wide" />
+          </div>
           <div className="sports">
             <article className="match" data-reveal>
               <p className="kicker">Volleyball · 2024 to 2025</p>
@@ -355,6 +364,7 @@ export default function Home() {
             <article className="review">
               <p className="kicker">Live music · 2023 to 2025</p>
               <h3>On stage with the SUTD Bands Club</h3>
+              <PressFigure photo={press.stage} fig="Fig. 5." className="crop-tall low" />
               <p>Between problem sets, Perdices played six shows with the SUTD Bands Club, from Camp Rock in September 2023 to SpringHeads 2025. Along the way came SpookyDookie, Night Fiesta, and the 2024 Freshmen Welcome Dinner.</p>
               <p className="review-verdict">Verdict: would book again.</p>
             </article>
@@ -370,6 +380,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="listings-foot">All performances with the SUTD Bands Club.</p>
+              <PressFigure photo={press.campRock} fig="Fig. 6." className="crop-wide" />
             </div>
           </div>
         </section>
@@ -421,6 +432,14 @@ export default function Home() {
                 <p className="ad-foot">Enquiries: <a href={`mailto:${person.email}`}>email</a></p>
               </div>
             ))}
+            <div className="ad ad-wanted">
+              <PressFigure photo={press.guitar} className="crop-tall" />
+              <div>
+                <h3>Wanted</h3>
+                <p className="ad-body">One red electric guitar, as pictured. Will practise responsibly. Neighbours have been warned.</p>
+                <p className="ad-foot">Box 2026. Serious offers only.</p>
+              </div>
+            </div>
           </div>
         </section>
       </main>
