@@ -31,6 +31,10 @@ export function Contact() {
           </nav>
           <a href="/#front" className="to-top">Back to front page ↑</a>
         </div>
+        <p className="colophon">
+          Set in Playfair Display, Newsreader and IBM Plex Mono · Typeset in Next.js · Delivered by Vercel · No photographs were
+          harmed in the making of this edition
+        </p>
       </div>
     </footer>
   );

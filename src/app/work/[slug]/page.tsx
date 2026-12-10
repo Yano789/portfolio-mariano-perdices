@@ -21,7 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
-  const page = projects.findIndex((p) => p.slug === project.slug) + 2;
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  const page = index + 2;
+  // Two more stories from the section, wrapping round the list.
+  const more = [1, 2].map((k) => projects[(index + k) % projects.length]);
+  const words = [project.summary, ...project.sections.flatMap((s) => [s.body ?? "", ...(s.list ?? [])])].join(" ").split(/\s+/).length;
+  const minutes = Math.max(1, Math.round(words / 220));
 
   return (
     <>
@@ -37,6 +42,7 @@ export default async function ProjectPage({ params }: Props) {
         <dl className="facts">
           <div><dt>Filed</dt><dd>{project.year}</dd></div>
           <div><dt>Byline</dt><dd>Yano, {project.myRole}</dd></div>
+          <div><dt>Reading time</dt><dd>{minutes} min</dd></div>
           <div><dt>Built with</dt><dd>{project.tags.join(", ")}</dd></div>
           {project.link && (
             <div><dt>Source</dt><dd><a href={project.link.href} target="_blank" rel="noreferrer">{project.link.label}</a></dd></div>
@@ -102,6 +108,20 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </div>
         )}
+
+        <aside className="more-stories" aria-label="More from Technology">
+          <h2 className="col-head">More from Technology</h2>
+          <div className="more-grid">
+            {more.map((p) => (
+              <Link key={p.slug} href={`/work/${p.slug}`} className="more-story">
+                <span className="kicker">{p.myRole} · {p.year}</span>
+                <span className="more-title">{p.title}</span>
+                <span className="more-summary">{p.summary}</span>
+                <span className="continued">Turn to page C{projects.indexOf(p) + 2} →</span>
+              </Link>
+            ))}
+          </div>
+        </aside>
       </main>
       <Contact />
     </>

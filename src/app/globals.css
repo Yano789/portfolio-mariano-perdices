@@ -3076,3 +3076,59 @@ html[data-edition="evening"] .advert-box .btn.primary {
 .business .job-body .pull {
   text-align: center;
 }
+
+/* Project pages: more stories */
+.more-stories {
+  margin-top: 3.5rem;
+}
+.more-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1rem;
+}
+.more-story {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0 1.75rem 0.5rem 0;
+  text-decoration: none;
+  color: inherit;
+}
+.more-story + .more-story {
+  padding: 0 0 0.5rem 1.75rem;
+  border-left: 1px solid var(--rule);
+}
+.more-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.more-story:hover .more-title {
+  color: var(--green);
+}
+.more-summary {
+  color: var(--ink-soft);
+}
+@media (max-width: 640px) {
+  .more-grid {
+    grid-template-columns: 1fr;
+  }
+  .more-story + .more-story {
+    padding: 1.25rem 0 0;
+    margin-top: 1.25rem;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* Colophon */
+.colophon {
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: center;
+}
