@@ -111,7 +111,7 @@ export const honors = [
   { title: "ASEAN Undergraduate Scholarship", by: "SUTD", year: "2023" },
   { title: "Bene Award", by: "PAREF Springdale School", year: "2022" },
   { title: "Best Research Presenter", by: "PAREF Springdale School", year: "2022" },
-  { title: "Top of Batch 2022", by: "PAREF Springdale School", year: "2021" },
+  { title: "Top of the graduating batch, 1st of 38 (grade average 97)", by: "PAREF Springdale School", year: "2022" },
 ];
 
 export const certifications = [
@@ -238,7 +238,7 @@ export const community = [
     title: "PAREF Springdale student council",
     when: "2020 to 2022",
     detail:
-      "Elected Secretary, then Vice President. Ran school-wide events for around 500 students, with more than 1,000 attendees across them, most of it during pandemic-era schooling.",
+      "Elected Secretary, then Vice President. Ran school-wide events for around 500 students, with more than 1,000 attendees across them.",
   },
   {
     title: "Rotaract Club beach cleanup",

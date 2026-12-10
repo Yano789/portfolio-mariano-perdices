@@ -3054,3 +3054,10 @@ html[data-edition="evening"] .advert-box .btn.primary {
 .page-front .wire {
   max-width: calc(var(--max) - 2 * var(--gutter));
 }
+/* Narrow columns: ragged right reads better than rivers of justified space. */
+.business .job-body p,
+.markets-note,
+.dispatch p:not(.kicker) {
+  text-align: left;
+  hyphens: manual;
+}

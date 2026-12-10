@@ -231,7 +231,7 @@ export default function Home() {
               </h3>
               <p className="job-role">{fujifilm.role}, <em>{fujifilm.org}</em></p>
               <PressFigure slot={slots.innovfest} fig="Fig. 2." />
-              <div className="job-body columns-2">
+              <div className="job-body">
                 <p className="dropcap small">
                   Most companies don&rsquo;t need another big system. They need the forms, approvals and spreadsheets they already
                   have to stop eating people&rsquo;s afternoons. That was the brief in FUJIFILM Business Innovation Singapore&rsquo;s
