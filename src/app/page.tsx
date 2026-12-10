@@ -44,16 +44,16 @@ const stats = [
 
 /** The paper's sections, in order. Drives the front-page index and the mobile page turner. */
 const sections = [
-  { id: "work", letter: "B", name: "Business" },
-  { id: "projects", letter: "C", name: "Technology" },
-  { id: "campus", letter: "D", name: "Campus" },
-  { id: "opinion", letter: "E", name: "Opinion" },
-  { id: "sports", letter: "F", name: "Sports" },
-  { id: "arts", letter: "G", name: "Arts" },
-  { id: "society", letter: "H", name: "Society" },
-  { id: "comics", letter: "I", name: "Comics" },
-  { id: "puzzles", letter: "J", name: "Puzzles" },
-  { id: "about", letter: "K", name: "Classifieds" },
+  { id: "work", letter: "B", name: "Business", hook: "How an intern\u2019s apps took third at FUJIFILM\u2019s Innovfest" },
+  { id: "projects", letter: "C", name: "Technology", hook: "Six projects, from a clinic chatbot to cosmetics search" },
+  { id: "campus", letter: "D", name: "Campus", hook: "Five schools, four countries, dispatches from Berkeley and Madrid" },
+  { id: "opinion", letter: "E", name: "Opinion", hook: "Why an engineer should read history" },
+  { id: "sports", letter: "F", name: "Sports", hook: "A volleyball VP and two University Games" },
+  { id: "arts", letter: "G", name: "Arts", hook: "Six shows with the SUTD Bands Club, reviewed" },
+  { id: "society", letter: "H", name: "Society", hook: "Top of the batch, and 200 buckets of relief goods" },
+  { id: "puzzles", letter: "J", name: "Puzzles", hook: "The Yano Crossword: every answer is in this paper" },
+  { id: "comics", letter: "I", name: "Comics", hook: "" },
+  { id: "about", letter: "K", name: "Classifieds", hook: "" },
 ];
 
 /** A newspaper section front: "Section B" label, big title, and a standfirst. */
@@ -185,22 +185,25 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
-                <nav className="inside" aria-label="Inside today">
-                  <h2 className="brief-title">Inside today</h2>
-                  <ol>
-                    {sections.map((s) => (
-                      <li key={s.id}>
-                        <a href={`#${s.id}`}>
-                          <span className="inside-name">{s.name}</span>
-                          <span className="dots" aria-hidden="true" />
-                          <span className="inside-page">{s.letter}1</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
               </aside>
             </div>
+            <nav className="inside" aria-label="Inside today">
+              <h2 className="inside-title">Inside today</h2>
+              <ol>
+                {sections
+                  .filter((sec) => sec.hook)
+                  .map((sec) => (
+                    <li key={sec.id}>
+                      <a href={`#${sec.id}`}>
+                        <span className="inside-page">
+                          {sec.name} · {sec.letter}1
+                        </span>
+                        <span className="inside-hook">{sec.hook}</span>
+                      </a>
+                    </li>
+                  ))}
+              </ol>
+            </nav>
           </article>
 
           <div className="wire" aria-label="Skills">
