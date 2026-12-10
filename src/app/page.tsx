@@ -6,12 +6,30 @@ import { Timeline } from "@/components/Timeline";
 import { Marquee } from "@/components/Marquee";
 import { LocalTime } from "@/components/LocalTime";
 import { NewsDate } from "@/components/NewsDate";
-import { Typed } from "@/components/Typed";
 import { Crossword } from "@/components/Crossword";
 import { Comic } from "@/components/Comic";
 import { PressFigure } from "@/components/PressFigure";
-import { press } from "@/data/press";
-import { person, experience, leadership, education, honors, certifications, skills, site, performances, fixtures, campusLife, currentCourses } from "@/data/profile";
+import { FlipFolio } from "@/components/FlipFolio";
+import { slots } from "@/data/press";
+import {
+  person,
+  experience,
+  leadership,
+  education,
+  honors,
+  certifications,
+  skills,
+  site,
+  performances,
+  fixtures,
+  campusLife,
+  currentCourses,
+  languages,
+  community,
+  essays,
+  cfa,
+  research,
+} from "@/data/profile";
 import { projects } from "@/data/projects";
 
 // Philippines, Singapore, the US (Berkeley) and Spain (IE University), from `education`.
@@ -20,21 +38,33 @@ const COUNTRIES_STUDIED = 4;
 const stats = [
   { value: projects.length, label: "Projects shipped" },
   { value: experience.length, label: "Internships" },
-  { value: honors.length + certifications.length, label: "Awards and certificates" },
   { value: COUNTRIES_STUDIED, label: "Countries studied in" },
+  { value: languages.length, label: "Languages spoken" },
+];
+
+/** The paper's sections, in order. Drives the front-page index and the mobile page turner. */
+const sections = [
+  { id: "work", letter: "B", name: "Business" },
+  { id: "projects", letter: "C", name: "Technology" },
+  { id: "campus", letter: "D", name: "Campus" },
+  { id: "opinion", letter: "E", name: "Opinion" },
+  { id: "sports", letter: "F", name: "Sports" },
+  { id: "arts", letter: "G", name: "Arts" },
+  { id: "society", letter: "H", name: "Society" },
+  { id: "comics", letter: "I", name: "Comics" },
+  { id: "puzzles", letter: "J", name: "Puzzles" },
+  { id: "about", letter: "K", name: "Classifieds" },
 ];
 
 /** A newspaper section front: "Section B" label, big title, and a standfirst. */
 function SectionFront({ letter, name, id, title, children }: { letter: string; name: string; id: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="section-front" data-reveal>
+    <div className="section-front">
       <div className="section-tab">
         <span>Section {letter}</span>
         <span>{name}</span>
       </div>
-      <h2 id={id}>
-        <span className="mask"><span>{title}</span></span>
-      </h2>
+      <h2 id={id}>{title}</h2>
       <p>{children}</p>
     </div>
   );
@@ -47,150 +77,223 @@ export default function Home() {
     name: person.name,
     alternateName: person.nickname,
     url: site.url,
-    image: `${site.url}${person.avatar}`,
     jobTitle: "Computer Science and Design student",
     alumniOf: education.map((e) => e.school),
+    knowsLanguage: languages,
     sameAs: person.links.map((l) => l.href),
   };
 
   const allSkills = skills.flatMap((s) => s.items);
   const [lead, ...features] = projects;
+  const [fujifilm, aboitiz] = experience;
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <TopBar front />
 
-      {/* ---------- Nameplate ---------- */}
-      <header className="wrap nameplate">
-        <div className="ear">
-          <span className="ear-title">Singapore time</span>
-          <LocalTime timeZone={person.timeZone} />
-        </div>
-        <div className="flag-wrap">
-          <p className="flag-motto">All the work that&rsquo;s fit to print</p>
-          <p className="flag">The Yano Chronicle</p>
-        </div>
-        <a className="ear ear-right" href={`mailto:${person.email}`}>
-          <span className="ear-title">Now hiring?</span>
-          <span className="ear-body">{person.availability}</span>
-        </a>
-      </header>
-      <div className="wrap">
-        <div className="dateline">
-          <span>Vol. {new Date().getFullYear()}</span>
-          <NewsDate timeZone={person.timeZone} />
-          <span>{person.location} edition</span>
-          <span>Price: one email</span>
-        </div>
-      </div>
-
-      <main id="main">
-        {/* ---------- Front page lead story ---------- */}
-        <article className="wrap front-page" aria-labelledby="lead-title">
-          <p className="kicker">Front page · Profile</p>
-          <h1 id="lead-title" className="headline">
-            <span className="hl-line">Mariano Perdices</span>{" "}
-            <span className="hl-line">builds where data, software <em>and design</em> meet</span>
-          </h1>
-          <p className="deck">
-            The {person.headline} studies Computer Science and Design at SUTD, ships AI apps and machine learning models, and is open to
-            roles in {person.location}.
-          </p>
-          <div className="byline">
-            <span>By <strong>Yano</strong>, staff writer</span>
-            <Typed prefix="Latest wire: I build" words={["machine learning models.", "AI apps.", "tools that automate busywork.", "things people enjoy using."]} />
+      <main id="main" className="paper">
+        {/* ================= Page A: the front page ================= */}
+        <div className="page page-front" id="front" data-page="A1" data-name="Front page">
+          <header className="wrap nameplate">
+            <div className="ear">
+              <span className="ear-title">Singapore time</span>
+              <LocalTime timeZone={person.timeZone} />
+            </div>
+            <div className="flag-wrap">
+              <p className="flag-motto">All the work that&rsquo;s fit to print</p>
+              <p className="flag">The Yano Chronicle</p>
+            </div>
+            <a className="ear ear-right" href={`mailto:${person.email}`}>
+              <span className="ear-title">Now hiring?</span>
+              <span className="ear-body">{person.availability}</span>
+            </a>
+          </header>
+          <div className="wrap">
+            <div className="dateline">
+              <span>Vol. {new Date().getFullYear()}</span>
+              <NewsDate timeZone={person.timeZone} />
+              <span>{person.location} edition</span>
+              <span>Price: one email</span>
+            </div>
           </div>
 
-          <div className="front-grid">
-            <div className="story columns-3">
-              <p className="dropcap">
-                Hi, I&rsquo;m <strong>Yano</strong>. {person.intro}
-              </p>
-              <p>
-                I grew up in Cebu in the Philippines and came to Singapore as an ASEAN Scholar. Along the way I&rsquo;ve studied at UC
-                Berkeley, done an exchange at IE University, competed in the CFA Research Challenge, and earned an AI product certificate
-                from MIT.
-              </p>
-              <p>
-                Most recently I was a Digital Transformation intern at FUJIFILM Business Innovation, building internal apps and
-                automating workflows, after an internship at Aboitiz Data Innovation turning PDFs into a partner database.
-              </p>
-              <p className="pull">&ldquo;Tools that take repetitive work off people&rsquo;s plates.&rdquo;</p>
-              <p>
-                I&rsquo;m in the final stretch of my degree and graduate in 2027. {person.availability} Email is the quickest way to
-                reach me, or book a 30-minute call.
-              </p>
-              <p className="story-links">
-                <a href={`mailto:${person.email}`}>Write to the editor</a>
-                <a href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
-                {person.links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
-                ))}
-              </p>
+          <article className="wrap front-page" aria-labelledby="lead-title">
+            <p className="kicker">Front page · Profile</p>
+            <h1 id="lead-title" className="headline">
+              <span className="hl-line">Mariano Perdices</span>{" "}
+              <span className="hl-line">builds where data, software <em>and design</em> meet</span>
+            </h1>
+            <p className="deck">
+              From a top-of-batch STEM student in Cebu to a final-year ASEAN Scholar at SUTD: two internships, six shipped projects, a
+              national finals pitch, and a habit of turning messy information into something people can use.
+            </p>
+            <div className="byline">
+              <span>By <strong>Yano</strong>, staff writer</span>
+              <span>Filed from {person.location}</span>
             </div>
 
-            <aside className="front-side">
-              <figure className="plate">
-                <div className="halftone">
-                  <Image className="avatar" src={press.headshot.src} alt={press.headshot.alt} width={press.headshot.w} height={press.headshot.h} sizes="(max-width: 900px) 100vw, 20rem" priority />
-                </div>
-                <figcaption>
-                  <strong>Fig. 1.</strong> Mariano &ldquo;Yano&rdquo; Perdices, photographed in October 2022.
-                </figcaption>
-              </figure>
-              <div className="brief" data-reveal>
-                <h2 className="brief-title">In brief</h2>
-                <ul className="stats">
-                  {stats.map((s, i) => (
-                    <li key={s.label} style={{ ["--i" as string]: i }}>
-                      <span className="stat-num" data-count={s.value}>{s.value}</span>
-                      <span className="stat-label">{s.label}</span>
-                    </li>
+            <div className="front-grid">
+              <div className="story columns-3">
+                <p className="dropcap">
+                  Hi, I&rsquo;m <strong>Yano</strong>. I study Computer Science and Design at SUTD, where I&rsquo;m in my final year
+                  and starting my capstone. Most of what I build sits where data, software and design overlap: a model that explains
+                  food security across 187 countries, a scanner that reads medicine labels for caregivers, a chatbot that turns a
+                  doctor&rsquo;s consultation into a structured report.
+                </p>
+                <p>
+                  I grew up in Cebu, in the Philippines, and finished first of 38 in my graduating batch at PAREF Springdale, where a
+                  study on screen time and how long teenagers take to fall asleep won Best Research Presenter. At 18 I moved to
+                  Singapore, took a diploma at PSB Academy, and at the same time spent ten months at Aboitiz Data Innovation writing
+                  Python that turned stacks of partner PDFs into a database people could actually query.
+                </p>
+                <p>
+                  SUTD came next, on an ASEAN Scholarship. Since then I&rsquo;ve made the CFA Research Challenge national finals with
+                  a contrarian sell call, looked after a floor of residents as a House Guardian, served as vice president of the
+                  volleyball club, played guitar with the Bands Club, and interned at FUJIFILM Business Innovation, where our team
+                  placed third at Innovfest. I&rsquo;ve also studied cities at UC Berkeley for a summer and spent a semester at IE
+                  University in Madrid.
+                </p>
+                <p className="pull">
+                  &ldquo;The balance required between ideal technical solutions and practical implementation constraints.&rdquo;
+                  <span className="pull-credit">From Yano&rsquo;s IM-CONNECTED project report, on what the project taught</span>
+                </p>
+                <p>
+                  I graduate in 2027. {person.availability} I&rsquo;m most interested in data, AI and software roles where the
+                  problem is real and a little untidy. Email is the quickest way to reach me, or book a 30-minute call.
+                </p>
+                <p className="story-links">
+                  <a href={`mailto:${person.email}`}>Write to the editor</a>
+                  <a href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
+                  {person.links.map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
                   ))}
-                </ul>
+                </p>
               </div>
-            </aside>
-          </div>
-        </article>
 
-        <div className="wire" aria-label="Skills">
-          <span className="wire-label">Skills wire</span>
-          <Marquee items={allSkills} />
+              <aside className="front-side">
+                <PressFigure slot={slots.headshot} fig="Fig. 1." className="plate" />
+                <div className="brief">
+                  <h2 className="brief-title">In brief</h2>
+                  <ul className="stats">
+                    {stats.map((s) => (
+                      <li key={s.label}>
+                        <span className="stat-num">{s.value}</span>
+                        <span className="stat-label">{s.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <nav className="inside" aria-label="Inside today">
+                  <h2 className="brief-title">Inside today</h2>
+                  <ol>
+                    {sections.map((s) => (
+                      <li key={s.id}>
+                        <a href={`#${s.id}`}>
+                          <span className="inside-name">{s.name}</span>
+                          <span className="dots" aria-hidden="true" />
+                          <span className="inside-page">{s.letter}1</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </aside>
+            </div>
+          </article>
+
+          <div className="wire" aria-label="Skills">
+            <span className="wire-label">Skills wire</span>
+            <Marquee items={allSkills} />
+            <span className="wire-hint" aria-hidden="true">Drag me</span>
+          </div>
+          <p className="turn-hint" aria-hidden="true">Swipe to turn the page <span>→</span></p>
         </div>
 
-        {/* ---------- Section B: Business (work) ---------- */}
-        <section className="wrap section" id="work" aria-labelledby="work-title">
+        {/* ================= Section B: Business ================= */}
+        <section className="page wrap section" id="work" aria-labelledby="work-title" data-page="B1" data-name="Business">
           <SectionFront letter="B" name="Business" id="work-title" title="Business">
-            Two internships so far: one turning documents into data, one turning manual processes into apps.
+            Two internships, two years and two industries apart: one turning documents into data, one turning manual processes
+            into apps.
           </SectionFront>
-          <div className="jobs">
-            {experience.map((job, i) => (
-              <article className="job" key={job.org} data-reveal style={{ ["--i" as string]: i }}>
-                <p className="kicker">
-                  {job.start} to {job.end} · {job.place}
+
+          <div className="business">
+            <article className="job job-lead">
+              <p className="kicker">
+                {fujifilm.start} to {fujifilm.end} · {fujifilm.place}
+              </p>
+              <h3>
+                At FUJIFILM, an intern&rsquo;s apps take third at Innovfest
+              </h3>
+              <p className="job-role">{fujifilm.role}, <em>{fujifilm.org}</em></p>
+              <PressFigure slot={slots.innovfest} fig="Fig. 2." />
+              <div className="job-body columns-2">
+                <p className="dropcap small">
+                  Most companies don&rsquo;t need another big system. They need the forms, approvals and spreadsheets they already
+                  have to stop eating people&rsquo;s afternoons. That was the brief in FUJIFILM Business Innovation Singapore&rsquo;s
+                  digital transformation team, where Perdices built internal apps in Microsoft Power Apps and wired up business
+                  workflows in Power Automate and SharePoint.
                 </p>
-                <h3>
-                  {job.role}, <em>{job.org}</em>
-                </h3>
-                <div className="job-body">
-                  {job.points.map((p, k) => (
-                    <p key={p} className={k === 0 ? "dropcap small" : undefined}>{p}</p>
-                  ))}
-                </div>
-                <p className="filed">Filed under: {job.skills.join(", ")}</p>
-              </article>
-            ))}
+                <p>
+                  Work like that starts with the people who run a process every day: which steps they repeat, where things wait for
+                  an approval, what a flow could take over. The team&rsquo;s entry placed third at FBSG Innovfest, the company&rsquo;s internal
+                  innovation competition.
+                </p>
+              </div>
+              <p className="filed">Filed under: {fujifilm.skills.join(", ")}</p>
+            </article>
+
+            <article className="job">
+              <p className="kicker">
+                {aboitiz.start} to {aboitiz.end} · {aboitiz.place}
+              </p>
+              <h3>Turning a pile of PDFs into a partner network</h3>
+              <p className="job-role">{aboitiz.role} intern, <em>{aboitiz.org}</em></p>
+              <PressFigure slot={slots.aboitiz} fig="Fig. 3." />
+              <div className="job-body">
+                <p className="dropcap small">
+                  Aboitiz Data Innovation, the AI arm of one of the Philippines&rsquo; oldest conglomerates, had partner
+                  information scattered across unstructured PDFs. Perdices wrote Python on Databricks to clean and parse them into
+                  a structured Partner Relationship Management database.
+                </p>
+                <p>
+                  Then came the question of what the data said. Mapping the multivariable datasets as network graphs in Gephi made
+                  the relationships between partners visible at a glance, to people who would never open a notebook. The role ran
+                  alongside a full-time diploma at PSB Academy.
+                </p>
+              </div>
+              <p className="filed">Filed under: {aboitiz.skills.join(", ")}</p>
+            </article>
+
+            <aside className="markets">
+              <h3 className="col-head">Markets</h3>
+              <p className="markets-sub">CFA Institute Research Challenge</p>
+              <table className="ticker-table">
+                <tbody>
+                  <tr><th scope="row">Company</th><td>{cfa.company}</td></tr>
+                  <tr><th scope="row">Ticker</th><td>{cfa.ticker}</td></tr>
+                  <tr><th scope="row">Our call</th><td><span className="call-sell">{cfa.call} ▼</span></td></tr>
+                  <tr><th scope="row">Result</th><td>{cfa.result}</td></tr>
+                  <tr><th scope="row">Earlier</th><td>{cfa.internal}</td></tr>
+                  <tr><th scope="row">Season</th><td>{cfa.when}</td></tr>
+                </tbody>
+              </table>
+              <p className="markets-note">
+                In first term at SUTD, Perdices joined a five-month equity research sprint: build the model, write the report,
+                defend it to a panel of charterholders. The team made a contrarian call, a sell on Sembcorp Industries, won SUTD&rsquo;s internal selection, and reached the Singapore national finals.
+              </p>
+              <PressFigure slot={slots.cfa} fig="Fig. 4." />
+            </aside>
           </div>
         </section>
 
-        {/* ---------- Section C: Technology (projects) ---------- */}
-        <section className="wrap section" id="projects" aria-labelledby="projects-title">
+        {/* ================= Section C: Technology ================= */}
+        <section className="page wrap section" id="projects" aria-labelledby="projects-title" data-page="C1" data-name="Technology">
           <SectionFront letter="C" name="Technology" id="projects-title" title="Technology">
-            Hackathon builds, coursework and personal projects.
+            Hackathon builds, coursework and personal projects. Each one has a full write-up on its own page.
           </SectionFront>
 
-          <Link href={`/work/${lead.slug}`} className="feature-lead" data-reveal>
+          <Link href={`/work/${lead.slug}`} className="feature-lead">
             {lead.cover && (
               <div className="halftone feature-img">
                 <Image src={lead.cover} alt="" fill sizes="(max-width: 900px) 100vw, 700px" />
@@ -204,10 +307,11 @@ export default function Home() {
               <span className="continued">Continued on page C2 →</span>
             </div>
           </Link>
+          <PressFigure slot={slots.hackathon} fig="Fig. 5." className="hackathon-photo" />
 
           <div className="features">
             {features.map((p, i) => (
-              <Link key={p.slug} href={`/work/${p.slug}`} className="feature" data-reveal style={{ ["--i" as string]: i % 3 }}>
+              <Link key={p.slug} href={`/work/${p.slug}`} className="feature">
                 {p.cover ? (
                   <div className="halftone feature-img">
                     <Image src={p.cover} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px" />
@@ -220,7 +324,7 @@ export default function Home() {
               </Link>
             ))}
             {features.length % 3 !== 0 && (
-              <a className="feature editors-note" href="https://github.com/Yano789" target="_blank" rel="noreferrer" data-reveal>
+              <a className="feature editors-note" href="https://github.com/Yano789" target="_blank" rel="noreferrer">
                 <p className="kicker">Editor&rsquo;s note</p>
                 <h3>More in the archive</h3>
                 <p>Coursework, labs and smaller experiments live on GitHub.</p>
@@ -230,13 +334,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Section D: Campus (education + timeline) ---------- */}
-        <section className="wrap section" id="campus" aria-labelledby="campus-title">
+        {/* ================= Section D: Campus ================= */}
+        <section className="page wrap section" id="campus" aria-labelledby="campus-title" data-page="D1" data-name="Campus">
           <SectionFront letter="D" name="Campus" id="campus-title" title="Campus">
             Five schools in four countries, and what happened when.
           </SectionFront>
+          <PressFigure slot={slots.campus} fig="Fig. 6." className="campus-banner" />
           <div className="campus">
-            <div className="campus-list" data-reveal>
+            <div className="campus-list">
               <h3 className="col-head">Schools attended</h3>
               <ul className="list">
                 {education.map((e) => (
@@ -259,7 +364,41 @@ export default function Home() {
             <div className="campus-chart">
               <Timeline />
             </div>
-            <div className="campus-extra">
+          </div>
+
+          <div className="dispatches">
+            <article className="dispatch">
+              <p className="kicker">Dispatch · Berkeley, California · Summer 2024</p>
+              <h3>Reading a city by walking it</h3>
+              <PressFigure slot={slots.berkeley} fig="Fig. 7." />
+              <p>
+                A summer at UC Berkeley meant two courses, Field Study of Buildings and Cities, and Technology, Society and Culture,
+                and a lot of walking. The field reports went from Alcatraz, a maximum-security prison turned tourist draw, to
+                Oakland&rsquo;s First Baptist Church, finished just before the 1906 earthquake and still anchoring Uptown, to the
+                sculpted &ldquo;broccoli trees&rdquo; of Jefferson Avenue and how a street&rsquo;s shade changes who stops to talk.
+              </p>
+            </article>
+            <article className="dispatch">
+              <p className="kicker">Dispatch · Madrid · Spring 2026</p>
+              <h3>A semester of AI in Madrid</h3>
+              <PressFigure slot={slots.madrid} fig="Fig. 8." />
+              <p>
+                From January to May 2026, Perdices swapped Upper Changi for IE University&rsquo;s Computer Science and Artificial
+                Intelligence programme in Madrid. Spanish is one of three languages Perdices speaks, alongside English and Cebuano,
+                which made the move less of a leap than it looks on paper.
+              </p>
+            </article>
+            <div className="campus-side">
+              <aside className="timetable">
+                <h3 className="col-head">On the timetable</h3>
+                <p className="timetable-term">September term, 2026</p>
+                <ol>
+                  {currentCourses.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ol>
+                <p className="timetable-note">Final year. Capstone in progress.</p>
+              </aside>
               <div>
                 <h3 className="col-head">Around campus</h3>
                 <ul className="list">
@@ -271,45 +410,75 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-              <div>
-              <PressFigure photo={press.berkeley} fig="Fig. 2." className="crop-tall campus-photo" />
-              <aside className="timetable">
-                <h3 className="col-head">On the timetable</h3>
-                <p className="timetable-term">September term, 2026</p>
-                <ol>
-                  {currentCourses.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ol>
-                <p className="timetable-note">Final year. Capstone in progress.</p>
-              </aside>
-              </div>
+              <PressFigure slot={slots.houseGuardian} fig="Fig. 9." />
             </div>
           </div>
         </section>
 
-        {/* ---------- Section E: Sports ---------- */}
-        <section className="wrap section" id="sports" aria-labelledby="sports-title">
-          <SectionFront letter="E" name="Sports" id="sports-title" title="Sports">
-            Off the keyboard: volleyball, golf, and a few seasons in student leadership.
+        {/* ================= Section E: Opinion ================= */}
+        <section className="page wrap section" id="opinion" aria-labelledby="opinion-title" data-page="E1" data-name="Opinion">
+          <SectionFront letter="E" name="Opinion" id="opinion-title" title="Opinion &amp; Essays">
+            A Computer Science and Design degree at SUTD comes with a humanities spine. Some of what came out of it.
+          </SectionFront>
+          <div className="opinion">
+            <article className="editorial">
+              <p className="kicker">The editor&rsquo;s view</p>
+              <h3>Why an engineer should read history</h3>
+              <p className="dropcap small">
+                Technology rarely arrives on neutral ground. Who gains from a new tool depends on who already holds power, and
+                that question is older than any programming language. It runs through the essays below, from a book on a thousand
+                years of technology and inequality, to a 1964 history of the Opium War, to a prison on an island in San Francisco
+                Bay.
+              </p>
+              <p>
+                It runs through this term&rsquo;s timetable too, where Philosophy of Artificial Intelligence sits next to Compiler
+                Design. The best software Perdices has worked on came from understanding the people around it first: caregivers,
+                clinic staff, colleagues buried in paperwork.
+              </p>
+            </article>
+            <div className="op-eds">
+              {essays.map((e) => (
+                <article className="op-ed" key={e.title}>
+                  <p className="kicker">{e.kicker}</p>
+                  <h3>{e.title}</h3>
+                  <p className="op-source">{e.source}</p>
+                  <p>{e.standfirst}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= Section F: Sports ================= */}
+        <section className="page wrap section" id="sports" aria-labelledby="sports-title" data-page="F1" data-name="Sports">
+          <SectionFront letter="F" name="Sports" id="sports-title" title="Sports">
+            Off the keyboard: volleyball, golf, and two university games.
           </SectionFront>
           <div className="sports-photos">
-            <PressFigure photo={press.team} fig="Fig. 3." className="crop-wide" />
-            <PressFigure photo={press.golf} fig="Fig. 4." className="crop-tall golf-photo" />
-            <PressFigure photo={press.serve} fig="Fig. 5." className="crop-wide" />
+            <PressFigure slot={slots.spike} fig="Fig. 10." />
+            <PressFigure slot={slots.golf} fig="Fig. 11." className="fill golf-photo" />
+            <PressFigure slot={slots.team} fig="Fig. 12." />
           </div>
           <div className="sports">
-            <article className="match" data-reveal>
+            <article className="match">
               <p className="kicker">Volleyball · 2024 to 2025</p>
-              <h3>Perdices named Vice President of SUTD Volleyball Club</h3>
-              <p>Served a season as Vice President of the SUTD Volleyball Club, helping run the club alongside a full course load. Represented SUTD at the Singapore University Games in 2024 and was back on court for the 2025 edition.</p>
+              <h3>Perdices named Vice President of SUTD Volleyball</h3>
+              <p>
+                Running a club at a university where every week has a deadline is mostly logistics: court bookings, training
+                rosters, and getting a squad to the Singapore University Games. Perdices did that for a season as vice president,
+                represented SUTD at the 2024 Games, staffed the club&rsquo;s booth at the Fifth Row Showcase and Open House, and was
+                back on court as a player at SUniG 2025.
+              </p>
             </article>
-            <article className="match" data-reveal style={{ ["--i" as string]: 1 }}>
+            <article className="match">
               <p className="kicker">Golf · 2025 to now</p>
               <h3>Keeping score: Secretary of the Golf Interest Group</h3>
-              <p>Secretary of SUTD&rsquo;s Golf Interest Group since 2025, handling the club&rsquo;s paperwork between rounds.</p>
+              <p>
+                Secretary of SUTD&rsquo;s Golf Interest Group since 2025, handling the club&rsquo;s paperwork, sign-ups and range
+                sessions. The handicap is not for publication.
+              </p>
             </article>
-            <div className="scoreboard" data-reveal style={{ ["--i" as string]: 2 }}>
+            <div className="scoreboard">
               <h3 className="col-head">Leadership standings</h3>
               <table>
                 <thead>
@@ -356,17 +525,21 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Section F: Arts ---------- */}
-        <section className="wrap section" id="arts" aria-labelledby="arts-title">
-          <SectionFront letter="F" name="Arts" id="arts-title" title="Arts &amp; Entertainment">
+        {/* ================= Section G: Arts ================= */}
+        <section className="page wrap section" id="arts" aria-labelledby="arts-title" data-page="G1" data-name="Arts">
+          <SectionFront letter="G" name="Arts" id="arts-title" title="Arts &amp; Entertainment">
             Reviews, listings, and the occasional encore.
           </SectionFront>
           <div className="arts">
             <article className="review">
               <p className="kicker">Live music · 2023 to 2025</p>
               <h3>On stage with the SUTD Bands Club</h3>
-              <PressFigure photo={press.stage} fig="Fig. 6." className="crop-tall low" />
-              <p>Between problem sets, Perdices played six shows with the SUTD Bands Club, from Camp Rock in September 2023 to SpringHeads 2025. Along the way came SpookyDookie, Night Fiesta, and the 2024 Freshmen Welcome Dinner.</p>
+              <PressFigure slot={slots.stage} fig="Fig. 13." />
+              <p>
+                Between problem sets, Perdices played six shows with the SUTD Bands Club, from Camp Rock, a few weeks into first year, to
+                SpringHeads 2025. Along the way came SpookyDookie, Night Fiesta and the 2024 Freshmen Welcome Dinner, which
+                Perdices played a few weeks after leading a group of those same freshmen through orientation.
+              </p>
               <p className="review-verdict">Verdict: would book again.</p>
             </article>
             <div className="listings">
@@ -381,63 +554,87 @@ export default function Home() {
                 ))}
               </ul>
               <p className="listings-foot">All performances with the SUTD Bands Club.</p>
-              <PressFigure photo={press.campRock} fig="Fig. 7." className="crop-wide" />
+              <PressFigure slot={slots.band} fig="Fig. 14." />
             </div>
           </div>
         </section>
 
-        {/* ---------- Section G: Society (honours) ---------- */}
-        <section className="wrap section" id="society" aria-labelledby="society-title">
-          <SectionFront letter="G" name="Society" id="society-title" title="Honours List">
-            Awards and recognition, announced with the usual ceremony.
+        {/* ================= Section H: Society ================= */}
+        <section className="page wrap section" id="society" aria-labelledby="society-title" data-page="H1" data-name="Society">
+          <SectionFront letter="H" name="Society" id="society-title" title="Honours &amp; Community">
+            Awards and recognition, announced with the usual ceremony, and the work that came before them.
           </SectionFront>
           <div className="honours-wrap">
-          <ul className="honours">
-            {honors.map((h, i) => (
-              <li key={h.title} data-reveal style={{ ["--i" as string]: i }}>
-                <span className="honour-year">{h.year}</span>
-                <span className="honour-title">{h.title}</span>
-                <span className="honour-by">{h.by}</span>
-              </li>
-            ))}
-          </ul>
-          <PressFigure photo={press.paref} fig="Fig. 8." className="crop-tall honours-photo" />
+            <div>
+              <h3 className="col-head">Honours list</h3>
+              <ul className="honours">
+                {honors.map((h) => (
+                  <li key={h.title}>
+                    <span className="honour-year">{h.year}</span>
+                    <span className="honour-title">{h.title}</span>
+                    <span className="honour-by">{h.by}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="research-note">
+                <strong>On the research:</strong> the Best Research Presenter award was for &ldquo;{research.title},&rdquo; a
+                study of whether more time on screens means taking longer to fall asleep.
+              </p>
+            </div>
+            <PressFigure slot={slots.recognition} fig="Fig. 15." className="honours-photo" />
+          </div>
+
+          <div className="community">
+            <h3 className="col-head">In the community</h3>
+            <div className="community-grid">
+              {community.map((c) => (
+                <article key={c.title} className="community-item">
+                  <p className="kicker">{c.when}</p>
+                  <h4>{c.title}</h4>
+                  <p>{c.detail}</p>
+                </article>
+              ))}
+              <PressFigure slot={slots.outreach} fig="Fig. 16." />
+            </div>
           </div>
         </section>
 
-        {/* ---------- Section H: Comics ---------- */}
-        <section className="wrap section" id="comics" aria-labelledby="comics-title">
-          <SectionFront letter="H" name="Comics" id="comics-title" title="The Funny Pages">
+        {/* ================= Section I: Comics ================= */}
+        <section className="page wrap section" id="comics" aria-labelledby="comics-title" data-page="I1" data-name="Comics">
+          <SectionFront letter="I" name="Comics" id="comics-title" title="The Funny Pages">
             A strip about every developer&rsquo;s favourite way to spend an afternoon.
           </SectionFront>
-          <div data-reveal>
-            <Comic />
-          </div>
+          <Comic />
         </section>
 
-        {/* ---------- Section I: Puzzles ---------- */}
-        <section className="wrap section" id="puzzles" aria-labelledby="puzzles-title">
-          <SectionFront letter="I" name="Puzzles" id="puzzles-title" title="The Yano Crossword">
-            Every answer is somewhere on this page. Click a square, type, and press Check when you&rsquo;re done.
+        {/* ================= Section J: Puzzles ================= */}
+        <section className="page wrap section" id="puzzles" aria-labelledby="puzzles-title" data-page="J1" data-name="Puzzles">
+          <SectionFront letter="J" name="Puzzles" id="puzzles-title" title="The Yano Crossword">
+            Every answer is somewhere in this paper. Tap a square, type, and press Check when you&rsquo;re done.
           </SectionFront>
           <Crossword />
         </section>
 
-        {/* ---------- Classifieds ---------- */}
-        <section className="wrap section" id="about" aria-labelledby="about-title">
-          <SectionFront letter="J" name="Classifieds" id="about-title" title="Classifieds">
+        {/* ================= Section K: Classifieds ================= */}
+        <section className="page wrap section" id="about" aria-labelledby="about-title" data-page="K1" data-name="Classifieds">
+          <SectionFront letter="K" name="Classifieds" id="about-title" title="Classifieds">
             Skills available for hire. Enquire within.
           </SectionFront>
           <div className="classifieds classifieds-skills">
-            {skills.map((s, i) => (
-              <div className="ad ad-boxed" key={s.group} data-reveal style={{ ["--i" as string]: i }}>
+            {skills.map((s) => (
+              <div className="ad ad-boxed" key={s.group}>
                 <h3>{s.group}</h3>
                 <p className="ad-body">{s.items.join(" · ")}</p>
                 <p className="ad-foot">Enquiries: <a href={`mailto:${person.email}`}>email</a></p>
               </div>
             ))}
+            <div className="ad ad-boxed">
+              <h3>Translation services</h3>
+              <p className="ad-body">{languages.join(" · ")}. Fluent in all three, and in Python.</p>
+              <p className="ad-foot">Rates on request.</p>
+            </div>
             <div className="ad ad-wanted">
-              <PressFigure photo={press.guitar} className="crop-tall" />
+              <PressFigure slot={slots.guitar} />
               <div>
                 <h3>Wanted</h3>
                 <p className="ad-body">One red electric guitar, as pictured. Will practise responsibly. Neighbours have been warned.</p>
@@ -446,8 +643,12 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <div className="page page-back" id="back" data-page="L1" data-name="Contact">
+          <Contact />
+        </div>
       </main>
-      <Contact />
+      <FlipFolio />
     </>
   );
 }

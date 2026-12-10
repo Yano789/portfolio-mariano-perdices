@@ -1,19 +1,29 @@
 import Link from "next/link";
 
+const NAV = [
+  { href: "/#work", sec: "B", label: "Business" },
+  { href: "/#projects", sec: "C", label: "Tech" },
+  { href: "/#campus", sec: "D", label: "Campus" },
+  { href: "/#opinion", sec: "E", label: "Opinion" },
+  { href: "/#sports", sec: "F", label: "Sports" },
+  { href: "/#arts", sec: "G", label: "Arts" },
+  { href: "/#society", sec: "H", label: "Society" },
+  { href: "/#puzzles", sec: "J", label: "Puzzles" },
+  { href: "/#contact", sec: "✉", label: "Contact" },
+];
+
 export function TopBar({ front = false }: { front?: boolean }) {
   return (
     <header className={`topbar-shell${front ? " front" : ""}`}>
       <div className="wrap topbar">
         <Link className="home" href="/">The Yano Chronicle</Link>
         <nav aria-label="Sections">
-          <Link href="/#work"><span className="sec">B</span>Business</Link>
-          <Link href="/#projects"><span className="sec">C</span>Tech</Link>
-          <Link href="/#campus"><span className="sec">D</span>Campus</Link>
-          <Link href="/#sports"><span className="sec">E</span>Sports</Link>
-          <Link href="/#arts"><span className="sec">F</span>Arts</Link>
-          <Link href="/#comics"><span className="sec">H</span>Comics</Link>
-          <Link href="/#puzzles"><span className="sec">I</span>Puzzles</Link>
-          <Link href="/#contact"><span className="sec">✉</span>Contact</Link>
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href}>
+              <span className="sec">{n.sec}</span>
+              {n.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

@@ -2013,18 +2013,50 @@ html {
   animation: none !important;
   transition: none !important;
 }
+/* The skills wire is the one thing on the front page that moves: it drifts
+   like a news ticker, and readers can drag or swipe it. Driven from JS. */
+.marquee {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+}
+.marquee::-webkit-scrollbar {
+  display: none;
+}
+.marquee.grabbing {
+  cursor: grabbing;
+}
+.marquee:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
 .marquee-inner {
-  width: auto;
-}
-.marquee-run {
-  flex-wrap: wrap;
-  row-gap: 0.2rem;
-}
-.marquee-run li {
-  white-space: normal;
+  width: max-content;
 }
 .wire .marquee {
-  padding-left: 1.25rem;
+  padding-left: 0;
+}
+.wire-hint {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 0 0.9rem;
+  border-left: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+@media (max-width: 640px) {
+  .wire-hint {
+    display: none;
+  }
 }
 
 /* Campus: around campus + timetable */
@@ -2145,83 +2177,6 @@ html {
   width: 100%;
   height: auto;
 }
-.press-fig.crop-wide .halftone {
-  aspect-ratio: 16 / 9;
-}
-.press-fig.crop-tall .halftone {
-  aspect-ratio: 4 / 5;
-}
-.press-fig.crop-wide img,
-.press-fig.crop-tall img {
-  height: 100%;
-  object-fit: cover;
-}
-.press-fig.low img {
-  object-position: 50% 72%;
-}
-.sports-photos {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 1.5rem 2rem;
-  margin-bottom: 2.5rem;
-}
-.sports-photos .golf-photo {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-.sports-photos .golf-photo {
-  display: flex;
-  flex-direction: column;
-}
-.sports-photos .golf-photo .halftone {
-  flex: 1;
-  aspect-ratio: auto;
-  min-height: 0;
-}
-.sports-photos .golf-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  object-position: 50% 62%;
-}
-.plate .avatar {
-  object-position: 50% 15%;
-}
-.honours-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 16rem;
-  gap: 2.5rem;
-  align-items: start;
-}
-@media (max-width: 900px) {
-  .sports-photos .golf-photo {
-    grid-column: auto;
-    grid-row: auto;
-  }
-  .sports-photos .golf-photo .halftone {
-    aspect-ratio: 4 / 5;
-  }
-  .honours-wrap {
-    grid-template-columns: 1fr;
-  }
-}
-.review .press-fig {
-  margin-bottom: 1.25rem;
-}
-.listings .press-fig {
-  margin-top: 1.75rem;
-}
-.campus-photo {
-  margin-bottom: 1.5rem;
-}
-.ad-photo .press-fig {
-  margin: 0.25rem 0 0.75rem;
-}
-@media (max-width: 900px) {
-  .sports-photos {
-    grid-template-columns: 1fr;
-  }
-}
 .classifieds-skills .ad-wanted {
   grid-column: 1 / -1;
   display: grid;
@@ -2238,9 +2193,6 @@ html {
 }
 .ad-wanted .ad-body {
   font-size: 1.2rem;
-}
-.press-fig.crop-tall.low img {
-  object-position: 50% 88%;
 }
 @media (max-width: 600px) {
   .classifieds-skills .ad-wanted {
@@ -2262,4 +2214,655 @@ html {
 }
 .classifieds-skills .ad.ad-wanted {
   padding: 1rem 1.25rem;
+}
+
+/* =========================================================
+   Photo slots: "photo to come" boxes, hatched like an
+   unfilled plate on a paste-up board.
+   ========================================================= */
+.press-fig {
+  margin: 0;
+}
+.press-fig .slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 1.25rem;
+  text-align: center;
+  border: 1px solid var(--ink);
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 9px, rgba(31, 28, 23, 0.07) 9px 10px),
+    var(--paper-raised);
+  box-shadow: inset 0 0 0 6px var(--paper-raised), inset 0 0 0 7px var(--rule);
+}
+.press-fig.ratio-portrait .slot {
+  aspect-ratio: 4 / 5;
+}
+.press-fig.ratio-wide .slot {
+  aspect-ratio: 16 / 9;
+}
+.press-fig.ratio-square .slot {
+  aspect-ratio: 1 / 1;
+}
+.press-fig.fill {
+  display: flex;
+  flex-direction: column;
+}
+.press-fig.fill .slot {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 16rem;
+}
+.slot-tag {
+  padding: 0.15rem 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.slot-shot {
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.slot-brief {
+  max-width: 24rem;
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.press-fig figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.press-fig figcaption strong {
+  font-family: var(--mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-right: 0.25rem;
+}
+
+/* =========================================================
+   Edition 3 layout pieces
+   ========================================================= */
+.pull-credit {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+/* Front page: "Inside today" index */
+.inside {
+  margin-top: 1.75rem;
+  border-top: 4px double var(--ink);
+}
+.inside ol {
+  list-style: none;
+}
+.inside li a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px dotted var(--rule);
+  text-decoration: none;
+  color: inherit;
+}
+.inside li a:hover .inside-name {
+  color: var(--green);
+  text-decoration: underline;
+}
+.inside-name {
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+.inside .dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--ink-faint);
+  translate: 0 -0.25rem;
+}
+.inside-page {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+/* Business */
+.business {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: start;
+}
+.business .job {
+  padding: 0 1.75rem;
+  border-left: 1px solid var(--rule);
+}
+.business .job-lead {
+  padding-left: 0;
+  border-left: 0;
+}
+.business .job + .job {
+  padding: 0 1.75rem;
+}
+.job-role {
+  margin: 0.35rem 0 1rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.job-lead h3 {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+.business .press-fig {
+  margin-bottom: 1.1rem;
+}
+.markets {
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule);
+}
+.markets-sub {
+  margin: 0.6rem 0 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-faint);
+}
+.ticker-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.ticker-table th {
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.ticker-table td {
+  padding: 0.4rem 0;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.ticker-table tr {
+  border-bottom: 1px dotted var(--rule);
+}
+.call-sell {
+  padding: 0.05rem 0.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+}
+.markets-note {
+  margin: 1rem 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Technology */
+.hackathon-photo {
+  margin: 0 0 2rem;
+}
+
+/* Campus */
+.campus-banner {
+  margin-bottom: 2rem;
+}
+.campus-banner .slot {
+  aspect-ratio: 21 / 8;
+}
+.dispatches {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.05fr;
+  gap: 0;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 4px double var(--ink);
+  align-items: start;
+}
+.dispatch {
+  padding: 0 1.75rem;
+  border-left: 1px solid var(--rule);
+}
+.dispatch:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.dispatch h3 {
+  margin: 0.5rem 0 1rem;
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.dispatch .press-fig {
+  margin-bottom: 1rem;
+}
+.dispatch p:not(.kicker) {
+  text-align: justify;
+  hyphens: auto;
+}
+.campus-side {
+  display: grid;
+  gap: 1.75rem;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule);
+}
+.campus-side .timetable {
+  margin: 0;
+}
+
+/* Opinion */
+.opinion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+.editorial {
+  padding: 1.5rem 2rem 1.5rem 0;
+}
+.editorial h3 {
+  margin: 0.5rem 0 1rem;
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.05;
+}
+.editorial p:not(.kicker) {
+  text-align: justify;
+  hyphens: auto;
+  line-height: 1.7;
+}
+.editorial p + p {
+  margin-top: 0.75rem;
+}
+.op-eds {
+  border-left: 1px solid var(--ink);
+}
+.op-ed {
+  padding: 1.25rem 0 1.25rem 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.op-ed:last-child {
+  border-bottom: 0;
+}
+.op-ed h3 {
+  margin: 0.4rem 0 0.2rem;
+  font-weight: 800;
+  font-size: 1.45rem;
+}
+.op-source {
+  margin-bottom: 0.6rem;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+/* Sports */
+.sports-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  margin-bottom: 2.5rem;
+}
+.sports-photos .golf-photo {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* Society */
+.honours-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+.honours-wrap .honours {
+  max-width: none;
+}
+.research-note {
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+.community {
+  margin-top: 3rem;
+}
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 1.25rem;
+  align-items: start;
+}
+.community-item {
+  padding: 0 1.5rem;
+  border-left: 1px solid var(--rule);
+}
+.community-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.community-item h4 {
+  margin: 0.4rem 0 0.6rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+.community-grid .press-fig {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--rule);
+}
+
+/* Arts */
+.review .press-fig {
+  margin-bottom: 1.25rem;
+}
+.listings .press-fig {
+  margin-top: 1.75rem;
+}
+.classifieds-skills .ad-wanted .press-fig .slot {
+  padding: 0.6rem;
+}
+.classifieds-skills .ad-wanted .slot-brief {
+  display: none;
+}
+
+.turn-hint,
+.folio-bar {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .business {
+    grid-template-columns: 1fr 1fr;
+  }
+  .business .job-lead {
+    grid-column: 1 / -1;
+    padding: 0 0 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .business .job:not(.job-lead) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .dispatches {
+    grid-template-columns: 1fr 1fr;
+  }
+  .campus-side {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    padding: 2rem 0 0;
+    margin-top: 2rem;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .community-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 0;
+  }
+  .community-item:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .business,
+  .dispatches,
+  .opinion,
+  .sports-photos,
+  .honours-wrap,
+  .community-grid,
+  .campus-side {
+    grid-template-columns: 1fr;
+  }
+  .business .job,
+  .business .job + .job,
+  .markets,
+  .dispatch,
+  .community-item,
+  .community-grid .press-fig {
+    padding: 0;
+    border-left: 0;
+  }
+  .business > * + *,
+  .dispatch + .dispatch,
+  .community-grid > * + * {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .op-eds {
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .op-ed {
+    padding-left: 0;
+  }
+  .editorial {
+    padding-right: 0;
+  }
+  .sports-photos .golf-photo {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .sports-photos .golf-photo .slot {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+  }
+  .campus-banner .slot {
+    aspect-ratio: 16 / 9;
+  }
+  .job-body.columns-2 {
+    column-count: 1;
+  }
+}
+
+/* =========================================================
+   Phone edition: a paper you leaf through.
+   Every section is a page; swipe sideways to turn it.
+   Each page scrolls on its own, and turns with a slight
+   curl as it leaves (scroll-driven, where supported).
+   ========================================================= */
+@media (max-width: 720px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .topbar-shell {
+    position: fixed;
+    inset: 0 0 auto 0;
+  }
+  .topbar-shell.front .home {
+    visibility: visible;
+  }
+  .paper {
+    position: fixed;
+    inset: var(--topbar-h, 3.1rem) 0 var(--folio-h, 3rem) 0;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    perspective: 1600px;
+    background: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  }
+  .paper::-webkit-scrollbar {
+    display: none;
+  }
+  .paper > .page {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    background: var(--paper);
+    box-shadow: inset 1px 0 0 var(--rule);
+    position: relative;
+    transform-origin: left center;
+    padding-bottom: 2.5rem;
+  }
+  .paper > .page.section {
+    padding-top: 1.5rem;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+  .paper > .page-front {
+    padding-top: 0.25rem;
+  }
+  .turn-hint {
+    display: block;
+    margin: 1.5rem var(--gutter) 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: right;
+    color: var(--ink-faint);
+  }
+  .turn-hint span {
+    display: inline-block;
+  }
+  .folio-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 3rem 1fr 3rem;
+    align-items: center;
+    height: var(--folio-h, 3rem);
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .folio-bar p {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-family: var(--display);
+    font-size: 1rem;
+  }
+  .folio-num,
+  .folio-of {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+  .folio-num {
+    padding: 0.05rem 0.35rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .folio-of {
+    color: var(--ink-faint);
+  }
+  .folio-bar button {
+    height: 100%;
+    border: 0;
+    background: none;
+    font-size: 1.3rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .folio-bar button:disabled {
+    color: var(--rule);
+  }
+  .contact {
+    margin-top: 0;
+  }
+}
+
+/* The page curl. Animations are otherwise switched off sitewide, so this
+   rule needs to outrank the print-edition reset. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+    .paper > .page {
+      animation: page-turn linear both !important;
+      animation-timeline: view(inline) !important;
+      animation-range: cover 0% cover 100% !important;
+    }
+    .turn-hint span {
+      animation: nudge 1.6s ease-in-out infinite !important;
+      animation-timeline: auto !important;
+    }
+  }
+}
+@keyframes page-turn {
+  0% {
+    transform: translateX(-60%) scale(0.94);
+    filter: brightness(0.82);
+  }
+  50% {
+    transform: none;
+    filter: none;
+  }
+  100% {
+    transform: rotateY(-62deg);
+    filter: brightness(0.9);
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: translateX(0.4rem);
+  }
+}
+
+/* Edition 3 fixes */
+.press-fig.campus-banner .slot {
+  aspect-ratio: 21 / 7;
+}
+.press-fig.hackathon-photo .slot {
+  aspect-ratio: 3 / 1;
+}
+.classifieds.classifieds-skills {
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+@media (max-width: 720px) {
+  .press-fig.campus-banner .slot,
+  .press-fig.hackathon-photo .slot {
+    aspect-ratio: 16 / 9;
+  }
 }

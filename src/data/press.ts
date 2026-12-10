@@ -1,50 +1,113 @@
-// Photos from Yano's own library, approved for the site (Dec 2026).
-export type PressPhoto = { src: string; w: number; h: number; alt: string; caption: string; credit?: string };
+// Photo slots. Each one is a placeholder until Yano supplies the photo.
+// `shot` is the brief for the photographer; `caption` is what will print under it.
+export type PhotoSlot = {
+  shot: string;
+  brief: string;
+  caption: string;
+  ratio: "portrait" | "wide" | "square";
+};
 
-export const press: Record<string, PressPhoto> = {
-  stage: {
-    src: "/images/press/bands-stage-2026.jpg", w: 1050, h: 1400,
-    alt: "Yano playing a red electric guitar on stage in front of a curtain",
-    caption: "On stage, guitar in hand, October 2026.",
+export const slots = {
+  headshot: {
+    shot: "Headshot",
+    brief: "Shoulders up, plain light background, natural light, looking at the camera.",
+    caption: "Mariano “Yano” Perdices, final-year Computer Science and Design student.",
+    ratio: "portrait",
   },
-  campRock: {
-    src: "/images/press/bands-camp-rock-2023.jpg", w: 1280, h: 720,
-    alt: "Two guitarists performing on a stage with red curtains",
-    caption: "Camp Rock with the SUTD Bands Club, September 2023.",
+  innovfest: {
+    shot: "FUJIFILM Innovfest",
+    brief: "You and the team on stage or with the 3rd-place award at FBSG Innovfest, 2025.",
+    caption: "Third place at FBSG Innovfest, December 2025.",
+    ratio: "wide",
   },
-  team: {
-    src: "/images/press/volleyball-team-2026.jpg", w: 1280, h: 960,
-    alt: "The SUTD volleyball squad lined up on court after a session",
-    caption: "SUTD volleyball, lined up after a session, September 2026.",
+  aboitiz: {
+    shot: "At the desk",
+    brief: "Any shot from the Aboitiz Data Innovation office, or a screen of a Gephi network graph.",
+    caption: "Network graphs at Aboitiz Data Innovation, 2023.",
+    ratio: "square",
   },
-  serve: {
-    src: "/images/press/volleyball-serve-2026.jpg", w: 1280, h: 720,
-    alt: "A volleyball serve at an SUTD training session, seen from court level",
-    caption: "Training night at SUTD, October 2026.",
+  hackathon: {
+    shot: "Hackathon team",
+    brief: "The Paytient team at the NUS-Guru Generative AI Challenge, ideally mid-pitch.",
+    caption: "Team Paytient pitching at the NUS-Guru Generative AI Challenge, 2025.",
+    ratio: "wide",
+  },
+  cfa: {
+    shot: "CFA finals",
+    brief: "The CFA Research Challenge team in suits at the Singapore finals, early 2024.",
+    caption: "At the CFA Institute Research Challenge national finals, February 2024.",
+    ratio: "wide",
+  },
+  campus: {
+    shot: "SUTD campus",
+    brief: "A wide shot of the SUTD campus or your residence block, ideally at dusk.",
+    caption: "The SUTD campus at Upper Changi.",
+    ratio: "wide",
+  },
+  houseGuardian: {
+    shot: "House Guardian",
+    brief: "You with your residents at a hall event or floor gathering.",
+    caption: "A floor gathering in the SUTD residences.",
+    ratio: "square",
   },
   berkeley: {
-    src: "/images/press/berkeley-2024.jpg", w: 1050, h: 1400,
-    alt: "Yano taking a selfie with friends on the UC Berkeley campus",
-    caption: "With friends at UC Berkeley, May 2024.",
+    shot: "Berkeley summer",
+    brief: "You on the UC Berkeley campus, or Alcatraz from the ferry.",
+    caption: "Summer field study in the Bay Area, 2024.",
+    ratio: "portrait",
   },
-  guitar: {
-    src: "/images/press/guitar-shop.jpg", w: 960, h: 1280,
-    alt: "Yano trying out a red electric guitar in a guitar shop",
-    caption: "Trying one out, November 2026.",
+  madrid: {
+    shot: "Exchange in Madrid",
+    brief: "You in Madrid or on the IE University campus during the exchange.",
+    caption: "Exchange semester at IE University, spring 2026.",
+    ratio: "portrait",
   },
-  headshot: {
-    src: "/images/press/headshot-2022.jpg", w: 933, h: 1400,
-    alt: "Portrait of Yano in a navy blazer, arms crossed",
-    caption: "October 2022.",
+  spike: {
+    shot: "Volleyball action",
+    brief: "You mid-spike or mid-serve in a match, from court level.",
+    caption: "In action for SUTD at the Singapore University Games.",
+    ratio: "wide",
+  },
+  team: {
+    shot: "Volleyball team",
+    brief: "The SUTD volleyball squad lined up, with you in it.",
+    caption: "The SUTD Volleyball Club squad.",
+    ratio: "wide",
   },
   golf: {
-    src: "/images/press/golf-2024.jpg", w: 960, h: 1280,
-    alt: "Yano and a friend on a golf course in San Francisco, aiming their club grips at the camera",
-    caption: "A foggy round in San Francisco, June 2024.",
+    shot: "Golf swing",
+    brief: "Your follow-through on a course or range, shot from behind or side-on.",
+    caption: "On the range with the Golf Interest Group.",
+    ratio: "portrait",
   },
-  paref: {
-    src: "/images/press/paref-recognition-2022.jpg", w: 1050, h: 1400,
-    alt: "Yano wearing a medal at PAREF Springdale School's Recognition Day",
-    caption: "Recognition Day at PAREF Springdale School, Cebu, June 2022.",
+  stage: {
+    shot: "On stage",
+    brief: "You playing guitar under stage lights with the Bands Club.",
+    caption: "On stage with the SUTD Bands Club.",
+    ratio: "portrait",
   },
-};
+  band: {
+    shot: "The band",
+    brief: "The whole band after a show, instruments in hand.",
+    caption: "After the set at SpringHeads.",
+    ratio: "wide",
+  },
+  recognition: {
+    shot: "Recognition Day",
+    brief: "Your PAREF Springdale Recognition Day or graduation photo, medal on.",
+    caption: "Recognition Day at PAREF Springdale School, Cebu, 2022.",
+    ratio: "portrait",
+  },
+  outreach: {
+    shot: "Relief drive",
+    brief: "SUGBU Young Leaders packing or delivering relief buckets in Cebu.",
+    caption: "Packing relief buckets with SUGBU Young Leaders, Cebu.",
+    ratio: "square",
+  },
+  guitar: {
+    shot: "The guitar",
+    brief: "You holding a red electric guitar, any setting.",
+    caption: "As pictured.",
+    ratio: "portrait",
+  },
+} satisfies Record<string, PhotoSlot>;

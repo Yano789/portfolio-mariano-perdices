@@ -1,15 +1,19 @@
-import Image from "next/image";
-import type { PressPhoto } from "@/data/press";
+import type { PhotoSlot } from "@/data/press";
 
-/** A newspaper photo: halftone print with a numbered caption. */
-export function PressFigure({ photo, fig, className = "" }: { photo: PressPhoto; fig?: string; className?: string }) {
+/**
+ * A newspaper photo slot. Until a photo arrives it prints as a hatched
+ * "photo to come" box carrying the brief, so the layout keeps its rhythm.
+ */
+export function PressFigure({ slot, fig, className = "" }: { slot: PhotoSlot; fig?: string; className?: string }) {
   return (
-    <figure className={`press-fig ${className}`}>
-      <div className="halftone">
-        <Image src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} sizes="(max-width: 900px) 100vw, 40vw" />
+    <figure className={`press-fig ratio-${slot.ratio} ${className}`}>
+      <div className="slot" role="img" aria-label={`Photo to come: ${slot.shot}`}>
+        <span className="slot-tag">Photo to come</span>
+        <span className="slot-shot">{slot.shot}</span>
+        <span className="slot-brief">{slot.brief}</span>
       </div>
       <figcaption>
-        {fig && <strong>{fig}</strong>} {photo.caption}
+        {fig && <strong>{fig}</strong>} {slot.caption}
       </figcaption>
     </figure>
   );

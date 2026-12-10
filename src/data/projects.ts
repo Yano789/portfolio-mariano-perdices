@@ -183,12 +183,28 @@ export const projects: Project[] = [
     myRole: "Team project",
     summary:
       "A web app for caregivers, built with Lion Befrienders: a community forum, a medicine scanner and logger, and an AI chatbot. Made for SUTD's Elements of Software Construction.",
-    tags: ["TypeScript", "React", "Docker"],
+    tags: ["TypeScript", "React", "Node.js", "MongoDB", "Tesseract.js", "Docker"],
     link: { label: "Source on GitHub", href: "https://github.com/Yano789/im-connected" },
     sections: [
       {
         heading: "Features",
         list: ["Forum with drafts, saved posts and replies", "Medicine scanner and logger", "AI chatbot for caregiving questions", "Email verification and account recovery"],
+      },
+      {
+        heading: "My part",
+        body: "I owned the medication identification subsystem: photograph a medicine label and the app reads it, matches it and logs it. That meant OCR with Tesseract.js, image pre-processing so labels still read under poor lighting and odd angles, and a modular Node.js service with REST endpoints for image upload and medication lookup.",
+      },
+      {
+        heading: "How it fit together",
+        list: [
+          "Designed a shared MongoDB schema with the forum's developer so both subsystems stayed consistent without depending on each other.",
+          "Agreed data formats and error handling with the frontend developer, and documented the API so integration didn't stall.",
+          "Wrote unit, integration and end-to-end tests, with OCR test cases across image qualities and label formats, plus upload validation and query sanitisation.",
+        ],
+      },
+      {
+        heading: "What I'd do next",
+        body: "Bulk image processing is the bottleneck, and recognition would improve with a learned model on top of OCR. The bigger lesson was modular design: we could fix one subsystem without breaking the others.",
       },
     ],
   },

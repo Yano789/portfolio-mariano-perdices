@@ -29,7 +29,7 @@ export function Contact() {
               <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
             ))}
           </nav>
-          <a href="#main" className="to-top">Back to front page ↑</a>
+          <a href="/#front" className="to-top">Back to front page ↑</a>
         </div>
       </div>
     </footer>

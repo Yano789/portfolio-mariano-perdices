@@ -108,6 +108,7 @@ export const honors = [
   { title: "Singtel Information Systems and Programming Award", by: "Singtel, at SUTD", year: "2025" },
   { title: "CFA Institute Research Challenge, national finalist", by: "CFA Institute", year: "2024" },
   { title: "CFA Institute Research Challenge, 1st place in SUTD's internal selection", by: "CFA Institute, at SUTD", year: "2023" },
+  { title: "ASEAN Undergraduate Scholarship", by: "SUTD", year: "2023" },
   { title: "Bene Award", by: "PAREF Springdale School", year: "2022" },
   { title: "Best Research Presenter", by: "PAREF Springdale School", year: "2022" },
   { title: "Top of Batch 2022", by: "PAREF Springdale School", year: "2021" },
@@ -221,3 +222,69 @@ export const currentCourses = [
   "Cloud Computing and Internet of Things",
   "Philosophy of Artificial Intelligence",
 ];
+
+/** Languages spoken. From Yano's résumé. */
+export const languages = ["English", "Spanish", "Cebuano"];
+
+/** Community work before university. From Yano's résumé. */
+export const community = [
+  {
+    title: "SUGBU Young Leaders",
+    when: "2016 to 2021",
+    detail:
+      "Five years with a Cebu youth group, working directly with more than 500 students and faculty to hand out essential supplies. Coordinated the delivery of 200 buckets of donated goods to typhoon-hit towns near Cebu City.",
+  },
+  {
+    title: "PAREF Springdale student council",
+    when: "2020 to 2022",
+    detail:
+      "Elected Secretary, then Vice President. Ran school-wide events for around 500 students, with more than 1,000 attendees across them, most of it during pandemic-era schooling.",
+  },
+  {
+    title: "Rotaract Club beach cleanup",
+    when: "Oct 2023",
+    detail: "First-term volunteering at SUTD with the Rotaract Club.",
+  },
+];
+
+/** Essays and papers, used for the Opinion pages. Summaries of Yano's own coursework. */
+export const essays = [
+  {
+    title: "Redefining power",
+    kicker: "Books · 2024",
+    source: "On Power and Progress by Daron Acemoglu and Simon Johnson",
+    standfirst:
+      "The book never defines power outright; it lets a thousand years of history do the talking. This essay pins it down into four kinds: persuasion, coercion, persuasive coercion and coercive persuasion, and asks which one technology tends to hand to whom.",
+  },
+  {
+    title: "Heritage versus hegemony",
+    kicker: "History · 2025",
+    source: "A review of Commissioner Lin and the Opium War by Hsin-pao Chang",
+    standfirst:
+      "Published in 1964, with the Vietnam War under way, Chang's history of the Opium War reads as an account of a nation's victimhood and as a product of its own moment. The review weighs both readings.",
+  },
+  {
+    title: "Security at its finest",
+    kicker: "Field notes · 2024",
+    source: "Berkeley summer field study of buildings and cities",
+    standfirst:
+      "A walk through Alcatraz, and how a federal prison that held Al Capone became one of the Bay Area's biggest attractions. One of three field reports, alongside Oakland's First Baptist Church and the clipped “broccoli trees” of Berkeley's Jefferson Avenue.",
+  },
+];
+
+/** The CFA Institute Research Challenge, as a market listing. */
+export const cfa = {
+  company: "Sembcorp Industries",
+  ticker: "SGX: U96",
+  call: "SELL",
+  result: "National finalist, Singapore",
+  internal: "1st, SUTD internal selection",
+  when: "Oct 2023 to Feb 2024",
+};
+
+/** High-school research, from the résumé. */
+export const research = {
+  title: "The relationship between screen time and sleep latency among male adolescent students",
+  award: "Best Research Presenter, PAREF Springdale School",
+  year: "2022",
+};
