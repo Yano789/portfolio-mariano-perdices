@@ -120,23 +120,48 @@ export const projects: Project[] = [
     year: "2025",
     myRole: "Android developer",
     summary:
-      "An Android app that puts SUTD campus life in one place: events, a calendar, a weekly timetable, and Kai, a chatbot that edits your schedule from plain language.",
+      "An Android app that puts SUTD campus life in one place: events, a calendar, a weekly timetable with clash detection, and Kai, a chatbot that edits your schedule from plain language. Won a Singtel Honourable Mention.",
     tags: ["Java", "Android", "Retrofit", "LLMs"],
     cover: "/images/projects/kairo-android-app/slides-deck.jpg",
     link: { label: "Source on GitHub", href: "https://github.com/Yano789/kairo" },
+    team: [
+      { name: "Sharon Ashok", role: "Team member" },
+      { name: "Jafira Nassar", role: "Team member" },
+      { name: "Amanda Gladys Bachtiar", role: "Team member" },
+      { name: "Chintakunta Shreya", role: "Team member" },
+      { name: "Nicholas Yap", role: "Team member" },
+      { name: "Kh Ng", role: "Team member" },
+      { name: "Mariano Perdices", role: "Android developer", linkedIn: "https://www.linkedin.com/in/mariano-perdices/" },
+    ],
     sections: [
+      {
+        heading: "The problem",
+        body: "At SUTD, class schedules, campus events and fifth-row (co-curricular) activities live on different platforms. Kairo pulls them into one place and syncs the class timetable automatically, so a student checks one app instead of four.",
+      },
       {
         heading: "Features",
         list: [
           "Discovery feed of campus and club events, with filters.",
           "Monthly calendar with colour-coded activity.",
-          "Weekly timetable with custom events.",
+          "Weekly timetable with custom events and clash detection.",
           "Kai, an assistant that schedules things for you through DeepSeek via OpenRouter.",
         ],
       },
       {
         heading: "Stack",
         list: ["Java and XML", "Material CalendarView", "ThreeTenABP", "Guava", "Retrofit"],
+      },
+      {
+        heading: "What we learned",
+        list: [
+          "Picking the right data structures for a calendar that has to redraw fast.",
+          "Balancing what is technically possible with what a tired student will actually tap.",
+          "Keeping the architecture modular so features could be added without rewiring the app.",
+        ],
+      },
+      {
+        heading: "Recognition",
+        body: "Kairo won an Honourable Mention in Singtel's Information Systems and Programming Award at SUTD, June 2025.",
       },
     ],
   },
@@ -169,10 +194,20 @@ export const projects: Project[] = [
     summary:
       "Wrote an equity research report and pitched a contrarian SELL recommendation on Sembcorp Industries (SGX: U96). Our team reached the Singapore national finals.",
     tags: ["Financial modeling", "Valuation", "Equity research"],
+    team: [
+      { name: "Amrita Varshini Kumar", role: "Analyst", linkedIn: "https://www.linkedin.com/in/amrita-varshini-kumar/" },
+      { name: "Ky Dinh Van", role: "Analyst", linkedIn: "https://www.linkedin.com/in/kydinhvan/" },
+      { name: "Dharesan G K", role: "Analyst", linkedIn: "https://www.linkedin.com/in/dharesan/" },
+      { name: "Mariano Perdices", role: "Analyst", linkedIn: "https://www.linkedin.com/in/mariano-perdices/" },
+    ],
     sections: [
       {
         heading: "The work",
-        body: "From October 2023 to February 2024 we modelled Sembcorp Industries, wrote a full research report and pitched our SELL call, finishing as national finalists.",
+        body: "From October 2023 to February 2024 we modelled Sembcorp Industries from the ground up, wrote a full research report and pitched a contrarian SELL. We took first place in SUTD's internal round and represented the university at the CFA Society Singapore national finals.",
+      },
+      {
+        heading: "How it got built",
+        body: "Countless hours at the whiteboards in SUTD's Data Analytics lab. Our faculty advisor, Douglas Streeter Rolph, drilled presentation, storytelling through research, and equity valuation; our industry mentor, Melvin (TJ) Tan, pushed critical analysis and showed us how much room we had to improve.",
       },
     ],
   },
@@ -180,27 +215,44 @@ export const projects: Project[] = [
     slug: "im-connected",
     title: "IM-CONNECTED",
     year: "2025",
-    myRole: "Team project",
+    myRole: "Medicine scanner lead",
     summary:
-      "A web app for caregivers, built with Lion Befrienders: a community forum, a medicine scanner and logger, and an AI chatbot. Made for SUTD's Elements of Software Construction.",
-    tags: ["TypeScript", "React", "Node.js", "MongoDB", "Tesseract.js", "Docker"],
+      "A full-stack web app for caregivers, built for Lions Befrienders: a multilingual community forum, a medicine scanner that reads labels with OCR, and an AI chatbot. Made for SUTD's Elements of Software Construction.",
+    tags: ["React", "Node.js", "Express", "PostgreSQL", "Tesseract", "Docker"],
     link: { label: "Source on GitHub", href: "https://github.com/Yano789/im-connected" },
+    team: [
+      { name: "Rayen Seah", role: "Frontend" },
+      { name: "Sean Tan", role: "Forum" },
+      { name: "Fazeela Basha", role: "Team member" },
+      { name: "Iris Chan", role: "Team member" },
+      { name: "Chadrick Liang", role: "Team member" },
+      { name: "Kiah Yen Hoon", role: "Team member" },
+      { name: "Mariano Perdices", role: "Medicine scanner and logger", linkedIn: "https://www.linkedin.com/in/mariano-perdices/" },
+    ],
     sections: [
       {
-        heading: "Features",
-        list: ["Forum with drafts, saved posts and replies", "Medicine scanner and logger", "AI chatbot for caregiving questions", "Email verification and account recovery"],
+        heading: "What it does",
+        list: [
+          "Community forum with threaded comments, image and video uploads and screen-reader support, translated with Google Cloud into all four of Singapore's official languages.",
+          "Medicine scanner and logger: photograph a label and the app works out what it is and logs it.",
+          "AI chatbot with memory of past conversations, built on OpenAI's Assistants API, that can also summarise forum threads.",
+        ],
       },
       {
-        heading: "My part",
-        body: "I owned the medication identification subsystem: photograph a medicine label and the app reads it, matches it and logs it. That meant OCR with Tesseract.js, image pre-processing so labels still read under poor lighting and odd angles, and a modular Node.js service with REST endpoints for image upload and medication lookup.",
+        heading: "My part: the medicine scanner",
+        body: "I owned the medication identification subsystem. A photo goes through six variants of image pre-processing before Tesseract OCR reads it, so labels still come through under poor light and at odd angles. The text is then looked up through a cascade of drug databases, FDA, then NIH, then RxNav, then OpenFDA, with an OpenAI fallback when none of them has a match.",
       },
       {
         heading: "How it fit together",
         list: [
-          "Designed a shared MongoDB schema with the forum's developer so both subsystems stayed consistent without depending on each other.",
+          "A modular Node.js and Express service with REST endpoints for image upload and medication lookup.",
+          "Worked out the shared database schema with the forum's developer so both subsystems stayed consistent without depending on each other.",
           "Agreed data formats and error handling with the frontend developer, and documented the API so integration didn't stall.",
-          "Wrote unit, integration and end-to-end tests, with OCR test cases across image qualities and label formats, plus upload validation and query sanitisation.",
         ],
+      },
+      {
+        heading: "Testing",
+        body: "Jest for backend units, Vitest and React Testing Library for the frontend, call-graph integration tests, Cypress end to end, and Apache JMeter for fuzzing. OCR tests covered a spread of image qualities and label formats. The app ships in Docker and was deployed on Railway.",
       },
       {
         heading: "What I'd do next",

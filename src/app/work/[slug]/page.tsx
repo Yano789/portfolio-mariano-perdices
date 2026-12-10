@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: Props) {
                 {project.team.map((m) => (
                   <li key={m.name}>
                     {m.linkedIn ? <a href={m.linkedIn} target="_blank" rel="noreferrer">{m.name}</a> : m.name}
-                    <span>{m.role}</span>
+                    {m.role && m.role !== "Team member" && <span>{m.role}</span>}
                   </li>
                 ))}
               </ul>

@@ -239,9 +239,14 @@ export default function Home() {
                   workflows in Power Automate and SharePoint.
                 </p>
                 <p>
-                  Work like that starts with the people who run a process every day: which steps they repeat, where things wait for
-                  an approval, what a flow could take over. The team&rsquo;s entry placed third at FBSG Innovfest, the company&rsquo;s internal
-                  innovation competition.
+                  The team&rsquo;s entry placed third at FBSG Innovfest, the company&rsquo;s internal innovation competition. But
+                  six months on, writing about the internship, Perdices put the technical work second. What stayed was a culture
+                  where colleagues shared what they knew, covered for each other in busy weeks, and kept each other in the loop.
+                </p>
+                <p className="pull small-pull">
+                  &ldquo;Success isn&rsquo;t about trying to be the smartest person in the room or outperforming everyone around
+                  you.&rdquo;
+                  <span className="pull-credit">Yano, looking back on FUJIFILM, 2026</span>
                 </p>
               </div>
               <p className="filed">Filed under: {fujifilm.skills.join(", ")}</p>
@@ -283,8 +288,10 @@ export default function Home() {
                 </tbody>
               </table>
               <p className="markets-note">
-                In first term at SUTD, Perdices joined a five-month equity research sprint: build the model, write the report,
-                defend it to a panel of charterholders. The team made a contrarian call, a sell on Sembcorp Industries, won SUTD&rsquo;s internal selection, and reached the Singapore national finals.
+                In first term at SUTD, Perdices and three classmates, Amrita Varshini Kumar, Ky Dinh Van and Dharesan G K, spent five
+                months building a valuation model from scratch, mostly on the whiteboards of the Data Analytics lab. Their call
+                went against the grain: sell Sembcorp Industries. It won SUTD&rsquo;s internal round and took the team to the
+                Singapore national finals.
               </p>
               <PressFigure slot={slots.cfa} fig="Fig. 4." />
             </aside>

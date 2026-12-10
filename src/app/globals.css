@@ -3061,3 +3061,18 @@ html[data-edition="evening"] .advert-box .btn.primary {
   text-align: left;
   hyphens: manual;
 }
+.job-body .pull {
+  margin: 1.25rem 0 0.5rem;
+  padding: 0.8rem 0;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  text-align: center;
+  text-indent: 0;
+}
+.business .job-body .pull {
+  text-align: center;
+}

@@ -105,7 +105,7 @@ export const education = [
 ];
 
 export const honors = [
-  { title: "Singtel Information Systems and Programming Award", by: "Singtel, at SUTD", year: "2025" },
+  { title: "Singtel Information Systems and Programming Award, Honourable Mention, for Kairo", by: "Singtel, at SUTD", year: "2025" },
   { title: "CFA Institute Research Challenge, national finalist", by: "CFA Institute", year: "2024" },
   { title: "CFA Institute Research Challenge, 1st place in SUTD's internal selection", by: "CFA Institute, at SUTD", year: "2023" },
   { title: "ASEAN Undergraduate Scholarship", by: "SUTD", year: "2023" },
