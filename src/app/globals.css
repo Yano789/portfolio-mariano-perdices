@@ -2699,15 +2699,16 @@ html {
    curl as it leaves (scroll-driven, where supported).
    ========================================================= */
 @media (max-width: 720px) {
-  html,
-  body {
+  html:has(.paper),
+  html:has(.paper) body {
     height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
   }
-  .topbar-shell {
+  .topbar-shell.front {
     position: fixed;
     inset: 0 0 auto 0;
+    border-bottom-color: var(--ink);
   }
   .topbar-shell.front .home {
     visibility: visible;
@@ -2864,5 +2865,148 @@ html {
   .press-fig.campus-banner .slot,
   .press-fig.hackathon-photo .slot {
     aspect-ratio: 16 / 9;
+  }
+}
+
+/* =========================================================
+   Evening edition: same paper, lights down.
+   ========================================================= */
+.edition-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.edition-toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 1100px) {
+  .edition-label {
+    display: none;
+  }
+}
+html[data-edition="evening"] {
+  --paper: #1c1b18;
+  --paper-raised: #25231f;
+  --ink: #ebe3d0;
+  --ink-soft: #cdc4af;
+  --ink-faint: #9c937f;
+  --rule: #4b4539;
+  --green: #93c2a6;
+  --blue: #a3bbd9;
+  --lead: #756d5c;
+  color-scheme: dark;
+}
+html[data-edition="evening"] .grain {
+  mix-blend-mode: screen;
+  opacity: 0.12;
+}
+html[data-edition="evening"] .halftone img {
+  filter: grayscale(1) invert(0.88) contrast(1.05);
+}
+html[data-edition="evening"] .press-fig .slot {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 9px, rgba(235, 227, 208, 0.06) 9px 10px),
+    var(--paper-raised);
+}
+/* The comic strip and crossword stay printed on cream, like a pull-out insert. */
+html[data-edition="evening"] .comic,
+html[data-edition="evening"] .xw-grid {
+  --paper: #f1ead9;
+  --paper-raised: #f7f2e6;
+  --ink: #1f1c17;
+  --ink-soft: #3d372d;
+  --ink-faint: #6a6353;
+  --rule: #bfb398;
+  color: var(--ink);
+}
+html[data-edition="evening"] .comic {
+  padding: 1rem;
+  background: var(--paper);
+}
+html[data-edition="evening"] .contact .advert-box {
+  background: #1f3b2e;
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+/* Corrections column */
+.corrections {
+  max-width: 40rem;
+  margin: 2.5rem auto 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--ink);
+}
+.corrections h3 {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.corrections p {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.ear-weather {
+  display: block;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.72rem;
+  font-style: italic;
+}
+html[data-edition="evening"] .xw-clues li.is-active button {
+  background: #33443a;
+}
+html[data-edition="evening"] .advert-box .btn {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+html[data-edition="evening"] .advert-box .btn.primary {
+  background: var(--ink);
+  color: #1f3b2e;
+}
+@media (max-width: 1440px) {
+  .edition-label {
+    display: none;
+  }
+}
+@media (max-width: 1320px) and (min-width: 721px) {
+  .topbar nav {
+    gap: 1rem;
+  }
+}
+@media (max-width: 1100px) {
+  .topbar nav {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar nav::-webkit-scrollbar {
+    display: none;
+  }
+  .topbar .home {
+    flex: none;
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .folio-bar.at-start button:last-child {
+    animation: nudge 1.4s ease-in-out 1s 4 !important;
   }
 }

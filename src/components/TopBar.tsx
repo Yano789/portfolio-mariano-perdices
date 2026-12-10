@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EditionToggle } from "@/components/EditionToggle";
 
 const NAV = [
   { href: "/#work", sec: "B", label: "Business" },
@@ -25,6 +26,7 @@ export function TopBar({ front = false }: { front?: boolean }) {
             </Link>
           ))}
         </nav>
+        <EditionToggle />
       </div>
     </header>
   );

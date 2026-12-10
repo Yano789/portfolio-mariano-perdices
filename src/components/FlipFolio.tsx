@@ -25,8 +25,27 @@ export function FlipFolio() {
     // (Not an IntersectionObserver: the page-curl transform drags neighbours into view.)
     const onScroll = () => {
       const w = paper.clientWidth;
-      if (w) setAt(Math.min(els.length - 1, Math.max(0, Math.round(paper.scrollLeft / w))));
+      if (!w) return;
+      const i = Math.min(els.length - 1, Math.max(0, Math.round(paper.scrollLeft / w)));
+      setAt(i);
+      if (i === last) return;
+      last = i;
+      // Light up this page's section in the top bar, and slide it into view there.
+      const id = els[i].id;
+      let current: HTMLAnchorElement | null = null;
+      document.querySelectorAll<HTMLAnchorElement>('nav a[href^="/#"]').forEach((a) => {
+        const on = a.getAttribute("href") === `/#${id}` || (id === "back" && a.getAttribute("href") === "/#contact");
+        if (on) {
+          a.setAttribute("aria-current", "true");
+          current = a;
+        } else a.removeAttribute("aria-current");
+      });
+      const nav = document.querySelector<HTMLElement>(".topbar nav");
+      const link = current as HTMLAnchorElement | null;
+      if (nav && link) nav.scrollTo({ left: link.offsetLeft - nav.clientWidth / 2 + link.clientWidth / 2, behavior: "smooth" });
+      else nav?.scrollTo({ left: 0, behavior: "smooth" });
     };
+    let last = -1;
     paper.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
@@ -58,7 +77,7 @@ export function FlipFolio() {
   if (!pages.length) return null;
   const cur = pages[at];
   return (
-    <nav className="folio-bar" aria-label="Turn pages">
+    <nav className={`folio-bar${at === 0 ? " at-start" : ""}`} aria-label="Turn pages">
       <button type="button" onClick={() => turn(-1)} disabled={at === 0} aria-label="Previous page">
         ←
       </button>

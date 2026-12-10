@@ -99,6 +99,7 @@ export default function Home() {
             <div className="ear">
               <span className="ear-title">Singapore time</span>
               <LocalTime timeZone={person.timeZone} />
+              <span className="ear-weather">Forecast: 31°C, humid, thunderstorms by four. It&rsquo;s Singapore.</span>
             </div>
             <div className="flag-wrap">
               <p className="flag-motto">All the work that&rsquo;s fit to print</p>
@@ -605,6 +606,20 @@ export default function Home() {
             A strip about every developer&rsquo;s favourite way to spend an afternoon.
           </SectionFront>
           <Comic />
+          <aside className="corrections">
+            <h3>Corrections &amp; clarifications</h3>
+            <p>
+              An earlier edition of the Chronicle ran photographs. They have been pulled while better ones are developed; the
+              boxes marked &ldquo;photo to come&rdquo; show where they will go.
+            </p>
+            <p>
+              The Sports pages describe Perdices&rsquo; golf handicap as &ldquo;not for publication.&rdquo; Following a review,
+              the Chronicle can confirm it remains not for publication.
+            </p>
+            <p>
+              The Classifieds list Python among the languages offered for translation. The Chronicle stands by this.
+            </p>
+          </aside>
         </section>
 
         {/* ================= Section J: Puzzles ================= */}

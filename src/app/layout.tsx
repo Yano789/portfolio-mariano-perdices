@@ -31,7 +31,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${flag.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable} ${flag.variable}`}>
+      <head>
+        {/* Set the edition before first paint so evening readers don't get a flash of cream. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var e=localStorage.getItem("edition");if(e)document.documentElement.dataset.edition=e}catch(_){}`,
+          }}
+        />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <div className="grain" aria-hidden="true" />
