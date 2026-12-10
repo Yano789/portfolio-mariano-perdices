@@ -4,6 +4,25 @@ import { useEffect, useState } from "react";
 
 type Page = { id: string; folio: string; name: string };
 
+/** Smoothly scroll the book to a page. Chromium can stop a smooth scroll part-way
+ * when mandatory snapping and scroll-snap-stop are on, so snapping is switched off
+ * for the programmatic turn and restored once the scroll settles. */
+function goToPage(paper: HTMLElement, index: number) {
+  const n = paper.querySelectorAll(":scope > .page").length;
+  const i = Math.max(0, Math.min(n - 1, index));
+  paper.style.scrollSnapType = "none";
+  let done = false;
+  const restore = () => {
+    if (done) return;
+    done = true;
+    paper.style.scrollSnapType = "";
+    paper.removeEventListener("scrollend", restore);
+  };
+  paper.addEventListener("scrollend", restore);
+  window.setTimeout(restore, 1400);
+  paper.scrollTo({ left: i * paper.clientWidth, behavior: "smooth" });
+}
+
 /**
  * On phones the paper is a row of pages you swipe through. This is the folio
  * strip along the bottom: where you are, and buttons to turn either way.
@@ -56,11 +75,31 @@ export function FlipFolio() {
       if (t.closest("input, textarea, .marquee, .chart-scroll, .crossword")) return;
       const w = paper.clientWidth;
       const i = Math.round(paper.scrollLeft / w);
-      if (e.key === "ArrowRight") paper.scrollTo({ left: (i + 1) * w, behavior: "smooth" });
-      if (e.key === "ArrowLeft") paper.scrollTo({ left: (i - 1) * w, behavior: "smooth" });
+      if (e.key === "ArrowRight") goToPage(paper, i + 1);
+      if (e.key === "ArrowLeft") goToPage(paper, i - 1);
     };
     window.addEventListener("keydown", key);
+
+    // Links to a section (/#opinion) turn to that page instead of jumping.
+    const click = (e: MouseEvent) => {
+      if (getComputedStyle(paper).overflowX === "visible") return;
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/#"], a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute("href")!.split("#")[1];
+      const target = id ? document.getElementById(id) : null;
+      const page = target?.closest<HTMLElement>(".paper > .page");
+      if (!target || !page) return;
+      e.preventDefault();
+      const pages = [...paper.querySelectorAll<HTMLElement>(":scope > .page")];
+      page.scrollTo({
+        top: target === page ? 0 : page.scrollTop + target.getBoundingClientRect().top - page.getBoundingClientRect().top,
+      });
+      goToPage(paper, pages.indexOf(page));
+      history.replaceState(null, "", `#${id}`);
+    };
+    document.addEventListener("click", click, true);
     return () => {
+      document.removeEventListener("click", click, true);
       paper.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", key);
     };
@@ -71,7 +110,7 @@ export function FlipFolio() {
     if (!paper) return;
     const w = paper.clientWidth;
     const target = Math.round(paper.scrollLeft / w) + dir;
-    paper.scrollTo({ left: target * w, behavior: "smooth" });
+    goToPage(paper, target);
   };
 
   if (!pages.length) return null;

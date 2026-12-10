@@ -3132,3 +3132,91 @@ html[data-edition="evening"] .advert-box .btn.primary {
   color: var(--ink-faint);
   text-align: center;
 }
+
+/* =========================================================
+   Narrow phones and folded screens (Galaxy Z Fold cover, ~280–380px)
+   ========================================================= */
+.section-front h2 {
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+@media (max-width: 480px) {
+  /* justified text on a 30-character measure leaves rivers; go ragged */
+  .paper p,
+  .story-body p,
+  .lead-body p {
+    text-align: left !important;
+    hyphens: auto;
+  }
+}
+@media (max-width: 400px) {
+  .section-front h2 {
+    font-size: clamp(1.9rem, 11vw, 2.6rem);
+  }
+  .inside ol {
+    grid-template-columns: 1fr !important;
+  }
+  .inside li {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  .classifieds-skills .ad-wanted {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .classifieds-skills .ad-wanted .press-fig {
+    max-width: 9rem;
+  }
+  .ad-wanted h3 {
+    font-size: 1.7rem;
+  }
+  .wire-label {
+    padding-inline: 0.5rem;
+    font-size: 0.6rem;
+  }
+}
+/* small mono labels: never below ~11.5px */
+.slot-tag,
+.colophon,
+.pull-credit {
+  font-size: max(0.72rem, 11.5px);
+}
+@media (max-width: 400px) {
+  .flag {
+    font-size: clamp(1.5rem, 10.4vw, 2.2rem);
+  }
+  /* box-score tables become stacked rows on cover screens */
+  .scoreboard thead {
+    position: absolute;
+    clip: rect(0 0 0 0);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .scoreboard table,
+  .scoreboard tbody,
+  .scoreboard tr {
+    display: block;
+    width: 100%;
+  }
+  .scoreboard tr {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .scoreboard td,
+  .scoreboard th {
+    display: inline;
+    padding: 0;
+    border: 0;
+  }
+  .scoreboard td:first-child {
+    display: block;
+    font-weight: 600;
+  }
+  .scoreboard td + td:not(:nth-child(2))::before {
+    content: " · ";
+  }
+}
+.paper > .page {
+  min-width: 0;
+}
