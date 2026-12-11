@@ -289,6 +289,7 @@ export default function Home() {
 
             <aside className="markets">
               <h3 className="col-head">Markets</h3>
+              <OrgLogo name="CFA Institute" className="org-logo markets-logo" />
               <p className="markets-sub">CFA Institute Research Challenge</p>
               <table className="ticker-table">
                 <tbody>
@@ -599,6 +600,7 @@ export default function Home() {
                     <span className="honour-year">{h.year}</span>
                     <span className="honour-title">{h.title}</span>
                     <span className="honour-by">{h.by}</span>
+                    <OrgLogo name={h.by} className="org-logo honour-logo" />
                   </li>
                 ))}
               </ul>

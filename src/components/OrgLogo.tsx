@@ -1,12 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
 
-// Official logos, from Wikimedia Commons and English Wikipedia, kept in public/logos.
+// Official logos, from Wikimedia Commons, English Wikipedia, the organisations' own sites
+// and logotyp.us, kept in public/logos.
 // Matched by a piece of the organisation's name as written in the data files.
 const logos: { match: RegExp; file: string; alt: string }[] = [
   { match: /Berkeley/i, file: "berkeley.svg", alt: "UC Berkeley" },
   { match: /\bDell\b/i, file: "dell.svg", alt: "Dell Technologies" },
   { match: /\bMIT\b/, file: "mit.svg", alt: "MIT" },
   { match: /FUJIFILM/i, file: "fujifilm.svg", alt: "FUJIFILM" },
+  { match: /Singapore University of Technology and Design|^SUTD$/i, file: "sutd.png", alt: "SUTD" },
+  { match: /CFA Institute/i, file: "cfa.svg", alt: "CFA Institute" },
+  { match: /Singtel/i, file: "singtel.svg", alt: "Singtel" },
 ];
 
 export function orgLogo(name: string) {

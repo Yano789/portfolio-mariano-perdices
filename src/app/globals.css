@@ -3425,3 +3425,20 @@ html[data-edition="evening"] .org-logo {
   height: 1.6rem;
   margin-bottom: 0.6rem;
 }
+.honours li:has(.honour-logo) {
+  grid-template-columns: 5rem 1fr auto;
+}
+.honour-logo {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  height: 1.6rem;
+}
+.markets-logo {
+  height: 2.2rem;
+  margin: 0.6rem auto 0.2rem;
+}
+.honour-logo {
+  height: 2.4rem;
+  max-width: 5.5rem;
+}
