@@ -642,7 +642,8 @@ export default function Home() {
             <h3>Corrections &amp; clarifications</h3>
             <p>
               An earlier edition of the Chronicle ran photographs. They have been pulled while better ones are developed; the
-              boxes marked &ldquo;photo to come&rdquo; show where they will go.
+              boxes marked &ldquo;photo to come&rdquo; show where they will go. Campus photographs appear courtesy of the schools
+              pictured.
             </p>
             <p>
               The Sports pages describe Perdices&rsquo; golf handicap as &ldquo;not for publication.&rdquo; Following a review,

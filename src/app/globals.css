@@ -3173,7 +3173,8 @@ html[data-edition="evening"] .advert-box .btn.primary {
   }
   .wire-label {
     padding-inline: 0.5rem;
-    font-size: 0.6rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
   }
 }
 /* small mono labels: never below ~11.5px */
@@ -3504,4 +3505,33 @@ html[data-edition="evening"] .press-fig .slot.photo::after {
   .school-plates {
     grid-template-columns: 1fr;
   }
+}
+
+/* Honours list on phones: year, title and logo must share ~300px */
+@media (max-width: 520px) {
+  .honours li {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+  }
+  .honours li:has(.honour-logo) {
+    grid-template-columns: 3.6rem minmax(0, 1fr) auto;
+  }
+  .honour-title,
+  .honour-by {
+    grid-column: 2;
+  }
+  .honour-year {
+    font-size: 1.55rem;
+  }
+  .honour-title {
+    font-size: 1.15rem;
+    overflow-wrap: break-word;
+  }
+  .honour-logo {
+    height: 1.7rem;
+    max-width: 3.6rem;
+  }
+}
+.honour-by {
+  line-height: 1.35;
 }
