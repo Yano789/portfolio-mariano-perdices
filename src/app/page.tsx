@@ -6,6 +6,8 @@ import { Timeline } from "@/components/Timeline";
 import { Marquee } from "@/components/Marquee";
 import { wire, wireItem } from "@/data/wire";
 import { SkillLogo } from "@/components/SkillLogo";
+import { Brand } from "@/components/Brand";
+import { SectionIcon } from "@/components/SectionIcon";
 import type { CSSProperties } from "react";
 import { LocalTime } from "@/components/LocalTime";
 import { NewsDate } from "@/components/NewsDate";
@@ -65,7 +67,10 @@ function SectionFront({ letter, name, id, title, children }: { letter: string; n
     <div className="section-front">
       <div className="section-tab">
         <span>Section {letter}</span>
-        <span>{name}</span>
+        <span className="section-tab-name">
+          <SectionIcon name={name} />
+          {name}
+        </span>
       </div>
       <h2 id={id}>{title}</h2>
       <p>{children}</p>
@@ -166,10 +171,10 @@ export default function Home() {
                   problem is real and a little untidy. Email is the quickest way to reach me, or book a 30-minute call.
                 </p>
                 <p className="story-links">
-                  <a href={`mailto:${person.email}`}>Write to the editor</a>
-                  <a href={person.calendar} target="_blank" rel="noreferrer">Book a call</a>
+                  <a href={`mailto:${person.email}`}><Brand name="email" />Write to the editor</a>
+                  <a href={person.calendar} target="_blank" rel="noreferrer"><Brand name="calendar" />Book a call</a>
                   {person.links.map((l) => (
-                    <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+                    <a key={l.href} href={l.href} target="_blank" rel="noreferrer"><Brand name={l.label} />{l.label}</a>
                   ))}
                 </p>
               </div>
@@ -198,6 +203,7 @@ export default function Home() {
                     <li key={sec.id}>
                       <a href={`#${sec.id}`}>
                         <span className="inside-page">
+                          <SectionIcon name={sec.name} />
                           {sec.name} · {sec.letter}1
                         </span>
                         <span className="inside-hook">{sec.hook}</span>
