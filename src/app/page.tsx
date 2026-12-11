@@ -4,6 +4,7 @@ import { TopBar } from "@/components/TopBar";
 import { Contact } from "@/components/Contact";
 import { Timeline } from "@/components/Timeline";
 import { Marquee } from "@/components/Marquee";
+import { wire } from "@/data/wire";
 import { LocalTime } from "@/components/LocalTime";
 import { NewsDate } from "@/components/NewsDate";
 import { Crossword } from "@/components/Crossword";
@@ -83,7 +84,6 @@ export default function Home() {
     sameAs: person.links.map((l) => l.href),
   };
 
-  const allSkills = skills.flatMap((s) => s.items);
   const [lead, ...features] = projects;
   const [fujifilm, aboitiz] = experience;
 
@@ -208,7 +208,7 @@ export default function Home() {
 
           <div className="wire" aria-label="Skills">
             <span className="wire-label">Skills wire</span>
-            <Marquee items={allSkills} />
+            <Marquee items={wire} />
             <span className="wire-hint" aria-hidden="true">Drag me</span>
           </div>
           <p className="turn-hint" aria-hidden="true">Swipe to turn the page <span>→</span></p>

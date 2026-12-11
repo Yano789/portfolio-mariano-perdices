@@ -1,8 +1,25 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
+import type { WireItem } from "@/data/wire";
 
-type Props = { items: string[]; label?: string; speed?: number };
+type Props = { items: (string | WireItem)[]; label?: string; speed?: number };
+
+function Logo({ item }: { item: WireItem }) {
+  if (item.mark === "microsoft") {
+    return (
+      <svg className="marquee-logo" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M1 1h10.5v10.5H1zM12.5 1H23v10.5H12.5zM1 12.5h10.5V23H1zM12.5 12.5H23V23H12.5z" />
+      </svg>
+    );
+  }
+  if (!item.path) return null;
+  return (
+    <svg className="marquee-logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={item.path} />
+    </svg>
+  );
+}
 
 /**
  * A wire-service ticker. It drifts on its own, and you can take hold of it:
@@ -112,12 +129,17 @@ export function Marquee({ items, label = "Skills", speed = 0.5 }: Props) {
 
   const run = (copy: number) => (
     <ul className="marquee-run" aria-hidden={copy === 1 || undefined}>
-      {items.map((item, i) => (
-        <li key={`${copy}-${item}-${i}`}>
-          {item}
-          <span className="marquee-star" aria-hidden="true">✦</span>
-        </li>
-      ))}
+      {items.map((raw, i) => {
+        const item: WireItem = typeof raw === "string" ? { name: raw } : raw;
+        const style = item.hex ? ({ ["--brand" as string]: `#${item.hex}` } as CSSProperties) : undefined;
+        return (
+          <li key={`${copy}-${item.name}-${i}`} style={style} className={item.path || item.mark ? "has-logo" : undefined}>
+            <Logo item={item} />
+            {item.name}
+            <span className="marquee-star" aria-hidden="true">✦</span>
+          </li>
+        );
+      })}
     </ul>
   );
 
