@@ -11,6 +11,8 @@ const logos: { match: RegExp; file: string; alt: string }[] = [
   { match: /Singapore University of Technology and Design|^SUTD$/i, file: "sutd.png", alt: "SUTD" },
   { match: /CFA Institute/i, file: "cfa.svg", alt: "CFA Institute" },
   { match: /Singtel/i, file: "singtel.svg", alt: "Singtel" },
+  { match: /IE University/i, file: "ie.svg", alt: "IE University" },
+  { match: /Aboitiz/i, file: "aboitiz.png", alt: "Aboitiz" },
 ];
 
 export function orgLogo(name: string) {

@@ -266,6 +266,7 @@ export default function Home() {
             </article>
 
             <article className="job">
+              <OrgLogo name={aboitiz.org} className="org-logo masthead-logo" />
               <p className="kicker">
                 {aboitiz.start} to {aboitiz.end} · {aboitiz.place}
               </p>
