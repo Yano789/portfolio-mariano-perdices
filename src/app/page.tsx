@@ -44,7 +44,7 @@ const stats = [
   { value: projects.length, label: "Projects shipped", icon: "Technology" },
   { value: experience.length, label: "Internships", icon: "Business" },
   { value: COUNTRIES_STUDIED, label: "Countries studied in", icon: "Globe" },
-  { value: languages.length, label: "Languages spoken", icon: "Languages" },
+  { value: languages.length, label: "Languages, one fluent", icon: "Languages" },
 ];
 
 /** The paper's sections, in order. Drives the front-page index and the mobile page turner. */
@@ -406,8 +406,8 @@ export default function Home() {
               <PressFigure slot={slots.madrid} fig="Fig. 8." />
               <p>
                 From January to May 2026, Perdices swapped Upper Changi for IE University&rsquo;s Computer Science and Artificial
-                Intelligence programme in Madrid. Spanish is one of three languages Perdices speaks, alongside English and Cebuano,
-                which made the move less of a leap than it looks on paper.
+                Intelligence programme in Madrid: a semester of classes in English, with the city&rsquo;s Spanish as the daily
+                homework.
               </p>
             </article>
             <div className="campus-side">
@@ -638,7 +638,7 @@ export default function Home() {
               the Chronicle can confirm it remains not for publication.
             </p>
             <p>
-              The Classifieds list Python among the languages offered for translation. The Chronicle stands by this.
+              An earlier edition described Perdices as fluent in three languages. He is fluent in English; his Spanish and Cebuano are at beginner level. His Python is unaffected.
             </p>
           </aside>
         </section>
@@ -677,7 +677,7 @@ export default function Home() {
             ))}
             <div className="ad ad-boxed">
               <h3>Translation services</h3>
-              <p className="ad-body">{languages.join(" · ")}. Fluent in all three, and in Python.</p>
+              <p className="ad-body">English, fluently. Spanish and Cebuano, beginner level. Python, fluently.</p>
               <p className="ad-foot">Rates on request.</p>
             </div>
             <div className="ad ad-wanted">
