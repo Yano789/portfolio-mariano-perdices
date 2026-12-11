@@ -65,7 +65,7 @@ export function Comic() {
         ))}
       </div>
       <figcaption>
-        <strong>&ldquo;Automation.&rdquo;</strong> Drawn for the Chronicle. Any resemblance to real internships is entirely intentional.
+        <strong>&ldquo;Automation.&rdquo;</strong> Drawn for the Paper. Any resemblance to real internships is entirely intentional.
       </figcaption>
     </figure>
   );

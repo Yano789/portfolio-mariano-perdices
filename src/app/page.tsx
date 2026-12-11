@@ -111,7 +111,7 @@ export default function Home() {
             </div>
             <div className="flag-wrap">
               <p className="flag-motto">All the work that&rsquo;s fit to print</p>
-              <p className="flag">The Yano Chronicle</p>
+              <p className="flag">The Perdices Paper</p>
             </div>
             <a className="ear ear-right" href={`mailto:${person.email}`}>
               <span className="ear-title">Now hiring?</span>
@@ -641,13 +641,13 @@ export default function Home() {
           <aside className="corrections">
             <h3>Corrections &amp; clarifications</h3>
             <p>
-              An earlier edition of the Chronicle ran photographs. They have been pulled while better ones are developed; the
+              An earlier edition of the Paper ran photographs. They have been pulled while better ones are developed; the
               boxes marked &ldquo;photo to come&rdquo; show where they will go. Campus photographs appear courtesy of the schools
               pictured.
             </p>
             <p>
               The Sports pages describe Perdices&rsquo; golf handicap as &ldquo;not for publication.&rdquo; Following a review,
-              the Chronicle can confirm it remains not for publication.
+              the Paper can confirm it remains not for publication.
             </p>
             <p>
               An earlier edition described Perdices as fluent in three languages. He is fluent in English; his Spanish and Cebuano are at beginner level. His Python is unaffected.

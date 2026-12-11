@@ -17,7 +17,7 @@ export function TopBar({ front = false }: { front?: boolean }) {
   return (
     <header className={`topbar-shell${front ? " front" : ""}`}>
       <div className="wrap topbar">
-        <Link className="home" href="/">The Yano Chronicle</Link>
+        <Link className="home" href="/">The Perdices Paper</Link>
         <nav aria-label="Sections">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href}>
