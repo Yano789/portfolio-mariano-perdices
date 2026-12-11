@@ -13,7 +13,7 @@ export const person = {
   nickname: "Yano",
   headline: "ASEAN Scholar and CFA Research Challenge national finalist",
   intro:
-    "I study Computer Science and Design at SUTD and work where data, software and design meet: machine learning models, AI apps, and tools that take repetitive work off people's plates.",
+    "I study Computer Science and Design at SUTD and work where data, software and design meet: machine learning models, AI apps, and tools that take repetitive work off people’s plates.",
   location: "Singapore",
   timeZone: "Asia/Singapore",
   availability: "Open to roles in Singapore and remote, on-site or hybrid.",
@@ -79,7 +79,7 @@ export const leadership = [
 export const education = [
   {
     school: "Singapore University of Technology and Design",
-    detail: "Bachelor's degree, Computer Science and Design",
+    detail: "Bachelor’s degree, Computer Science and Design",
     when: "2023 to 2027",
   },
   {
@@ -107,7 +107,7 @@ export const education = [
 export const honors = [
   { title: "Singtel Information Systems and Programming Award, Honourable Mention, for Kairo", by: "Singtel, at SUTD", year: "2025" },
   { title: "CFA Institute Research Challenge, national finalist", by: "CFA Institute", year: "2024" },
-  { title: "CFA Institute Research Challenge, 1st place in SUTD's internal selection", by: "CFA Institute, at SUTD", year: "2023" },
+  { title: "CFA Institute Research Challenge, 1st place in SUTD’s internal selection", by: "CFA Institute, at SUTD", year: "2023" },
   { title: "ASEAN Undergraduate Scholarship", by: "SUTD", year: "2023" },
   { title: "Bene Award", by: "PAREF Springdale School", year: "2022" },
   { title: "Best Research Presenter", by: "PAREF Springdale School", year: "2022" },
@@ -209,9 +209,9 @@ export const fixtures = [
 /** Campus and community roles outside the classroom. */
 export const campusLife = [
   { title: "Orientation Group Leader", detail: "Led a group of freshmen through SUTD Freshmen Orientation 2024, for Student Government.", when: "Apr to Sep 2024" },
-  { title: "Open House campus guide", detail: "House Guardian guide at SUTD Open House 2024 and 2025, plus volunteering at the Volleyball Club's booth.", when: "2024 and 2025" },
+  { title: "Open House campus guide", detail: "House Guardian guide at SUTD Open House 2024 and 2025, plus volunteering at the Volleyball Club’s booth.", when: "2024 and 2025" },
   { title: "Senior House Guardian", detail: "Back in the residences as a senior House Guardian.", when: "Sep 2026 to May 2027" },
-  { title: "Marketwatch Club", detail: "Member of SUTD's investing and markets club.", when: "Jul 2023 to Jan 2024" },
+  { title: "Marketwatch Club", detail: "Member of SUTD’s investing and markets club.", when: "Jul 2023 to Jan 2024" },
   { title: "Rotaract beach cleanup", detail: "Volunteered with the Rotaract Club.", when: "Oct 2023" },
 ];
 
@@ -261,14 +261,14 @@ export const essays = [
     kicker: "History · 2025",
     source: "A review of Commissioner Lin and the Opium War by Hsin-pao Chang",
     standfirst:
-      "Published in 1964, with the Vietnam War under way, Chang's history of the Opium War reads as an account of a nation's victimhood and as a product of its own moment. The review weighs both readings.",
+      "Published in 1964, with the Vietnam War under way, Chang’s history of the Opium War reads as an account of a nation’s victimhood and as a product of its own moment. The review weighs both readings.",
   },
   {
     title: "Security at its finest",
     kicker: "Field notes · 2024",
     source: "Berkeley summer field study of buildings and cities",
     standfirst:
-      "A walk through Alcatraz, and how a federal prison that held Al Capone became one of the Bay Area's biggest attractions. One of three field reports, alongside Oakland's First Baptist Church and the clipped “broccoli trees” of Berkeley's Jefferson Avenue.",
+      "A walk through Alcatraz, and how a federal prison that held Al Capone became one of the Bay Area’s biggest attractions. One of three field reports, alongside Oakland’s First Baptist Church and the clipped “broccoli trees” of Berkeley’s Jefferson Avenue.",
   },
 ];
 

@@ -327,7 +327,7 @@ export default function Home() {
                 </tbody>
               </table>
               <p className="markets-note">
-                In first term at SUTD, Perdices and three classmates, Amrita Varshini Kumar, Ky Dinh Van and Dharesan G K, spent five
+                In their first term at SUTD, Perdices and three classmates, Amrita Varshini Kumar, Ky Dinh Van and Dharesan G K, spent five
                 months building a valuation model from scratch, mostly on the whiteboards of the Data Analytics lab. Their call
                 went against the grain: sell Sembcorp Industries. It won SUTD&rsquo;s internal round and took the team to the
                 Singapore national finals.

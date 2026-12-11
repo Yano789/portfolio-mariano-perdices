@@ -48,7 +48,7 @@ export const projects: Project[] = [
         list: [
           "Speech-to-text: hands-free notes during consultations, using the Deepgram API.",
           "AI medical summary: converts the conversation into a structured report with DeepSeek v3 via OpenRouter.",
-          "Patient chatbot: answers questions in the context of that patient's record.",
+          "Patient chatbot: answers questions in the context of that patient’s record.",
         ],
       },
       {
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     year: "2024",
     myRole: "Data scientist",
     summary:
-      "A regression model that predicts a country's Food Security Index from 20+ economic, agricultural and health indicators, so policymakers can see which levers matter most.",
+      "A regression model that predicts a country’s Food Security Index from 20+ economic, agricultural and health indicators, so policymakers can see which levers matter most.",
     tags: ["Python", "scikit-learn", "Regression", "Plotly"],
     cover: "/images/projects/food-security/slides-deck.jpg",
     images: ["/images/projects/food-security/fsi-webapp.jpg"],
@@ -161,7 +161,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Recognition",
-        body: "Kairo won an Honourable Mention in Singtel's Information Systems and Programming Award at SUTD, June 2025.",
+        body: "Kairo won an Honourable Mention in Singtel’s Information Systems and Programming Award at SUTD, June 2025.",
       },
     ],
   },
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     year: "2024",
     myRole: "Equity research team member",
     summary:
-      "Wrote an equity research report and pitched a contrarian SELL recommendation on Sembcorp Industries (SGX: U96). Our team reached the Singapore national finals.",
+      "Wrote an equity research report and pitched a contrarian SELL recommendation on Sembcorp Industries (SGX: U96). The team reached the Singapore national finals.",
     tags: ["Financial modeling", "Valuation", "Equity research"],
     team: [
       { name: "Amrita Varshini Kumar", role: "Analyst", linkedIn: "https://www.linkedin.com/in/amrita-varshini-kumar/" },
@@ -203,11 +203,11 @@ export const projects: Project[] = [
     sections: [
       {
         heading: "The work",
-        body: "From October 2023 to February 2024 we modelled Sembcorp Industries from the ground up, wrote a full research report and pitched a contrarian SELL. We took first place in SUTD's internal round and represented the university at the CFA Society Singapore national finals.",
+        body: "From October 2023 to February 2024 we modelled Sembcorp Industries from the ground up, wrote a full research report and pitched a contrarian SELL. We took first place in SUTD’s internal round and represented the university at the CFA Society Singapore national finals.",
       },
       {
         heading: "How it got built",
-        body: "Countless hours at the whiteboards in SUTD's Data Analytics lab. Our faculty advisor, Douglas Streeter Rolph, drilled presentation, storytelling through research, and equity valuation; our industry mentor, Melvin (TJ) Tan, pushed critical analysis and showed us how much room we had to improve.",
+        body: "Countless hours at the whiteboards in SUTD’s Data Analytics lab. Our faculty advisor, Douglas Streeter Rolph, drilled presentation, storytelling through research, and equity valuation; our industry mentor, Melvin (TJ) Tan, pushed critical analysis and showed us how much room we had to improve.",
       },
     ],
   },
@@ -217,7 +217,7 @@ export const projects: Project[] = [
     year: "2025",
     myRole: "Medicine scanner lead",
     summary:
-      "A full-stack web app for caregivers, built for Lions Befrienders: a multilingual community forum, a medicine scanner that reads labels with OCR, and an AI chatbot. Made for SUTD's Elements of Software Construction.",
+      "A full-stack web app for caregivers, built for Lions Befrienders: a multilingual community forum, a medicine scanner that reads labels with OCR, and an AI chatbot. Made for SUTD’s Elements of Software Construction.",
     tags: ["React", "Node.js", "Express", "PostgreSQL", "Tesseract", "Docker"],
     link: { label: "Source on GitHub", href: "https://github.com/Yano789/im-connected" },
     team: [
@@ -233,9 +233,9 @@ export const projects: Project[] = [
       {
         heading: "What it does",
         list: [
-          "Community forum with threaded comments, image and video uploads and screen-reader support, translated with Google Cloud into all four of Singapore's official languages.",
+          "Community forum with threaded comments, image and video uploads and screen-reader support, translated with Google Cloud into all four of Singapore’s official languages.",
           "Medicine scanner and logger: photograph a label and the app works out what it is and logs it.",
-          "AI chatbot with memory of past conversations, built on OpenAI's Assistants API, that can also summarise forum threads.",
+          "AI chatbot with memory of past conversations, built on OpenAI’s Assistants API, that can also summarise forum threads.",
         ],
       },
       {
@@ -246,8 +246,8 @@ export const projects: Project[] = [
         heading: "How it fit together",
         list: [
           "A modular Node.js and Express service with REST endpoints for image upload and medication lookup.",
-          "Worked out the shared database schema with the forum's developer so both subsystems stayed consistent without depending on each other.",
-          "Agreed data formats and error handling with the frontend developer, and documented the API so integration didn't stall.",
+          "Worked out the shared database schema with the forum’s developer so both subsystems stayed consistent without depending on each other.",
+          "Agreed data formats and error handling with the frontend developer, and documented the API so integration didn’t stall.",
         ],
       },
       {
@@ -255,7 +255,7 @@ export const projects: Project[] = [
         body: "Jest for backend units, Vitest and React Testing Library for the frontend, call-graph integration tests, Cypress end to end, and Apache JMeter for fuzzing. OCR tests covered a spread of image qualities and label formats. The app ships in Docker and was deployed on Railway.",
       },
       {
-        heading: "What I'd do next",
+        heading: "What I’d do next",
         body: "Bulk image processing is the bottleneck, and recognition would improve with a learned model on top of OCR. The bigger lesson was modular design: we could fix one subsystem without breaking the others.",
       },
     ],
