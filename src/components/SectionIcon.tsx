@@ -63,6 +63,18 @@ const icons: Record<string, React.ReactNode> = {
       <path d="M3.5 3.5h5.7v5.7H3.5zM14.8 14.8h5.7v5.7h-5.7z" fill="currentColor" />
     </>
   ),
+  Globe: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" />
+    </>
+  ),
+  Languages: (
+    <>
+      <path d="M3.5 5.5h10v7h-5l-3 2.5v-2.5h-2z" />
+      <path d="M16 9.5h4.5v7h-2v2.5l-3-2.5h-5v-2" />
+    </>
+  ),
   Classifieds: (
     <>
       <path d="M3.5 10v4h3l7 4.5v-13l-7 4.5z" />

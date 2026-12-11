@@ -41,10 +41,10 @@ import { projects } from "@/data/projects";
 const COUNTRIES_STUDIED = 4;
 
 const stats = [
-  { value: projects.length, label: "Projects shipped" },
-  { value: experience.length, label: "Internships" },
-  { value: COUNTRIES_STUDIED, label: "Countries studied in" },
-  { value: languages.length, label: "Languages spoken" },
+  { value: projects.length, label: "Projects shipped", icon: "Technology" },
+  { value: experience.length, label: "Internships", icon: "Business" },
+  { value: COUNTRIES_STUDIED, label: "Countries studied in", icon: "Globe" },
+  { value: languages.length, label: "Languages spoken", icon: "Languages" },
 ];
 
 /** The paper's sections, in order. Drives the front-page index and the mobile page turner. */
@@ -186,7 +186,10 @@ export default function Home() {
                   <ul className="stats">
                     {stats.map((s) => (
                       <li key={s.label}>
-                        <span className="stat-num">{s.value}</span>
+                        <span className="stat-num">
+                          {s.value}
+                          <SectionIcon name={s.icon} className="stat-icon" />
+                        </span>
                         <span className="stat-label">{s.label}</span>
                       </li>
                     ))}
