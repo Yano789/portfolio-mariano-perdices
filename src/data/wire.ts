@@ -55,3 +55,11 @@ export const wire: WireItem[] = [
   icon("Figma", siFigma),
   icon("Rhino 3D", siRhinoceros),
 ];
+
+const aliases: Record<string, string> = { "Java and Android": "Android", "SQL and MySQL": "MySQL" };
+
+/** Look up a skill's logo by the name used elsewhere in the paper. */
+export function wireItem(name: string): WireItem {
+  const hit = wire.find((w) => w.name === (aliases[name] ?? name));
+  return hit ? { ...hit, name } : { name };
+}

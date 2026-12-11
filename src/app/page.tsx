@@ -4,7 +4,9 @@ import { TopBar } from "@/components/TopBar";
 import { Contact } from "@/components/Contact";
 import { Timeline } from "@/components/Timeline";
 import { Marquee } from "@/components/Marquee";
-import { wire } from "@/data/wire";
+import { wire, wireItem } from "@/data/wire";
+import { SkillLogo } from "@/components/SkillLogo";
+import type { CSSProperties } from "react";
 import { LocalTime } from "@/components/LocalTime";
 import { NewsDate } from "@/components/NewsDate";
 import { Crossword } from "@/components/Crossword";
@@ -649,7 +651,18 @@ export default function Home() {
             {skills.map((s) => (
               <div className="ad ad-boxed" key={s.group}>
                 <h3>{s.group}</h3>
-                <p className="ad-body">{s.items.join(" · ")}</p>
+                <ul className="ad-body ad-skills">
+                  {s.items.map((name) => {
+                    const item = wireItem(name);
+                    const style = item.hex ? ({ ["--brand" as string]: `#${item.hex}` } as CSSProperties) : undefined;
+                    return (
+                      <li key={name} style={style}>
+                        <SkillLogo item={item} />
+                        {name}
+                      </li>
+                    );
+                  })}
+                </ul>
                 <p className="ad-foot">Enquiries: <a href={`mailto:${person.email}`}>email</a></p>
               </div>
             ))}

@@ -3303,3 +3303,33 @@ html[data-edition="evening"] .advert-box .btn.primary {
 html[data-edition="evening"] .marquee-run li:hover .marquee-logo {
   fill: var(--green);
 }
+
+/* Classifieds skill ads: each tool set with its logo, like a trade listing */
+.ad-skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 0;
+}
+.ad-skills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.ad-skills .skill-logo {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: currentColor;
+  opacity: 0.8;
+  transition: fill 0.25s, opacity 0.25s !important;
+}
+.ad-skills li:hover .skill-logo {
+  fill: var(--brand, var(--green));
+  opacity: 1;
+}
+html[data-edition="evening"] .ad-skills li:hover .skill-logo {
+  fill: var(--green);
+}
