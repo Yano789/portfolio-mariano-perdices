@@ -3384,3 +3384,44 @@ svg.brand {
   color: var(--green);
   opacity: 0.85;
 }
+
+/* Organisation logos: reproduced in ink, the way a paper prints them; colour on hover */
+.org-logo {
+  display: block;
+  height: 1.5rem;
+  width: auto;
+  max-width: 6rem;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.3);
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  transition: filter 0.3s, opacity 0.3s !important;
+}
+.org-logo:hover,
+li:hover > .org-logo,
+.job:hover > .org-logo {
+  filter: none;
+  opacity: 1;
+}
+html[data-edition="evening"] .org-logo {
+  filter: grayscale(1) invert(1) brightness(1.6);
+  mix-blend-mode: screen;
+}
+.list li.with-logo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.75rem;
+}
+.list li.with-logo > .org-logo {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.list li.with-logo > .t,
+.list li.with-logo > .s {
+  grid-column: 1;
+}
+.masthead-logo {
+  height: 1.6rem;
+  margin-bottom: 0.6rem;
+}

@@ -8,6 +8,7 @@ import { wire, wireItem } from "@/data/wire";
 import { SkillLogo } from "@/components/SkillLogo";
 import { Brand } from "@/components/Brand";
 import { SectionIcon } from "@/components/SectionIcon";
+import { OrgLogo, orgLogo } from "@/components/OrgLogo";
 import type { CSSProperties } from "react";
 import { LocalTime } from "@/components/LocalTime";
 import { NewsDate } from "@/components/NewsDate";
@@ -234,6 +235,7 @@ export default function Home() {
 
           <div className="business">
             <article className="job job-lead">
+              <OrgLogo name={fujifilm.org} className="org-logo masthead-logo" />
               <p className="kicker">
                 {fujifilm.start} to {fujifilm.end} · {fujifilm.place}
               </p>
@@ -367,7 +369,8 @@ export default function Home() {
               <h3 className="col-head">Schools attended</h3>
               <ul className="list">
                 {education.map((e) => (
-                  <li key={e.school}>
+                  <li key={e.school} className={orgLogo(e.school) ? "with-logo" : undefined}>
+                    <OrgLogo name={e.school} />
                     <span className="t">{e.school}</span>
                     <span className="s">{e.detail}. {e.when}.</span>
                   </li>
@@ -376,7 +379,8 @@ export default function Home() {
               <h3 className="col-head sub">Certificates on file</h3>
               <ul className="list">
                 {certifications.map((c) => (
-                  <li key={c.title}>
+                  <li key={c.title} className={orgLogo(c.by) ? "with-logo" : undefined}>
+                    <OrgLogo name={c.by} />
                     <span className="t">{c.title}</span>
                     <span className="s">{c.by}, {c.year}.</span>
                   </li>
