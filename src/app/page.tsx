@@ -388,6 +388,10 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <div className="school-plates">
+                <PressFigure slot={slots.springdale} fig="Fig. 7." />
+                <PressFigure slot={slots.psb} fig="Fig. 8." />
+              </div>
             </div>
             <div className="campus-chart">
               <Timeline />
@@ -398,7 +402,7 @@ export default function Home() {
             <article className="dispatch">
               <p className="kicker">Dispatch · Berkeley, California · Summer 2024</p>
               <h3>Reading a city by walking it</h3>
-              <PressFigure slot={slots.berkeley} fig="Fig. 7." />
+              <PressFigure slot={slots.berkeley} fig="Fig. 9." />
               <p>
                 A summer at UC Berkeley meant two courses, Field Study of Buildings and Cities, and Technology, Society and Culture,
                 and a lot of walking. The field reports went from Alcatraz, a maximum-security prison turned tourist draw, to
@@ -409,7 +413,7 @@ export default function Home() {
             <article className="dispatch">
               <p className="kicker">Dispatch · Madrid · Spring 2026</p>
               <h3>A semester of AI in Madrid</h3>
-              <PressFigure slot={slots.madrid} fig="Fig. 8." />
+              <PressFigure slot={slots.madrid} fig="Fig. 10." />
               <p>
                 From January to May 2026, Perdices swapped Upper Changi for IE University&rsquo;s Computer Science and Artificial
                 Intelligence programme in Madrid: a semester of classes in English, with the city&rsquo;s Spanish as the daily
@@ -438,7 +442,7 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-              <PressFigure slot={slots.houseGuardian} fig="Fig. 9." />
+              <PressFigure slot={slots.houseGuardian} fig="Fig. 11." />
             </div>
           </div>
         </section>
@@ -483,9 +487,9 @@ export default function Home() {
             Off the keyboard: volleyball, golf, and two university games.
           </SectionFront>
           <div className="sports-photos">
-            <PressFigure slot={slots.spike} fig="Fig. 10." />
-            <PressFigure slot={slots.golf} fig="Fig. 11." className="fill golf-photo" />
-            <PressFigure slot={slots.team} fig="Fig. 12." />
+            <PressFigure slot={slots.spike} fig="Fig. 12." />
+            <PressFigure slot={slots.golf} fig="Fig. 13." className="fill golf-photo" />
+            <PressFigure slot={slots.team} fig="Fig. 14." />
           </div>
           <div className="sports">
             <article className="match">
@@ -562,7 +566,7 @@ export default function Home() {
             <article className="review">
               <p className="kicker">Live music · 2023 to 2025</p>
               <h3>On stage with the SUTD Bands Club</h3>
-              <PressFigure slot={slots.stage} fig="Fig. 13." />
+              <PressFigure slot={slots.stage} fig="Fig. 15." />
               <p>
                 Between problem sets, Perdices played six shows with the SUTD Bands Club, from Camp Rock, a few weeks into first year, to
                 SpringHeads 2025. Along the way came SpookyDookie, Night Fiesta and the 2024 Freshmen Welcome Dinner, which
@@ -582,7 +586,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="listings-foot">All performances with the SUTD Bands Club.</p>
-              <PressFigure slot={slots.band} fig="Fig. 14." />
+              <PressFigure slot={slots.band} fig="Fig. 16." />
             </div>
           </div>
         </section>
@@ -610,7 +614,7 @@ export default function Home() {
                 study of whether more time on screens means taking longer to fall asleep.
               </p>
             </div>
-            <PressFigure slot={slots.recognition} fig="Fig. 15." className="honours-photo" />
+            <PressFigure slot={slots.recognition} fig="Fig. 17." className="honours-photo" />
           </div>
 
           <div className="community">
@@ -623,7 +627,7 @@ export default function Home() {
                   <p>{c.detail}</p>
                 </article>
               ))}
-              <PressFigure slot={slots.outreach} fig="Fig. 16." />
+              <PressFigure slot={slots.outreach} fig="Fig. 18." />
             </div>
           </div>
         </section>

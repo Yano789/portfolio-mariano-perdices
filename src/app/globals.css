@@ -3442,3 +3442,66 @@ html[data-edition="evening"] .org-logo {
   height: 2.4rem;
   max-width: 5.5rem;
 }
+
+/* =========================================================
+   Real photos in the press frames: inked like a halftone plate
+   (warm duotone plus a fine dot screen), colour on hover.
+   ========================================================= */
+.press-fig .slot.photo {
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper-raised);
+  box-shadow: none;
+}
+.press-fig .slot.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) sepia(0.22) contrast(1.08) brightness(1.02);
+  mix-blend-mode: multiply;
+  transition: filter 0.4s ease;
+}
+.press-fig .slot.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(31, 28, 23, 0.16) 0.7px, transparent 1.1px);
+  background-size: 3px 3px;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.press-fig.has-photo:hover .slot.photo img {
+  filter: grayscale(0.15) contrast(1.02);
+  mix-blend-mode: normal;
+}
+.photo-credit {
+  font-style: normal;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+html[data-edition="evening"] .press-fig .slot.photo img {
+  filter: grayscale(1) contrast(1.05) brightness(0.8);
+  mix-blend-mode: normal;
+}
+html[data-edition="evening"] .press-fig .slot.photo::after {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.28) 0.7px, transparent 1.1px);
+}
+/* Earlier schools: two small plates under the schools list */
+.school-plates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.school-plates .press-fig figcaption {
+  font-size: 0.85rem;
+}
+@media (max-width: 400px) {
+  .school-plates {
+    grid-template-columns: 1fr;
+  }
+}

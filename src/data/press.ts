@@ -1,10 +1,15 @@
 // Photo slots. Each one is a placeholder until Yano supplies the photo.
 // `shot` is the brief for the photographer; `caption` is what will print under it.
+// A slot with `src` prints the picture instead; `credit` names who took or published it.
 export type PhotoSlot = {
   shot: string;
   brief: string;
   caption: string;
   ratio: "portrait" | "wide" | "square";
+  src?: string;
+  credit?: string;
+  /** CSS object-position for the crop, e.g. "50% 30%". */
+  focus?: string;
 };
 
 export const slots = {
@@ -41,8 +46,28 @@ export const slots = {
   campus: {
     shot: "SUTD campus",
     brief: "A wide shot of the SUTD campus or your residence block, ideally at dusk.",
-    caption: "The SUTD campus at Upper Changi.",
+    caption: "The SUTD campus at Upper Changi, where the residences sit a short walk from the labs.",
     ratio: "wide",
+    src: "/images/press/campus-sutd.jpg",
+    credit: "SUTD",
+    focus: "50% 60%",
+  },
+  springdale: {
+    shot: "PAREF Springdale",
+    brief: "The school building in Cebu.",
+    caption: "PAREF Springdale School, Cebu. First of 38, class of 2022.",
+    ratio: "wide",
+    src: "/images/press/paref-springdale.jpg",
+    credit: "PAREF Springdale",
+    focus: "55% 50%",
+  },
+  psb: {
+    shot: "PSB Academy",
+    brief: "The PSB Academy campus in Singapore.",
+    caption: "PSB Academy, Singapore, where the diploma ran alongside a full-time job.",
+    ratio: "wide",
+    src: "/images/press/psb-academy.jpg",
+    credit: "PSB Academy",
   },
   houseGuardian: {
     shot: "House Guardian",
@@ -53,14 +78,20 @@ export const slots = {
   berkeley: {
     shot: "Berkeley summer",
     brief: "You on the UC Berkeley campus, or Alcatraz from the ferry.",
-    caption: "Summer field study in the Bay Area, 2024.",
+    caption: "Sather Tower over Memorial Glade, UC Berkeley.",
     ratio: "portrait",
+    src: "/images/press/berkeley-campanile.jpg",
+    credit: "UC Berkeley",
+    focus: "46% 50%",
   },
   madrid: {
     shot: "Exchange in Madrid",
     brief: "You in Madrid or on the IE University campus during the exchange.",
-    caption: "Exchange semester at IE University, spring 2026.",
+    caption: "Between classes at IE University, Madrid.",
     ratio: "portrait",
+    src: "/images/press/ie-madrid.jpg",
+    credit: "IE University",
+    focus: "40% 50%",
   },
   spike: {
     shot: "Volleyball action",
