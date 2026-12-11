@@ -103,6 +103,30 @@ export default function Home() {
       <main id="main" className="paper">
         {/* ================= Page A: the front page ================= */}
         <div className="page page-front" id="front" data-page="A1" data-name="Front page">
+          <nav className="wrap skybox" aria-label="Inside this edition">
+            <a href="#campus" className="sky">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/press/berkeley-campanile.jpg" alt="" className="sky-thumb" />
+              <span className="sky-text">
+                <span className="sky-kicker">Campus · D1</span>
+                <span className="sky-head">Cebu to Berkeley to Madrid: five schools, four countries</span>
+              </span>
+            </a>
+            <a href="#sports" className="sky">
+              <SectionIcon name="Sports" className="sky-icon" />
+              <span className="sky-text">
+                <span className="sky-kicker">Sports · F1</span>
+                <span className="sky-head">Vice president, then back on court</span>
+              </span>
+            </a>
+            <a href="#puzzles" className="sky">
+              <SectionIcon name="Puzzles" className="sky-icon" />
+              <span className="sky-text">
+                <span className="sky-kicker">Puzzles · J1</span>
+                <span className="sky-head">Every answer is in this paper</span>
+              </span>
+            </a>
+          </nav>
           <header className="wrap nameplate">
             <div className="ear">
               <span className="ear-title">Singapore time</span>
