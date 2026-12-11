@@ -3080,6 +3080,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
 /* Project pages: more stories */
 .more-stories {
   margin-top: 3.5rem;
+  margin-bottom: 3.5rem;
 }
 .more-grid {
   display: grid;
@@ -3227,21 +3228,14 @@ html[data-edition="evening"] .advert-box .btn.primary {
    the copy wraps around them, the way a magazine sets them.
    ========================================================= */
 @media (min-width: 481px) and (max-width: 1000px) {
-  .job > .press-fig,
-  .dispatch > .press-fig,
+  .job.job-lead > .press-fig,
   .review > .press-fig {
     float: right;
     width: 46%;
     margin: 0.35rem 0 0.9rem 1.4rem;
   }
-  .job > .press-fig.ratio-portrait,
-  .dispatch > .press-fig.ratio-portrait,
   .review > .press-fig.ratio-portrait {
     width: 38%;
-  }
-  .dispatch:nth-child(even) > .press-fig {
-    float: left;
-    margin: 0.35rem 1.4rem 0.9rem 0;
   }
   .job,
   .dispatch,
@@ -3252,6 +3246,22 @@ html[data-edition="evening"] .advert-box .btn.primary {
   .community-grid > .press-fig.ratio-portrait {
     max-width: 22rem;
     margin-inline: auto;
+  }
+}
+/* single-column phones wide enough to wrap text (unfolded folds) */
+@media (min-width: 481px) and (max-width: 720px) {
+  .job > .press-fig,
+  .dispatch > .press-fig {
+    float: right;
+    width: 46%;
+    margin: 0.35rem 0 0.9rem 1.4rem;
+  }
+  .dispatch > .press-fig.ratio-portrait {
+    width: 38%;
+  }
+  .dispatch:nth-child(even) > .press-fig {
+    float: left;
+    margin: 0.35rem 1.4rem 0.9rem 0;
   }
 }
 @media (max-width: 820px) {

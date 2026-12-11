@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: Props) {
   // Two more stories from the section, wrapping round the list.
   const more = [1, 2].map((k) => projects[(index + k) % projects.length]);
   const words = [project.summary, ...project.sections.flatMap((s) => [s.body ?? "", ...(s.list ?? [])])].join(" ").split(/\s+/).length;
-  const minutes = Math.max(1, Math.round(words / 220));
+  const minutes = Math.max(1, Math.ceil(words / 200));
 
   return (
     <>
