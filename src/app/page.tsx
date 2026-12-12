@@ -17,6 +17,8 @@ import { Comic } from "@/components/Comic";
 import { PressFigure } from "@/components/PressFigure";
 import { FlipFolio } from "@/components/FlipFolio";
 import { RouteMap } from "@/components/RouteMap";
+import { Flow } from "@/components/Flow";
+import { BarChart } from "@/components/BarChart";
 import { slots } from "@/data/press";
 import {
   person,
@@ -254,15 +256,9 @@ export default function Home() {
               <PressFigure slot={slots.innovfest} fig="Fig. 2." />
               <div className="job-body">
                 <p className="dropcap small">
-                  Most companies don&rsquo;t need another big system. They need the forms, approvals and spreadsheets they already
-                  have to stop eating people&rsquo;s afternoons. That was the brief in FUJIFILM Business Innovation Singapore&rsquo;s
-                  digital transformation team, where Perdices built internal apps in Microsoft Power Apps and wired up business
-                  workflows in Power Automate and SharePoint.
-                </p>
-                <p>
-                  The team&rsquo;s entry placed third at FBSG Innovfest, the company&rsquo;s internal innovation competition. But
-                  six months on, writing about the internship, Perdices put the technical work second. What stayed was a culture
-                  where colleagues shared what they knew, covered for each other in busy weeks, and kept each other in the loop.
+                  In FUJIFILM Business Innovation&rsquo;s digital transformation team, Perdices built internal apps in Power Apps
+                  and wired up workflows in Power Automate and SharePoint. The team&rsquo;s entry placed third at FBSG Innovfest,
+                  the company&rsquo;s innovation competition.
                 </p>
                 <p className="pull small-pull">
                   &ldquo;Success isn&rsquo;t about trying to be the smartest person in the room or outperforming everyone around
@@ -283,15 +279,19 @@ export default function Home() {
               <PressFigure slot={slots.aboitiz} fig="Fig. 3." />
               <div className="job-body">
                 <p className="dropcap small">
-                  Aboitiz Data Innovation, the AI arm of one of the Philippines&rsquo; oldest conglomerates, had partner
-                  information scattered across unstructured PDFs. Perdices wrote Python on Databricks to clean and parse them into
-                  a structured Partner Relationship Management database.
+                  At the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices turned partner PDFs into a database
+                  and a network map, alongside a full-time diploma.
                 </p>
-                <p>
-                  Then came the question of what the data said. Mapping the multivariable datasets as network graphs in Gephi made
-                  the relationships between partners visible at a glance, to people who would never open a notebook. The role ran
-                  alongside a full-time diploma at PSB Academy.
-                </p>
+                <Flow
+                  className="vertical"
+                  title="How the pile became a map"
+                  steps={[
+                    { label: "Partner PDFs", note: "Unstructured, scattered" },
+                    { label: "Python on Databricks", note: "Clean and parse" },
+                    { label: "Partner database", note: "Structured PRM records" },
+                    { label: "Network graph", note: "Mapped in Gephi" },
+                  ]}
+                />
               </div>
               <p className="filed">Filed under: {aboitiz.skills.join(", ")}</p>
             </article>
@@ -311,10 +311,8 @@ export default function Home() {
                 </tbody>
               </table>
               <p className="markets-note">
-                In their first term at SUTD, Perdices and three classmates, Amrita Varshini Kumar, Ky Dinh Van and Dharesan G K, spent five
-                months building a valuation model from scratch, mostly on the whiteboards of the Data Analytics lab. Their call
-                went against the grain: sell Sembcorp Industries. It won SUTD&rsquo;s internal round and took the team to the
-                Singapore national finals.
+                Four first-term students, five months, one contrarian call: sell Sembcorp. It won SUTD&rsquo;s round and reached
+                the national finals.
               </p>
               <PressFigure slot={slots.cfa} fig="Fig. 4." />
             </aside>
@@ -342,6 +340,39 @@ export default function Home() {
             </div>
           </Link>
           <PressFigure slot={slots.hackathon} fig="Fig. 5." className="hackathon-photo" />
+
+          <div className="explainers">
+            <Flow
+              title="Paytient, from consultation to report"
+              steps={[
+                { label: "Consultation audio", note: "Hands-free" },
+                { label: "Deepgram", note: "Speech to text" },
+                { label: "DeepSeek v3", note: "Via OpenRouter" },
+                { label: "Medical report", note: "Plus a patient chatbot" },
+              ]}
+            />
+            <BarChart
+              title="Food Security Index model: fit by scope"
+              max={1}
+              bars={[
+                { label: "Economic only", value: 0.712, display: "0.712" },
+                { label: "+ Agricultural", value: 0.791, display: "0.791" },
+                { label: "+ Health and social", value: 0.843, display: "0.843", highlight: true },
+              ]}
+              caption="R² on 187 countries over 20 years. The Human Development Index was the strongest single predictor."
+              source="World Bank, FAO, Economist Impact"
+            />
+            <Flow
+              className="vertical"
+              title="IM-CONNECTED: reading a medicine label"
+              steps={[
+                { label: "Label photo" },
+                { label: "Six image variants", note: "Light and angle fixes" },
+                { label: "Tesseract OCR" },
+                { label: "Drug lookup", note: "FDA, NIH, RxNav, OpenFDA, then OpenAI" },
+              ]}
+            />
+          </div>
 
           <div className="features">
             {features.map((p, i) => (
@@ -425,10 +456,8 @@ export default function Home() {
               <h3>Reading a city by walking it</h3>
               <PressFigure slot={slots.berkeley} fig="Fig. 9." />
               <p>
-                A summer at UC Berkeley meant two courses, Field Study of Buildings and Cities, and Technology, Society and Culture,
-                and a lot of walking. The field reports went from Alcatraz, a maximum-security prison turned tourist draw, to
-                Oakland&rsquo;s First Baptist Church, finished just before the 1906 earthquake and still anchoring Uptown, to the
-                sculpted &ldquo;broccoli trees&rdquo; of Jefferson Avenue and how a street&rsquo;s shade changes who stops to talk.
+                Two courses and a lot of walking: field reports on Alcatraz, Oakland&rsquo;s First Baptist Church and the clipped
+                &ldquo;broccoli trees&rdquo; of Jefferson Avenue.
               </p>
             </article>
             <article className="dispatch">
@@ -478,16 +507,26 @@ export default function Home() {
               <p className="kicker">The editor&rsquo;s view</p>
               <h3>Why an engineer should read history</h3>
               <p className="dropcap small">
-                Technology rarely arrives on neutral ground. Who gains from a new tool depends on who already holds power, and
-                that question is older than any programming language. It runs through the essays below, from a book on a thousand
-                years of technology and inequality, to a 1964 history of the Opium War, to a prison on an island in San Francisco
-                Bay.
+                Technology never lands on neutral ground: who gains depends on who already holds power. That question runs through
+                the essays opposite, and through the best software Perdices has worked on, which started with the people around it.
               </p>
-              <p>
-                It runs through this term&rsquo;s timetable too, where Philosophy of Artificial Intelligence sits next to Compiler
-                Design. The best software Perdices has worked on came from understanding the people around it first: caregivers,
-                clinic staff, colleagues buried in paperwork.
-              </p>
+              <figure className="quad">
+                <p className="chart-title">Four kinds of power</p>
+                <div className="quad-grid">
+                  <span className="quad-axis quad-axis-top">Pure</span>
+                  <span className="quad-axis quad-axis-top">Mixed</span>
+                  <span className="quad-axis quad-axis-side">By consent</span>
+                  <span className="quad-cell">Persuasion</span>
+                  <span className="quad-cell">Coercive persuasion</span>
+                  <span className="quad-axis quad-axis-side">By force</span>
+                  <span className="quad-cell">Coercion</span>
+                  <span className="quad-cell">Persuasive coercion</span>
+                </div>
+                <figcaption>
+                  The four kinds of power set out in Perdices&rsquo; essay on <em>Power and Progress</em>, and the question it asks of
+                  each: which one does a new technology hand to whom?
+                </figcaption>
+              </figure>
             </article>
             <div className="op-eds">
               {essays.map((e) => (
@@ -589,9 +628,7 @@ export default function Home() {
               <h3>On stage with the SUTD Bands Club</h3>
               <PressFigure slot={slots.stage} fig="Fig. 15." />
               <p>
-                Between problem sets, Perdices played six shows with the SUTD Bands Club, from Camp Rock, a few weeks into first year, to
-                SpringHeads 2025. Along the way came SpookyDookie, Night Fiesta and the 2024 Freshmen Welcome Dinner, which
-                Perdices played a few weeks after leading a group of those same freshmen through orientation.
+                Six shows with the SUTD Bands Club between problem sets, from Camp Rock in first year to SpringHeads 2025.
               </p>
               <p className="review-verdict">Verdict: would book again.</p>
             </article>
@@ -640,6 +677,12 @@ export default function Home() {
 
           <div className="community">
             <h3 className="col-head">In the community</h3>
+            <ul className="figures" aria-label="Community work in figures">
+              <li><span className="fig-num">200</span><span className="fig-label">buckets of relief goods to typhoon-hit towns</span></li>
+              <li><span className="fig-num">500+</span><span className="fig-label">students and faculty reached with SUGBU</span></li>
+              <li><span className="fig-num">1,000+</span><span className="fig-label">attendees at student-council events</span></li>
+              <li><span className="fig-num">5</span><span className="fig-label">years with SUGBU Young Leaders, Cebu</span></li>
+            </ul>
             <div className="community-grid">
               {community.map((c) => (
                 <article key={c.title} className="community-item">

@@ -232,13 +232,13 @@ export const community = [
     title: "SUGBU Young Leaders",
     when: "2016 to 2021",
     detail:
-      "Five years with a Cebu youth group, working directly with more than 500 students and faculty to hand out essential supplies. Coordinated the delivery of 200 buckets of donated goods to typhoon-hit towns near Cebu City.",
+      "Five years with a Cebu youth group. Coordinated 200 buckets of relief goods for typhoon-hit towns.",
   },
   {
     title: "PAREF Springdale student council",
     when: "2020 to 2022",
     detail:
-      "Elected Secretary, then Vice President. Ran school-wide events for around 500 students, with more than 1,000 attendees across them.",
+      "Secretary, then Vice President. School-wide events for around 500 students.",
   },
   {
     title: "Rotaract Club beach cleanup",
@@ -254,21 +254,21 @@ export const essays = [
     kicker: "Books · 2024",
     source: "On Power and Progress by Daron Acemoglu and Simon Johnson",
     standfirst:
-      "The book never defines power outright; it lets a thousand years of history do the talking. This essay pins it down into four kinds: persuasion, coercion, persuasive coercion and coercive persuasion, and asks which one technology tends to hand to whom.",
+      "Pins power down into four kinds, from persuasion to coercion, and asks which one technology tends to hand to whom.",
   },
   {
     title: "Heritage versus hegemony",
     kicker: "History · 2025",
     source: "A review of Commissioner Lin and the Opium War by Hsin-pao Chang",
     standfirst:
-      "Published in 1964, with the Vietnam War under way, Chang’s history of the Opium War reads as an account of a nation’s victimhood and as a product of its own moment. The review weighs both readings.",
+      "A 1964 history of the Opium War, read as a story of victimhood and as a product of the Vietnam War years it was written in.",
   },
   {
     title: "Security at its finest",
     kicker: "Field notes · 2024",
     source: "Berkeley summer field study of buildings and cities",
     standfirst:
-      "A walk through Alcatraz, and how a federal prison that held Al Capone became one of the Bay Area’s biggest attractions. One of three field reports, alongside Oakland’s First Baptist Church and the clipped “broccoli trees” of Berkeley’s Jefferson Avenue.",
+      "How the prison that held Al Capone became one of the Bay Area’s biggest attractions.",
   },
 ];
 
