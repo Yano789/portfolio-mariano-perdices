@@ -3660,3 +3660,20 @@ html[data-edition="evening"] .sky-thumb {
     hyphens: auto;
   }
 }
+
+/* Classifieds: boxes in a row end on the same line, like a ruled ad column */
+.classifieds-skills .ad-boxed {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.classifieds-skills .ad-boxed > .ad-body {
+  flex: 1;
+}
+.classifieds-skills .ad-wanted {
+  display: grid;
+}
+.classifieds-skills .ad-boxed > .ad-skills {
+  align-content: flex-start;
+  align-items: flex-start;
+}

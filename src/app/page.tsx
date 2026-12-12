@@ -712,7 +712,7 @@ export default function Home() {
               </div>
             ))}
             <div className="ad ad-boxed">
-              <h3>Translation services</h3>
+              <h3>Translation</h3>
               <p className="ad-body">English, fluently. Spanish and Cebuano, beginner level. Python, fluently.</p>
               <p className="ad-foot">Rates on request.</p>
             </div>
