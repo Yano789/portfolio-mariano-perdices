@@ -366,7 +366,14 @@ export default function Home() {
                   <div className="halftone feature-img">
                     <Image src={p.cover} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px" />
                   </div>
-                ) : null}
+                ) : (
+                  <div className="feature-img feature-plate" aria-hidden="true">
+                    <span className="plate-kicker">Page C{i + 3}</span>
+                    <span className={`plate-title${p.title.length > 11 ? " plate-long" : ""}`}>{p.title}</span>
+                    <span className="plate-rule" />
+                    <span className="plate-sub">{p.tags.slice(0, 3).join(" · ")}</span>
+                  </div>
+                )}
                 <p className="kicker">{p.myRole} · {p.year}</p>
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
@@ -375,6 +382,12 @@ export default function Home() {
             ))}
             {features.length % 3 !== 0 && (
               <a className="feature editors-note" href="https://github.com/Yano789" target="_blank" rel="noreferrer">
+                <div className="feature-img feature-plate" aria-hidden="true">
+                  <Brand name="github" />
+                  <span className="plate-title">The archive</span>
+                  <span className="plate-rule" />
+                  <span className="plate-sub">github.com/Yano789</span>
+                </div>
                 <p className="kicker">Editor&rsquo;s note</p>
                 <h3>More in the archive</h3>
                 <p>Coursework, labs and smaller experiments live on GitHub.</p>
