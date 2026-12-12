@@ -16,6 +16,7 @@ import { Crossword } from "@/components/Crossword";
 import { Comic } from "@/components/Comic";
 import { PressFigure } from "@/components/PressFigure";
 import { FlipFolio } from "@/components/FlipFolio";
+import { RouteMap } from "@/components/RouteMap";
 import { slots } from "@/data/press";
 import {
   person,
@@ -169,32 +170,15 @@ export default function Home() {
             <div className="front-grid">
               <div className="story columns-3">
                 <p className="dropcap">
-                  Hi, I&rsquo;m <strong>Yano</strong>. I study Computer Science and Design at SUTD, where I&rsquo;m in my final year
-                  and starting my capstone. Most of what I build sits where data, software and design overlap: a model that explains
-                  food security across 187 countries, a scanner that reads medicine labels for caregivers, a chatbot that turns a
-                  doctor&rsquo;s consultation into a structured report.
+                  Hi, I&rsquo;m <strong>Yano</strong>, a final-year Computer Science and Design student at SUTD. I build where data,
+                  software and design overlap: a food-security model, a medicine-label scanner, a clinic chatbot.
                 </p>
                 <p>
-                  I grew up in Cebu, in the Philippines, and finished first of 38 in my graduating batch at PAREF Springdale, where a
-                  study on screen time and how long teenagers take to fall asleep won Best Research Presenter. At 18 I moved to
-                  Singapore, took a diploma at PSB Academy, and at the same time spent ten months at Aboitiz Data Innovation writing
-                  Python that turned stacks of partner PDFs into a database people could actually query.
+                  Cebu-raised, top of my batch, then Singapore at 18: a diploma at PSB, a data internship at Aboitiz, an ASEAN
+                  Scholarship to SUTD, and an internship at FUJIFILM. I graduate in 2027 and I&rsquo;m looking for data, AI and
+                  software roles. {person.availability}
                 </p>
-                <p>
-                  SUTD came next, on an ASEAN Scholarship. Since then I&rsquo;ve made the CFA Research Challenge national finals with
-                  a contrarian sell call, looked after a floor of residents as a House Guardian, served as vice president of the
-                  volleyball club, played guitar with the Bands Club, and interned at FUJIFILM Business Innovation, where our team
-                  placed third at Innovfest. I&rsquo;ve also studied cities at UC Berkeley for a summer and spent a semester at IE
-                  University in Madrid.
-                </p>
-                <p className="pull">
-                  &ldquo;The balance required between ideal technical solutions and practical implementation constraints.&rdquo;
-                  <span className="pull-credit">From Yano&rsquo;s IM-CONNECTED project report, on what the project taught</span>
-                </p>
-                <p>
-                  I graduate in 2027. {person.availability} I&rsquo;m most interested in data, AI and software roles where the
-                  problem is real and a little untidy. Email is the quickest way to reach me, or book a 30-minute call.
-                </p>
+                <RouteMap className="front-map" />
                 <p className="story-links">
                   <a href={`mailto:${person.email}`}><Brand name="email" />Write to the editor</a>
                   <a href={person.calendar} target="_blank" rel="noreferrer"><Brand name="calendar" />Book a call</a>
@@ -247,7 +231,7 @@ export default function Home() {
             <Marquee items={wire} />
             <span className="wire-hint" aria-hidden="true">Drag me</span>
           </div>
-          <p className="turn-hint" aria-hidden="true">Swipe to turn the page <span>→</span></p>
+          <p className="turn-hint" aria-hidden="true">Swipe, or use the arrows, to turn the page <span>→</span></p>
         </div>
 
         {/* ================= Section B: Business ================= */}

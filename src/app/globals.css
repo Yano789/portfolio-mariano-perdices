@@ -2738,8 +2738,9 @@ html {
    Every section is a page; swipe sideways to turn it.
    Each page scrolls on its own, and turns with a slight
    curl as it leaves (scroll-driven, where supported).
+   Since Dec 12 this is every edition, desktop included.
    ========================================================= */
-@media (max-width: 720px) {
+@media all {
   html:has(.paper),
   html:has(.paper) body {
     height: 100%;
@@ -2860,7 +2861,7 @@ html {
 /* The page curl. Animations are otherwise switched off sitewide, so this
    rule needs to outrank the print-edition reset. */
 @supports (animation-timeline: view()) {
-  @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     .paper > .page {
       animation: page-turn linear both !important;
       animation-timeline: view(inline) !important;
@@ -3046,7 +3047,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
     flex: none;
   }
 }
-@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .folio-bar.at-start button:last-child {
     animation: nudge 1.4s ease-in-out 1s 4 !important;
   }
@@ -3741,4 +3742,147 @@ html[data-edition="evening"] .feature-plate {
   .plate-title.plate-long + .plate-rule + .plate-sub {
     display: none;
   }
+}
+
+
+/* =========================================================
+   Book mode on wide screens: the page is a full sheet,
+   content centred on the broadsheet measure, and big
+   turn tabs at the edges as well as the folio strip.
+   ========================================================= */
+@media (min-width: 721px) {
+  .paper > .page.section,
+  .paper > .page-front {
+    padding-left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+    padding-right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  }
+  .paper > .page-front > .wrap {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .paper > .page.section {
+    padding-top: 2rem;
+  }
+  .folio-bar {
+    grid-template-columns: 6rem 1fr 6rem;
+  }
+  .folio-bar p {
+    font-size: 1.1rem;
+  }
+  .turn-tab {
+    position: fixed;
+    top: 50%;
+    z-index: 55;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 5.5rem;
+    transform: translateY(-50%);
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .turn-tab:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .turn-tab:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .turn-tab.prev {
+    left: 0.75rem;
+  }
+  .turn-tab.next {
+    right: 0.75rem;
+  }
+}
+@media (max-width: 720px) {
+  .turn-tab {
+    display: none;
+  }
+}
+
+/* Route map: an airline-timetable map in ink */
+.route-map {
+  margin: 1rem 0 0.5rem;
+  break-inside: avoid;
+  column-span: all;
+}
+.route-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper-raised);
+}
+.rm-grid {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 0.5;
+}
+.rm-dot {
+  fill: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.rm-land {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+.rm-leg {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+}
+.rm-stop {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.rm-stop-core {
+  fill: var(--ink);
+}
+.rm-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 19px;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper-raised);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.rm-note {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--ink-soft);
+  paint-order: stroke;
+  stroke: var(--paper-raised);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.rm-frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.route-map figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.route-map figcaption strong {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

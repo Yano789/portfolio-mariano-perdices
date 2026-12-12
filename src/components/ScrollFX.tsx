@@ -21,8 +21,8 @@ export function ScrollFX() {
     });
     const navIO = new IntersectionObserver(
       (entries) => {
-        // On phones the paper turns sideways and FlipFolio keeps the nav in step instead.
-        if (document.querySelector(".paper") && window.matchMedia("(max-width: 720px)").matches) return;
+        // The paper turns sideways on every screen; FlipFolio keeps the nav in step instead.
+        if (document.querySelector(".paper")) return;
         for (const e of entries) {
           const as = links.get(e.target.id) ?? [];
           as.forEach((a) => (e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));

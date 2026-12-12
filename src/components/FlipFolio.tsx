@@ -24,9 +24,9 @@ function goToPage(paper: HTMLElement, index: number) {
 }
 
 /**
- * On phones the paper is a row of pages you swipe through. This is the folio
- * strip along the bottom: where you are, and buttons to turn either way.
- * On desktop it hides; the paper scrolls like a broadsheet laid flat.
+ * The paper is a row of pages you swipe or click through, on every screen.
+ * This is the folio strip along the bottom (where you are, and buttons to turn
+ * either way) plus, on wide screens, turn tabs at the page edges.
  */
 export function FlipFolio() {
   const [pages, setPages] = useState<Page[]>([]);
@@ -116,6 +116,13 @@ export function FlipFolio() {
   if (!pages.length) return null;
   const cur = pages[at];
   return (
+    <>
+    <button type="button" className="turn-tab prev" onClick={() => turn(-1)} disabled={at === 0} aria-label="Previous page">
+      ←
+    </button>
+    <button type="button" className="turn-tab next" onClick={() => turn(1)} disabled={at === pages.length - 1} aria-label="Next page">
+      →
+    </button>
     <nav className={`folio-bar${at === 0 ? " at-start" : ""}`} aria-label="Turn pages">
       <button type="button" onClick={() => turn(-1)} disabled={at === 0} aria-label="Previous page">
         ←
@@ -130,5 +137,6 @@ export function FlipFolio() {
         →
       </button>
     </nav>
+    </>
   );
 }
