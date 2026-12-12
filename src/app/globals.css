@@ -2759,9 +2759,8 @@ html {
     position: fixed;
     inset: var(--topbar-h, 3.1rem) 0 var(--folio-h, 3rem) 0;
     display: flex;
-    overflow-x: auto;
+    overflow-x: hidden;
     overflow-y: hidden;
-    scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     perspective: 1600px;
@@ -2779,8 +2778,7 @@ html {
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior-y: contain;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    touch-action: pan-y;
     background: var(--paper);
     box-shadow: inset 1px 0 0 var(--rule);
     position: relative;
@@ -2862,11 +2860,6 @@ html {
    rule needs to outrank the print-edition reset. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .paper > .page {
-      animation: page-turn linear both !important;
-      animation-timeline: view(inline) !important;
-      animation-range: cover 0% cover 100% !important;
-    }
     .turn-hint span {
       animation: nudge 1.6s ease-in-out infinite !important;
       animation-timeline: auto !important;
@@ -4229,5 +4222,60 @@ html[data-edition="evening"] .feature-plate {
   }
   .flow-step + .flow-step::after {
     top: -0.4rem;
+  }
+}
+
+
+/* =========================================================
+   The page turn: a clone of the leaf swings on its spine over
+   the page beneath, with shading on both. Driven from FlipFolio.
+   ========================================================= */
+.turn-stage {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  perspective: 2200px;
+  perspective-origin: 0% 50%;
+  overflow: hidden;
+}
+.turn-leaf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.turn-leaf-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* A crease of light and shadow travelling across the leaf as it lifts */
+.turn-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.06) 22%, rgba(255, 255, 255, 0.12) 40%, transparent 60%);
+  opacity: var(--crease, 0);
+  pointer-events: none;
+}
+.turn-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.08) 45%, transparent 80%);
+  opacity: 0;
+}
+@property --crease {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@media (min-width: 721px) {
+  .turn-leaf .page-front > .wrap {
+    padding-left: 0;
+    padding-right: 0;
   }
 }
