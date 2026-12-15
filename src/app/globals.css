@@ -1994,12 +1994,6 @@ a:hover .continued {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
 }
 
 /* =========================================================
@@ -3040,7 +3034,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
     flex: none;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   .folio-bar.at-start button:last-child {
     animation: nudge 1.4s ease-in-out 1s 4 !important;
   }
@@ -4306,4 +4300,173 @@ html.curling * {
 }
 html[data-edition="evening"] .curl-flap {
   background: color-mix(in srgb, var(--paper) 92%, white 8%);
+}
+
+/* ---------- Diagrams that play in when their page opens ---------- */
+.rm-leg-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+.viva {
+  margin: 1.75rem 0 0;
+}
+.viva-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.viva-grid > * {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px dotted var(--rule);
+}
+.viva-grid > :nth-last-child(-n + 3) {
+  border-bottom: 0;
+}
+.viva-head {
+  font-family: var(--display);
+  font-weight: 700;
+  text-align: center;
+}
+.viva-row {
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.viva-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.viva-bar i {
+  flex: 1;
+  height: 0.85rem;
+  border: 1px solid var(--ink);
+  background: var(--green);
+  transform-origin: left;
+}
+.viva-bar b {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.viva-mark {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.viva-mark.yes {
+  color: var(--green);
+}
+.viva-mark.no {
+  color: var(--ink-faint);
+}
+.viva figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.op-module {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.op-module span {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+/* Hover details: diagrams answer the pointer like a modern page would. */
+@media (hover: hover) {
+  .bar-chart li {
+    transition: background-color 0.2s;
+  }
+  .bar-chart li:hover {
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+  }
+  .flow-step {
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .flow-step:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--green);
+  }
+  .quad-cell {
+    transition: background 0.2s, color 0.2s;
+  }
+  .quad-cell:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .rm-place {
+    cursor: default;
+  }
+  .rm-place .rm-stop {
+    transition: r 0.2s, fill 0.2s;
+  }
+  .rm-place:hover .rm-stop {
+    r: 7px;
+    fill: var(--green);
+  }
+  .figures li {
+    transition: transform 0.2s;
+  }
+  .figures li:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Play-in states, once the folio script runs. */
+@media all {
+  html.anim .page:not(.live) .rm-leg-mask {
+    stroke-dashoffset: 1;
+  }
+  html.anim .page.live .rm-leg-mask {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.3s cubic-bezier(0.5, 0, 0.3, 1) calc(0.3s + var(--i, 0) * 0.75s);
+  }
+  html.anim .page:not(.live) .rm-place {
+    opacity: 0;
+  }
+  html.anim .page.live .rm-place {
+    transition: opacity 0.5s 0.1s;
+  }
+  html.anim .page:not(.live) :is(.bar-fill, .viva-bar i) {
+    transform: scaleX(0);
+  }
+  .bar-fill {
+    transform-origin: left;
+  }
+  html.anim .page.live :is(.bar-fill, .viva-bar i) {
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
+  }
+  html.anim .page.live li:nth-child(2) .bar-fill { transition-delay: 0.4s; }
+  html.anim .page.live li:nth-child(3) .bar-fill { transition-delay: 0.55s; }
+  html.anim .page.live li:nth-child(4) .bar-fill { transition-delay: 0.7s; }
+  html.anim .page.live li:nth-child(5) .bar-fill { transition-delay: 0.85s; }
+  html.anim .page:not(.live) :is(.flow-step, .quad-cell, .figures li, .viva-mark) {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  html.anim .page.live :is(.flow-step, .quad-cell, .figures li, .viva-mark) {
+    transition: opacity 0.45s ease, translate 0.45s ease, transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+    transition-delay: 0.25s;
+  }
+  html.anim .page.live :is(.flow-step, .figures li):nth-child(2) { transition-delay: 0.5s, 0.5s, 0s, 0s, 0s, 0s; }
+  html.anim .page.live :is(.flow-step, .figures li):nth-child(3) { transition-delay: 0.75s, 0.75s, 0s, 0s, 0s, 0s; }
+  html.anim .page.live :is(.flow-step, .figures li):nth-child(4) { transition-delay: 1s, 1s, 0s, 0s, 0s, 0s; }
+  html.anim .page.live :is(.flow-step, .figures li):nth-child(5) { transition-delay: 1.25s, 1.25s, 0s, 0s, 0s, 0s; }
+  html.anim .page.live .quad-cell:nth-of-type(2) { transition-delay: 0.45s, 0.45s, 0s, 0s, 0s, 0s; }
+  html.anim .page.live .quad-cell:nth-of-type(3) { transition-delay: 0.65s, 0.65s, 0s, 0s, 0s, 0s; }
+  html.anim .page.live .quad-cell:nth-of-type(4) { transition-delay: 0.85s, 0.85s, 0s, 0s, 0s, 0s; }
+  html.anim .page.live .viva-mark { transition-delay: 1.2s, 1.2s, 0s, 0s, 0s, 0s; }
+  html.anim .page.live .viva-mark.yes { transition-delay: 1.5s, 1.5s, 0s, 0s, 0s, 0s; }
 }

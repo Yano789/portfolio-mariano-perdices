@@ -70,10 +70,8 @@ function settle(paper: HTMLElement, turn: Turn, complete: boolean, ms = TURN_MS)
 /** Turn to a page with the full curl, as the buttons, keys and links do. */
 function goToPage(paper: HTMLElement, index: number) {
   if (turning) return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const to = Math.max(0, Math.min(pagesOf(paper).length - 1, index));
   if (to === currentIndex(paper)) return;
-  if (reduce) return jumpTo(paper, to);
   turning = true;
   const turn = beginTurn(paper, to, true);
   if (!turn) {
@@ -81,6 +79,26 @@ function goToPage(paper: HTMLElement, index: number) {
     return;
   }
   settle(paper, turn, true);
+}
+
+/** Counts a page's headline figures up from zero, keeping their commas and suffixes. */
+function countUp(page: HTMLElement) {
+  page.querySelectorAll<HTMLElement>(".fig-num").forEach((el) => {
+    const text = el.dataset.final ?? el.textContent ?? "";
+    el.dataset.final = text;
+    const m = text.match(/^([\d,]+)(.*)$/);
+    if (!m) return;
+    const target = Number(m[1].replace(/,/g, ""));
+    const start = performance.now();
+    const ms = 1100;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / ms);
+      const v = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      el.textContent = v.toLocaleString("en-US") + m[2];
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
 }
 
 /**
@@ -105,6 +123,15 @@ export function FlipFolio() {
       setAt(i);
       if (i === last) return;
       last = i;
+      // Diagrams on the open page play in; leaving a page resets them for next time.
+      els.forEach((el, k) => {
+        if (k !== i) el.classList.remove("live");
+      });
+      window.setTimeout(() => {
+        if (last !== i) return;
+        els[i].classList.add("live");
+        countUp(els[i]);
+      }, 120);
       // Light up this page's section in the top bar, and slide it into view there.
       const id = els[i].id;
       let current: HTMLAnchorElement | null = null;
@@ -120,6 +147,7 @@ export function FlipFolio() {
       if (nav && link) nav.scrollTo({ left: link.offsetLeft - nav.clientWidth / 2 + link.clientWidth / 2, behavior: "smooth" });
       else nav?.scrollTo({ left: 0, behavior: "smooth" });
     };
+    document.documentElement.classList.add("anim");
     paper.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 

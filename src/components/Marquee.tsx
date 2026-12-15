@@ -18,7 +18,7 @@ export function Marquee({ items, label = "Skills", speed = 0.5 }: Props) {
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = false; // Motion stays on: the owner asked for it even with Reduce Motion set.
 
     let raf = 0;
     let held = false;

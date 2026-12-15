@@ -250,11 +250,40 @@ export const community = [
 /** Essays and papers, used for the Opinion pages. Summaries of Yano's own coursework. */
 export const essays = [
   {
+    title: "A perfect score is not understanding",
+    kicker: "Philosophy · 2026",
+    source: "Group report on Oracle Cop, a fictional crime-prediction system",
+    standfirst:
+      "Oracle Cop claimed 99.91% accuracy. Searle’s Chinese Room shows that right answers alone prove nothing; the real test, as Turing’s viva voce suggests, is whether it can explain why.",
+    module: "02.183 Philosophy of Artificial Intelligence, SUTD",
+    cites: "Turing (1950); Searle (1980)",
+  },
+  {
+    title: "Nobody is watching",
+    kicker: "Philosophy · 2026",
+    source: "Perdices’ section of the same report, on consciousness",
+    standfirst:
+      "Users thought Oracle Cop was conscious. The causes were design choices: a human-sounding name, live training that looks like learning, and one apparent watcher where there are only separate calculations.",
+    module: "02.183 Philosophy of Artificial Intelligence, SUTD",
+    cites: "Chalmers (2023); Birch (2026); Freiman (2022)",
+  },
+  {
+    title: "Three forgeries",
+    kicker: "Technology · 2024",
+    source: "On Artificial Whiteness by Yarden Katz",
+    standfirst:
+      "Three myths sell AI: that it sees from nowhere, that it has passed human thought, and that it finds truth on its own. Each moves responsibility away from the people who build it.",
+    module: "Technology, Society and Culture, UC Berkeley",
+    cites: "Katz (2020)",
+  },
+  {
     title: "Redefining power",
     kicker: "Books · 2024",
     source: "On Power and Progress by Daron Acemoglu and Simon Johnson",
     standfirst:
       "Pins power down into four kinds, from persuasion to coercion, and asks which one technology tends to hand to whom.",
+    module: "Technology, Society and Culture, UC Berkeley",
+    cites: "Acemoglu and Johnson (2023)",
   },
   {
     title: "Heritage versus hegemony",
@@ -262,13 +291,26 @@ export const essays = [
     source: "A review of Commissioner Lin and the Opium War by Hsin-pao Chang",
     standfirst:
       "A 1964 history of the Opium War, read as a story of victimhood and as a product of the Vietnam War years it was written in.",
+    module: "02.102 The World Since 1400, SUTD",
+    cites: "Chang (1964)",
   },
   {
-    title: "Security at its finest",
-    kicker: "Field notes · 2024",
-    source: "Berkeley summer field study of buildings and cities",
+    title: "A coffin too big, a mirror gone cloudy",
+    kicker: "Literature · 2024",
+    source: "On The Pillow Book and The Coffin Is Too Big for the Hole",
     standfirst:
-      "How the prison that held Al Capone became one of the Bay Area’s biggest attractions.",
+      "Sei Shōnagon and Kuo Pao Kun both look down on others. Read closely, that elitism comes from fear: of fading, of being forgotten, of ending up the same size as everyone else.",
+    module: "HASS literature elective, SUTD",
+    cites: "Shōnagon (trans. Morris, 1967); Kuo (2005)",
+  },
+  {
+    title: "From one faith to many skills",
+    kicker: "Sociology · 2023",
+    source: "A reflection on Durkheim and a class in Cebu",
+    standfirst:
+      "A Springdale class bonded first over shared faith (Durkheim’s mechanical solidarity), then split into subject experts who tutored each other (organic solidarity).",
+    module: "First-year HASS, SUTD",
+    cites: "Durkheim (1893)",
   },
 ];
 

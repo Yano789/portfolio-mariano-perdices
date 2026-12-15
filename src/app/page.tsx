@@ -500,7 +500,7 @@ export default function Home() {
         {/* ================= Section E: Opinion ================= */}
         <section className="page wrap section" id="opinion" aria-labelledby="opinion-title" data-page="E1" data-name="Opinion">
           <SectionFront letter="E" name="Opinion" id="opinion-title" title="Opinion &amp; Essays">
-            A Computer Science and Design degree at SUTD comes with a humanities spine. Some of what came out of it.
+            A Computer Science and Design degree at SUTD comes with a humanities spine. Each piece below credits the module it came from.
           </SectionFront>
           <div className="opinion">
             <article className="editorial">
@@ -527,6 +527,27 @@ export default function Home() {
                   each: which one does a new technology hand to whom?
                 </figcaption>
               </figure>
+              <figure className="viva">
+                <p className="chart-title">The Ten-Year Series viva</p>
+                <div className="viva-grid" role="table" aria-label="Two students with the same score">
+                  <span role="columnheader" />
+                  <span role="columnheader" className="viva-head">Student A</span>
+                  <span role="columnheader" className="viva-head">Student B</span>
+                  <span role="rowheader" className="viva-row">Exam score</span>
+                  <span role="cell" className="viva-bar"><i /><b>100%</b></span>
+                  <span role="cell" className="viva-bar"><i /><b>100%</b></span>
+                  <span role="rowheader" className="viva-row">Explains why</span>
+                  <span role="cell" className="viva-mark no" aria-label="No">✕</span>
+                  <span role="cell" className="viva-mark yes" aria-label="Yes">✓</span>
+                  <span role="rowheader" className="viva-row">Answers &ldquo;what if?&rdquo;</span>
+                  <span role="cell" className="viva-mark no" aria-label="No">✕</span>
+                  <span role="cell" className="viva-mark yes" aria-label="Yes">✓</span>
+                </div>
+                <figcaption>
+                  Same marks, different understanding. The thought experiment from Perdices&rsquo; group report in Philosophy of
+                  Artificial Intelligence, after Turing&rsquo;s viva voce (1950): a 99.91% accuracy score only fills the first row.
+                </figcaption>
+              </figure>
             </article>
             <div className="op-eds">
               {essays.map((e) => (
@@ -535,6 +556,9 @@ export default function Home() {
                   <h3>{e.title}</h3>
                   <p className="op-source">{e.source}</p>
                   <p>{e.standfirst}</p>
+                  <p className="op-module">
+                    <span>Learned in</span> {e.module}. <em>Cites {e.cites}.</em>
+                  </p>
                 </article>
               ))}
             </div>

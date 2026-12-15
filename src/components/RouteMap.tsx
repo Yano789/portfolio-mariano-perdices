@@ -63,14 +63,22 @@ export function RouteMap({ className = "" }: { className?: string }) {
         <g clipPath="url(#rm-clip)">
           <path d={path(geoGraticule10()) ?? ""} className="rm-grid" />
           <path d={path(land) ?? ""} className="rm-land" fill="url(#rm-dots)" />
-          {legs.map(([from, to, year]) => {
+          {legs.map(([from, to, year], i) => {
             const d = path(arc(at(from), at(to))) ?? "";
-            return <path key={`${from}-${to}`} d={d} className="rm-leg" data-year={year} />;
+            // The dashed leg shows through a solid mask that draws itself in when the page opens.
+            return (
+              <g key={`${from}-${to}`}>
+                <mask id={`rm-m${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+                  <path d={d} className="rm-leg-mask" pathLength={1} style={{ ["--i" as string]: i }} />
+                </mask>
+                <path d={d} className="rm-leg" data-year={year} mask={`url(#rm-m${i})`} />
+              </g>
+            );
           })}
           {stops.map((s) => {
             const [x, y] = projection(s.lonlat)!;
             return (
-              <g key={s.name} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+              <g key={s.name} className="rm-place" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
                 <circle r="4.5" className="rm-stop" />
                 <circle r="1.6" className="rm-stop-core" />
                 <text x={s.dx} y={s.dy} textAnchor={s.anchor} className="rm-name">
