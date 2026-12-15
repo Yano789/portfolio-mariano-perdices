@@ -127,6 +127,14 @@ export const slots = {
     src: "/images/press/golf-drive.jpg",
     focus: "50% 40%",
   },
+  putt: {
+    shot: "The putt",
+    brief: "On the green.",
+    caption: "Lining up a putt with the Golf Interest Group.",
+    ratio: "wide",
+    src: "/images/press/golf-putt.jpg",
+    focus: "50% 45%",
+  },
   stage: {
     shot: "On stage",
     brief: "You playing guitar under stage lights with the Bands Club.",
@@ -155,7 +163,7 @@ export const slots = {
     shot: "Relief drive",
     brief: "SUGBU Young Leaders packing or delivering relief buckets in Cebu.",
     caption: "Packing relief buckets with SUGBU Young Leaders, Cebu.",
-    ratio: "square",
+    ratio: "wide",
   },
   guitar: {
     shot: "The guitar",

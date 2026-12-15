@@ -242,7 +242,7 @@ export default function Home() {
             into apps.
           </SectionFront>
 
-          <div className="business">
+          <div className="business fill-cols">
             <article className="job job-lead">
               <OrgLogo name={fujifilm.org} className="org-logo masthead-logo" />
               <p className="kicker">
@@ -565,6 +565,11 @@ export default function Home() {
                   each: which one does a new technology hand to whom?
                 </figcaption>
               </figure>
+              <blockquote className="pull op-pull">
+                &ldquo;Understanding shows in explaining why and answering &lsquo;what if&rsquo; questions, not in scores
+                alone.&rdquo;
+                <span className="pull-credit">From the Oracle Cop report, Philosophy of AI, 2026</span>
+              </blockquote>
               <figure className="viva">
                 <p className="chart-title">The Ten-Year Series viva</p>
                 <div className="viva-grid" role="table" aria-label="Two students with the same score">
@@ -613,7 +618,7 @@ export default function Home() {
             <PressFigure slot={slots.golf} fig="Fig. 12." className="fill golf-photo" />
             <PressFigure slot={slots.team} fig="Fig. 13." />
           </div>
-          <div className="sports">
+          <div className="sports fill-cols">
             <article className="match">
               <p className="kicker">Volleyball · 2024 to 2025</p>
               <h3>Perdices named Vice President of SUTD Volleyball</h3>
@@ -631,6 +636,7 @@ export default function Home() {
                 Secretary of SUTD&rsquo;s Golf Interest Group since 2025, handling the club&rsquo;s paperwork, sign-ups and range
                 sessions. The handicap is not for publication.
               </p>
+              <PressFigure slot={slots.putt} fig="Fig. 14." />
             </article>
             <div className="scoreboard">
               <h3 className="col-head">Leadership standings</h3>
@@ -684,11 +690,11 @@ export default function Home() {
           <SectionFront letter="G" name="Arts" id="arts-title" title="Arts &amp; Entertainment">
             Reviews, listings, and the occasional encore.
           </SectionFront>
-          <div className="arts">
+          <div className="arts fill-cols">
             <article className="review">
               <p className="kicker">Live music · 2023 to 2025</p>
               <h3>On stage with the SUTD Bands Club</h3>
-              <PressFigure slot={slots.stage} fig="Fig. 14." />
+              <PressFigure slot={slots.stage} fig="Fig. 15." />
               <p>
                 Six shows with the SUTD Bands Club between problem sets, from Camp Rock in first year to SpringHeads 2025.
               </p>
@@ -712,7 +718,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="listings-foot">All performances with the SUTD Bands Club.</p>
-              <PressFigure slot={slots.band} fig="Fig. 15." />
+              <PressFigure slot={slots.band} fig="Fig. 16." />
             </div>
           </div>
         </section>
@@ -722,7 +728,7 @@ export default function Home() {
           <SectionFront letter="H" name="Society" id="society-title" title="Honours &amp; Community">
             Awards and recognition, announced with the usual ceremony, and the work that came before them.
           </SectionFront>
-          <div className="honours-wrap">
+          <div className="honours-wrap fill-cols">
             <div>
               <h3 className="col-head">Honours list</h3>
               <ul className="honours">
@@ -741,7 +747,7 @@ export default function Home() {
               </p>
             </div>
             <div className="honours-side">
-              <PressFigure slot={slots.recognition} fig="Fig. 16." className="honours-photo" />
+              <PressFigure slot={slots.recognition} fig="Fig. 17." className="honours-photo" />
               <BarChart
                 title="Honours by year"
                 bars={[...new Set(honors.map((h) => String(h.year)))]
@@ -760,7 +766,7 @@ export default function Home() {
               <li><span className="fig-num">1,000+</span><span className="fig-label">attendees at student-council events</span></li>
               <li><span className="fig-num">5</span><span className="fig-label">years with SUGBU Young Leaders, Cebu</span></li>
             </ul>
-            <div className="community-grid">
+            <div className="community-grid fill-cols">
               {community.map((c) => (
                 <article key={c.title} className="community-item">
                   <p className="kicker">{c.when}</p>
@@ -768,7 +774,7 @@ export default function Home() {
                   <p>{c.detail}</p>
                 </article>
               ))}
-              <PressFigure slot={slots.outreach} fig="Fig. 17." />
+              <PressFigure slot={slots.outreach} fig="Fig. 18." />
             </div>
           </div>
         </section>

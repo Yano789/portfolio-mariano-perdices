@@ -13,6 +13,8 @@ const logos: { match: RegExp; file: string; alt: string }[] = [
   { match: /Singtel/i, file: "singtel.svg", alt: "Singtel" },
   { match: /IE University/i, file: "ie.svg", alt: "IE University" },
   { match: /Aboitiz/i, file: "aboitiz.png", alt: "Aboitiz" },
+  { match: /PSB Academy/i, file: "psb.svg", alt: "PSB Academy" },
+  { match: /PAREF Springdale/i, file: "paref-springdale.png", alt: "PAREF Springdale School" },
 ];
 
 export function orgLogo(name: string) {

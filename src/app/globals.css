@@ -4712,3 +4712,85 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
   font-size: 0.85rem;
   font-style: italic;
 }
+
+/* =========================================================
+   Fill pass (Dec 15): columns in a row end level, as in a
+   pasted-up page. Columns stretch, and the photo in a short
+   column grows (its image is cover-cropped) to take up the slack.
+   ========================================================= */
+@media (min-width: 721px) {
+  .fill-cols {
+    align-items: stretch !important;
+  }
+  .fill-cols > * {
+    display: flex;
+    flex-direction: column;
+  }
+  .fill-cols > * > .press-fig,
+  .fill-cols > * > * > .press-fig:last-child {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .fill-cols .press-fig .slot {
+    flex: 1 0 auto;
+  }
+  .fill-cols > * > .scoreboard,
+  .fill-cols > * > table {
+    flex: 1 0 auto;
+  }
+}
+.op-pull {
+  margin: 1.1rem 0;
+  padding: 0.9rem 0;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  text-align: center;
+}
+@media (min-width: 1001px) {
+  .dispatches > .dispatch {
+    display: flex;
+    flex-direction: column;
+  }
+  .dispatches > .dispatch > .press-fig {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .dispatches > .dispatch > .press-fig .slot {
+    flex: 1 0 auto;
+  }
+}
+/* Tablet: Opinion runs full width, editorial and op-eds each set in two columns. */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .opinion {
+    grid-template-columns: 1fr;
+  }
+  .editorial {
+    padding-right: 0;
+    columns: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--rule);
+  }
+  .editorial > * {
+    break-inside: avoid;
+  }
+  .op-eds {
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+    columns: 2;
+    column-gap: 0;
+    column-rule: 1px solid var(--rule);
+  }
+  .op-eds {
+    margin: 0 -1.25rem;
+  }
+  .op-ed {
+    break-inside: avoid;
+    padding: 1.1rem 1.25rem;
+  }
+}
