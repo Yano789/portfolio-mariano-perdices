@@ -19,7 +19,7 @@ export const slots = {
     caption: "Mariano “Yano” Perdices at the Louvre, Paris.",
     ratio: "portrait",
     src: "/images/press/portrait-louvre.jpg",
-    focus: "50% 40%",
+    focus: "50% 45%",
   },
   innovfest: {
     shot: "FUJIFILM Innovfest",
@@ -81,9 +81,9 @@ export const slots = {
     shot: "House Guardian",
     brief: "You with your residents at a hall event or floor gathering.",
     caption: "House pride: the team with the HWE 2025 trophy in the SUTD residences.",
-    ratio: "square",
+    ratio: "wide",
     src: "/images/press/house-trophy.jpg",
-    focus: "50% 40%",
+    focus: "50% 12%",
   },
   berkeley: {
     shot: "Berkeley summer",

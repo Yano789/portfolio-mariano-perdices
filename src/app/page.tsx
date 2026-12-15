@@ -62,7 +62,6 @@ const sections = [
   { id: "society", letter: "H", name: "Society", hook: "Top of the batch, and 200 buckets of relief goods" },
   { id: "puzzles", letter: "J", name: "Puzzles", hook: "The Yano Crossword: every answer is in this paper" },
   { id: "comics", letter: "I", name: "Comics", hook: "" },
-  { id: "about", letter: "K", name: "Classifieds", hook: "" },
 ];
 
 /** A newspaper section front: "Section B" label, big title, and a standfirst. */
@@ -802,46 +801,6 @@ export default function Home() {
             Every answer is somewhere in this paper. Tap a square, type, and press Check when you&rsquo;re done.
           </SectionFront>
           <Crossword />
-        </section>
-
-        {/* ================= Section K: Classifieds ================= */}
-        <section className="page wrap section" id="about" aria-labelledby="about-title" data-page="K1" data-name="Classifieds">
-          <SectionFront letter="K" name="Classifieds" id="about-title" title="Classifieds">
-            Skills available for hire. Enquire within.
-          </SectionFront>
-          <div className="classifieds classifieds-skills">
-            {skills.map((s) => (
-              <div className="ad ad-boxed" key={s.group}>
-                <h3>{s.group}</h3>
-                <ul className="ad-body ad-skills">
-                  {s.items.map((name) => {
-                    const item = wireItem(name);
-                    const style = item.hex ? ({ ["--brand" as string]: `#${item.hex}` } as CSSProperties) : undefined;
-                    return (
-                      <li key={name} style={style}>
-                        <SkillLogo item={item} />
-                        {name}
-                      </li>
-                    );
-                  })}
-                </ul>
-                <p className="ad-foot">Enquiries: <a href={`mailto:${person.email}`}>email</a></p>
-              </div>
-            ))}
-            <div className="ad ad-boxed">
-              <h3>Translation</h3>
-              <p className="ad-body">English, fluently. Spanish and Cebuano, beginner level. Python, fluently.</p>
-              <p className="ad-foot">Rates on request.</p>
-            </div>
-            <div className="ad ad-wanted">
-              <PressFigure slot={slots.guitar} />
-              <div>
-                <h3>Wanted</h3>
-                <p className="ad-body">One red electric guitar, as pictured. Will practise responsibly. Neighbours have been warned.</p>
-                <p className="ad-foot">Box 2026. Serious offers only.</p>
-              </div>
-            </div>
-          </div>
         </section>
 
         <div className="page page-back" id="back" data-page="L1" data-name="Contact">
