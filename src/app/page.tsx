@@ -348,7 +348,6 @@ export default function Home() {
               <span className="continued">Continued on page C2 →</span>
             </div>
           </Link>
-          <PressFigure slot={slots.hackathon} fig="Fig. 5." className="hackathon-photo" />
 
           <div className="explainers">
             <Flow
@@ -426,7 +425,7 @@ export default function Home() {
           <SectionFront letter="D" name="Campus" id="campus-title" title="Campus">
             Five schools in four countries, and what happened when.
           </SectionFront>
-          <PressFigure slot={slots.campus} fig="Fig. 6." className="campus-banner" />
+          <PressFigure slot={slots.campus} fig="Fig. 5." className="campus-banner" />
           <div className="campus">
             <div className="campus-list">
               <div className="campus-col">
@@ -459,8 +458,8 @@ export default function Home() {
                 ))}
               </ul>
               <div className="school-plates">
-                <PressFigure slot={slots.springdale} fig="Fig. 7." />
-                <PressFigure slot={slots.psb} fig="Fig. 8." />
+                <PressFigure slot={slots.springdale} fig="Fig. 6." />
+                <PressFigure slot={slots.psb} fig="Fig. 7." />
               </div>
               </div>
             </div>
@@ -473,7 +472,7 @@ export default function Home() {
             <article className="dispatch">
               <p className="kicker">Dispatch · Berkeley, California · Summer 2024</p>
               <h3>Reading a city by walking it</h3>
-              <PressFigure slot={slots.berkeley} fig="Fig. 9." />
+              <PressFigure slot={slots.berkeley} fig="Fig. 8." />
               <p>
                 Two courses and a lot of walking: field reports on Alcatraz, Oakland&rsquo;s First Baptist Church and the clipped
                 &ldquo;broccoli trees&rdquo; of Jefferson Avenue.
@@ -482,7 +481,7 @@ export default function Home() {
             <article className="dispatch">
               <p className="kicker">Dispatch · Madrid · Spring 2026</p>
               <h3>A semester of AI in Madrid</h3>
-              <PressFigure slot={slots.madrid} fig="Fig. 10." />
+              <PressFigure slot={slots.madrid} fig="Fig. 9." />
               <p>
                 From January to May 2026, Perdices swapped Upper Changi for IE University&rsquo;s Computer Science and Artificial
                 Intelligence programme in Madrid: a semester of classes in English, with the city&rsquo;s Spanish as the daily
@@ -532,7 +531,7 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-              <PressFigure slot={slots.houseGuardian} fig="Fig. 11." />
+              <PressFigure slot={slots.houseGuardian} fig="Fig. 10." />
             </div>
           </div>
         </section>
@@ -611,9 +610,9 @@ export default function Home() {
             Off the keyboard: volleyball, golf, and two university games.
           </SectionFront>
           <div className="sports-photos">
-            <PressFigure slot={slots.spike} fig="Fig. 12." />
-            <PressFigure slot={slots.golf} fig="Fig. 13." className="fill golf-photo" />
-            <PressFigure slot={slots.team} fig="Fig. 14." />
+            <PressFigure slot={slots.spike} fig="Fig. 11." />
+            <PressFigure slot={slots.golf} fig="Fig. 12." className="fill golf-photo" />
+            <PressFigure slot={slots.team} fig="Fig. 13." />
           </div>
           <div className="sports">
             <article className="match">
@@ -690,7 +689,7 @@ export default function Home() {
             <article className="review">
               <p className="kicker">Live music · 2023 to 2025</p>
               <h3>On stage with the SUTD Bands Club</h3>
-              <PressFigure slot={slots.stage} fig="Fig. 15." />
+              <PressFigure slot={slots.stage} fig="Fig. 14." />
               <p>
                 Six shows with the SUTD Bands Club between problem sets, from Camp Rock in first year to SpringHeads 2025.
               </p>
@@ -714,7 +713,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="listings-foot">All performances with the SUTD Bands Club.</p>
-              <PressFigure slot={slots.band} fig="Fig. 16." />
+              <PressFigure slot={slots.band} fig="Fig. 15." />
             </div>
           </div>
         </section>
@@ -743,7 +742,7 @@ export default function Home() {
               </p>
             </div>
             <div className="honours-side">
-              <PressFigure slot={slots.recognition} fig="Fig. 17." className="honours-photo" />
+              <PressFigure slot={slots.recognition} fig="Fig. 16." className="honours-photo" />
               <BarChart
                 title="Honours by year"
                 bars={[...new Set(honors.map((h) => String(h.year)))]
@@ -770,7 +769,7 @@ export default function Home() {
                   <p>{c.detail}</p>
                 </article>
               ))}
-              <PressFigure slot={slots.outreach} fig="Fig. 18." />
+              <PressFigure slot={slots.outreach} fig="Fig. 17." />
             </div>
           </div>
         </section>
@@ -784,8 +783,7 @@ export default function Home() {
           <aside className="corrections">
             <h3>Corrections &amp; clarifications</h3>
             <p>
-              An earlier edition of the Paper ran photographs. They have been pulled while better ones are developed; the
-              boxes marked &ldquo;photo to come&rdquo; show where they will go. Campus photographs appear courtesy of the schools
+              The Paper&rsquo;s photographs are back from the darkroom. Campus photographs appear courtesy of the schools
               pictured.
             </p>
             <p>
