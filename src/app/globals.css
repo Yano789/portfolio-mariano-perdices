@@ -4470,3 +4470,12 @@ html[data-edition="evening"] .curl-flap {
   html.anim .page.live .viva-mark { transition-delay: 1.2s, 1.2s, 0s, 0s, 0s, 0s; }
   html.anim .page.live .viva-mark.yes { transition-delay: 1.5s, 1.5s, 0s, 0s, 0s, 0s; }
 }
+
+/* The stand-in paper that holds each curl copy. */
+.paper.curl-paper {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  scroll-snap-type: none;
+}

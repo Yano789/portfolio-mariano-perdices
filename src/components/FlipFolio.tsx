@@ -5,13 +5,13 @@ import { createCurl, type Curl } from "./pageCurl";
 
 type Page = { id: string; folio: string; name: string };
 
-const TURN_MS = 900;
+const TURN_MS = 820;
 let turning = false;
 
 const pagesOf = (paper: HTMLElement) => [...paper.querySelectorAll<HTMLElement>(":scope > .page")];
 const currentIndex = (paper: HTMLElement) => Math.round(paper.scrollLeft / Math.max(1, paper.clientWidth));
 const jumpTo = (paper: HTMLElement, i: number) => paper.scrollTo({ left: i * paper.clientWidth, behavior: "instant" as ScrollBehavior });
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const ease = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t);
 
 /**
  * One turn in progress. Forward, the leaf is the page being left and the next page
@@ -57,14 +57,26 @@ function settle(paper: HTMLElement, turn: Turn, complete: boolean, ms = TURN_MS)
     turn.t = start + (target - start) * ease(k);
     turn.lift = lift0 * (1 - k);
     drawTurn(turn);
-    if (k < 1) return requestAnimationFrame(step);
+    if (k < 1) return nextFrame(step);
     turn.curl.remove();
     // Landed on the earlier page going back, or fell back to the page we started on going forward.
     if (!turn.forward && complete) jumpTo(paper, turn.to);
     if (turn.forward && !complete) jumpTo(paper, turn.from);
     turning = false;
   };
-  requestAnimationFrame(step);
+  nextFrame(step);
+}
+
+/** The next animation frame, or a timer if the browser is holding frames back (a hidden or background pane), so a turn always finishes. */
+function nextFrame(cb: (now: number) => void) {
+  let done = false;
+  const run = () => {
+    if (done) return;
+    done = true;
+    cb(performance.now());
+  };
+  requestAnimationFrame(run);
+  setTimeout(run, 50);
 }
 
 /** Turn to a page with the full curl, as the buttons, keys and links do. */

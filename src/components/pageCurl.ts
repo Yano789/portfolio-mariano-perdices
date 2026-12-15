@@ -74,6 +74,14 @@ function copyOf(page: HTMLElement): HTMLElement {
   return inner;
 }
 
+/** Copies sit inside a stand-in `.paper`, so every `.paper > .page` rule lays them out exactly like the real page. */
+function inPaper(copy: HTMLElement): HTMLElement {
+  const holder = document.createElement("div");
+  holder.className = "paper curl-paper";
+  holder.append(copy);
+  return holder;
+}
+
 const div = (cls: string) => {
   const d = document.createElement("div");
   d.className = cls;
@@ -105,7 +113,7 @@ export function createCurl(paper: HTMLElement, page: HTMLElement, fromBottom: bo
   const leaf = div("curl-leaf");
   const leafCopy = copyOf(page);
   const leafShade = div("curl-strip curl-strip-leaf");
-  leaf.append(leafCopy, leafShade);
+  leaf.append(inPaper(leafCopy), leafShade);
 
   // The folded-over flap: the back of the same sheet, its print faintly showing through.
   const flapWrap = div("curl-flap-wrap");
@@ -113,7 +121,7 @@ export function createCurl(paper: HTMLElement, page: HTMLElement, fromBottom: bo
   const flapCopy = copyOf(page);
   flapCopy.classList.add("curl-showthrough");
   const flapShade = div("curl-strip curl-strip-flap");
-  flap.append(flapCopy, flapShade);
+  flap.append(inPaper(flapCopy), flapShade);
   flapWrap.append(flap);
 
   stage.append(reveal, leaf, flapWrap);
