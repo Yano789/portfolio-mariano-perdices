@@ -101,6 +101,7 @@ function countUp(page: HTMLElement) {
     const m = text.match(/^([\d,]+)(.*)$/);
     if (!m) return;
     const target = Number(m[1].replace(/,/g, ""));
+    if (target < 3) return;
     const start = performance.now();
     const ms = 1100;
     const tick = (now: number) => {

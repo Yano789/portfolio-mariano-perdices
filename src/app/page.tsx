@@ -282,16 +282,6 @@ export default function Home() {
                   At the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices turned partner PDFs into a database
                   and a network map, alongside a full-time diploma.
                 </p>
-                <Flow
-                  className="vertical"
-                  title="How the pile became a map"
-                  steps={[
-                    { label: "Partner PDFs", note: "Unstructured, scattered" },
-                    { label: "Python on Databricks", note: "Clean and parse" },
-                    { label: "Partner database", note: "Structured PRM records" },
-                    { label: "Network graph", note: "Mapped in Gephi" },
-                  ]}
-                />
               </div>
               <p className="filed">Filed under: {aboitiz.skills.join(", ")}</p>
             </article>
@@ -315,8 +305,27 @@ export default function Home() {
                 the national finals.
               </p>
               <PressFigure slot={slots.cfa} fig="Fig. 4." />
+              <div className="record">
+                <h3 className="col-head">The record</h3>
+                <ol>
+                  <li><span className="rec-when">{aboitiz.start}</span><span className="rec-what">Aboitiz Data Innovation, data solutions intern</span></li>
+                  <li><span className="rec-when">{cfa.when.split(" to ")[0]}</span><span className="rec-what">CFA Research Challenge, national finalist</span></li>
+                  <li><span className="rec-when">{fujifilm.start}</span><span className="rec-what">FUJIFILM Business Innovation, digital transformation intern</span></li>
+                  <li className="rec-next"><span className="rec-when">2027</span><span className="rec-what">Graduates from SUTD. Open to data, AI and software roles</span></li>
+                </ol>
+              </div>
             </aside>
           </div>
+          <Flow
+            className="business-flow"
+            title="Aboitiz: how the pile of PDFs became a map"
+            steps={[
+              { label: "Partner PDFs", note: "Unstructured, scattered" },
+              { label: "Python on Databricks", note: "Clean and parse" },
+              { label: "Partner database", note: "Structured PRM records" },
+              { label: "Network graph", note: "Mapped in Gephi" },
+            ]}
+          />
         </section>
 
         {/* ================= Section C: Technology ================= */}
@@ -420,6 +429,7 @@ export default function Home() {
           <PressFigure slot={slots.campus} fig="Fig. 6." className="campus-banner" />
           <div className="campus">
             <div className="campus-list">
+              <div className="campus-col">
               <h3 className="col-head">Schools attended</h3>
               <ul className="list">
                 {education.map((e) => (
@@ -430,7 +440,15 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <h3 className="col-head sub">Certificates on file</h3>
+              <ul className="figures figures-tight" aria-label="School record in figures">
+                <li><span className="fig-num">5</span><span className="fig-label">schools</span></li>
+                <li><span className="fig-num">4</span><span className="fig-label">countries</span></li>
+                <li><span className="fig-num">97</span><span className="fig-label">high-school grade</span></li>
+                <li><span className="fig-num">1st</span><span className="fig-label">of 38, class of 2022</span></li>
+              </ul>
+              </div>
+              <div className="campus-col">
+              <h3 className="col-head">Certificates on file</h3>
               <ul className="list">
                 {certifications.map((c) => (
                   <li key={c.title} className={orgLogo(c.by) ? "with-logo" : undefined}>
@@ -443,6 +461,7 @@ export default function Home() {
               <div className="school-plates">
                 <PressFigure slot={slots.springdale} fig="Fig. 7." />
                 <PressFigure slot={slots.psb} fig="Fig. 8." />
+              </div>
               </div>
             </div>
             <div className="campus-chart">
@@ -470,6 +489,27 @@ export default function Home() {
                 homework.
               </p>
             </article>
+            <aside className="field-notes">
+              <h3 className="col-head">Field notes from the Bay Area, 2024</h3>
+              <ul>
+                <li>
+                  <span className="fn-year">1934 to 1963</span>
+                  <span className="fn-title">Security at its finest</span>
+                  <span className="fn-text">Alcatraz, the prison that held Al Capone, now one of the Bay&rsquo;s biggest draws.</span>
+                </li>
+                <li>
+                  <span className="fn-year">1906</span>
+                  <span className="fn-title">A safe haven</span>
+                  <span className="fn-text">Oakland&rsquo;s First Baptist Church, finished just before the earthquake and still the heart of Uptown.</span>
+                </li>
+                <li>
+                  <span className="fn-year">Today</span>
+                  <span className="fn-title">The broccoli trees</span>
+                  <span className="fn-text">How Jefferson Avenue&rsquo;s clipped trees shade the street and get Berkeley walking.</span>
+                </li>
+              </ul>
+              <p className="fn-source">From Field Study of Buildings and Cities, UC Berkeley.</p>
+            </aside>
             <div className="campus-side">
               <aside className="timetable">
                 <h3 className="col-head">On the timetable</h3>
@@ -655,6 +695,12 @@ export default function Home() {
                 Six shows with the SUTD Bands Club between problem sets, from Camp Rock in first year to SpringHeads 2025.
               </p>
               <p className="review-verdict">Verdict: would book again.</p>
+              <div className="ticket" aria-hidden="true">
+                <span className="ticket-head">SUTD Bands Club</span>
+                <span className="ticket-main">Admit one</span>
+                <span className="ticket-sub">Camp Rock 2023 to SpringHeads 2025</span>
+                <span className="ticket-no">No. 0006</span>
+              </div>
             </article>
             <div className="listings">
               <h3 className="col-head">What was on</h3>
@@ -696,7 +742,16 @@ export default function Home() {
                 study of whether more time on screens means taking longer to fall asleep.
               </p>
             </div>
-            <PressFigure slot={slots.recognition} fig="Fig. 17." className="honours-photo" />
+            <div className="honours-side">
+              <PressFigure slot={slots.recognition} fig="Fig. 17." className="honours-photo" />
+              <BarChart
+                title="Honours by year"
+                bars={[...new Set(honors.map((h) => String(h.year)))]
+                  .sort()
+                  .map((y) => ({ label: y, value: honors.filter((h) => String(h.year) === y).length }))}
+                caption="Counted from the honours list opposite."
+              />
+            </div>
           </div>
 
           <div className="community">
