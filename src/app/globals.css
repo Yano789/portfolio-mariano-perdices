@@ -4226,48 +4226,6 @@ html[data-edition="evening"] .feature-plate {
 }
 
 
-/* =========================================================
-   The page turn: a clone of the leaf swings on its spine over
-   the page beneath, with shading on both. Driven from FlipFolio.
-   ========================================================= */
-.turn-stage {
-  position: fixed;
-  z-index: 50;
-  pointer-events: none;
-  perspective: 2200px;
-  perspective-origin: 0% 50%;
-  overflow: hidden;
-}
-.turn-leaf {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--paper);
-  transform-origin: left center;
-  backface-visibility: hidden;
-  will-change: transform;
-  box-shadow: 0 0 0 1px var(--rule);
-}
-.turn-leaf-inner {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-/* A crease of light and shadow travelling across the leaf as it lifts */
-.turn-leaf::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to left, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.06) 22%, rgba(255, 255, 255, 0.12) 40%, transparent 60%);
-  opacity: var(--crease, 0);
-  pointer-events: none;
-}
-.turn-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.08) 45%, transparent 80%);
-  opacity: 0;
-}
 @property --crease {
   syntax: "<number>";
   inherits: true;
@@ -4278,4 +4236,74 @@ html[data-edition="evening"] .feature-plate {
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+
+/* =========================================================
+   The page curl (see components/pageCurl.ts): the flat part of
+   the leaf, the folded flap showing the paper's back, and the
+   page beneath where the flap has lifted, each shaded near the crease.
+   ========================================================= */
+.curl-stage {
+  position: fixed;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+.curl-reveal,
+.curl-leaf,
+.curl-flap-wrap,
+.curl-flap {
+  position: absolute;
+  inset: 0;
+}
+.curl-leaf {
+  overflow: hidden;
+  background: var(--paper);
+}
+.curl-flap-wrap {
+  filter: drop-shadow(-2px 0 10px rgba(0, 0, 0, 0.28));
+}
+.curl-flap {
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: color-mix(in srgb, var(--paper) 88%, var(--ink) 4%);
+}
+.curl-copy {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+}
+/* The print on the other side, faintly through the paper (mirrored, as it would be) */
+.curl-showthrough {
+  opacity: 0.1;
+  filter: blur(0.4px);
+}
+.curl-strip {
+  position: absolute;
+  pointer-events: none;
+}
+.curl-strip-reveal {
+  background: linear-gradient(to top, transparent 50%, rgba(0, 0, 0, 0.34) 50%, rgba(0, 0, 0, 0.08) 70%, transparent 100%);
+}
+.curl-strip-flap {
+  background: linear-gradient(
+    to top,
+    transparent 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(255, 255, 255, 0.22) 58%,
+    rgba(0, 0, 0, 0.06) 82%,
+    transparent 100%
+  );
+}
+.curl-strip-leaf {
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.16) 50%, transparent 100%);
+}
+html.curling,
+html.curling * {
+  user-select: none !important;
+  cursor: grabbing;
+}
+html[data-edition="evening"] .curl-flap {
+  background: color-mix(in srgb, var(--paper) 92%, white 8%);
 }

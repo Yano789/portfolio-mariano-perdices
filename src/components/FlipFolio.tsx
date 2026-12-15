@@ -1,84 +1,86 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createCurl, type Curl } from "./pageCurl";
 
 type Page = { id: string; folio: string; name: string };
 
-const TURN_MS = 850;
+const TURN_MS = 900;
 let turning = false;
 
 const pagesOf = (paper: HTMLElement) => [...paper.querySelectorAll<HTMLElement>(":scope > .page")];
 const currentIndex = (paper: HTMLElement) => Math.round(paper.scrollLeft / Math.max(1, paper.clientWidth));
-
-/** A copy of a page, frozen at its scroll position, to swing on the spine. */
-function leafOf(page: HTMLElement) {
-  const leaf = document.createElement("div");
-  leaf.className = "turn-leaf";
-  const inner = page.cloneNode(true) as HTMLElement;
-  // Ids must stay unique on the real page; SVGs keep theirs so patterns still resolve.
-  inner.querySelectorAll<HTMLElement>("[id]").forEach((el) => {
-    if (!el.closest("svg")) el.removeAttribute("id");
-  });
-  inner.removeAttribute("id");
-  inner.setAttribute("aria-hidden", "true");
-  inner.classList.add("turn-leaf-inner");
-  inner.style.transform = "none";
-  // The copy sits outside .paper, so carry over the layout the book gives each page.
-  const cs = getComputedStyle(page);
-  Object.assign(inner.style, { padding: cs.padding, width: "100%", height: "100%", overflowY: "hidden", margin: "0" });
-  leaf.appendChild(inner);
-  return { leaf, inner };
-}
+const jumpTo = (paper: HTMLElement, i: number) => paper.scrollTo({ left: i * paper.clientWidth, behavior: "instant" as ScrollBehavior });
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
- * Turn the paper to a page, showing the turn: going forward, the current leaf lifts
- * off its spine and swings away to reveal the next; going back, the earlier leaf
- * swings back down over the current one. Several pages at once turn as one leaf.
+ * One turn in progress. Forward, the leaf is the page being left and the next page
+ * waits underneath; back, the leaf is the earlier page, curled away at the start,
+ * and settles flat over the current one. `t` runs 0 (flat on the right) to 1 (turned
+ * over onto the left), whichever way the reader is going.
  */
-function goToPage(paper: HTMLElement, index: number) {
+type Turn = { curl: Curl; forward: boolean; from: number; to: number; t: number; lift: number };
+
+function beginTurn(paper: HTMLElement, to: number, fromBottom: boolean): Turn | null {
   const pages = pagesOf(paper);
   const from = currentIndex(paper);
-  const to = Math.max(0, Math.min(pages.length - 1, index));
-  if (to === from || turning) return;
-
-  const jump = () => paper.scrollTo({ left: to * paper.clientWidth, behavior: "instant" as ScrollBehavior });
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || typeof Element.prototype.animate !== "function") {
-    jump();
-    return;
-  }
-
-  turning = true;
+  to = Math.max(0, Math.min(pages.length - 1, to));
+  if (to === from) return null;
   const forward = to > from;
-  // Forward: the leaf is the page we are leaving. Back: the leaf is the page we are going to.
-  const source = forward ? pages[from] : pages[to];
-  const r = paper.getBoundingClientRect();
-  const stage = document.createElement("div");
-  stage.className = "turn-stage";
-  Object.assign(stage.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-  const shade = document.createElement("div");
-  shade.className = "turn-shade";
-  const { leaf, inner } = leafOf(source);
-  stage.append(shade, leaf);
-  document.body.appendChild(stage);
-  inner.scrollTop = source.scrollTop;
+  const curl = createCurl(paper, forward ? pages[from] : pages[to], fromBottom);
+  if (forward) jumpTo(paper, to);
+  const turn = { curl, forward, from, to, t: forward ? 0 : 1, lift: 0 };
+  drawTurn(turn);
+  return turn;
+}
 
-  if (forward) jump(); // the next page waits underneath
+/** Where the lifted corner is for a given progress: it travels across and back to the spine side, arcing up a little. */
+function drawTurn(turn: Turn) {
+  const { curl, t } = turn;
+  const W = curl.width;
+  const H = curl.height;
+  const up = curl.corner.y === 0 ? 1 : -1;
+  const x = W - 2 * W * t;
+  const y = curl.corner.y + up * (Math.sin(Math.PI * t) * H * 0.12 + turn.lift);
+  curl.draw({ x, y });
+}
 
-  const lifted = { transform: "rotateY(-100deg)", "--crease": "1" } as unknown as Keyframe;
-  const flat = { transform: "rotateY(0deg)", "--crease": "0" } as unknown as Keyframe;
-  const mid = { transform: "rotateY(-48deg)", "--crease": "0.8", offset: 0.45 } as unknown as Keyframe;
-  const opts: KeyframeAnimationOptions = { duration: TURN_MS, easing: "cubic-bezier(0.45, 0.05, 0.3, 1)", fill: "forwards" };
-  const swing = leaf.animate(forward ? [flat, mid, lifted] : [lifted, mid, flat], opts);
-  shade.animate(forward ? [{ opacity: 0.9 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0.9 }], opts);
-
-  const done = () => {
-    if (!forward) jump();
-    stage.remove();
+/** Finish a turn (or let it fall back) with the remaining motion animated. */
+function settle(paper: HTMLElement, turn: Turn, complete: boolean, ms = TURN_MS) {
+  const target = turn.forward === complete ? 1 : 0;
+  const start = turn.t;
+  const lift0 = turn.lift;
+  const duration = Math.max(160, Math.abs(target - start) * ms);
+  const t0 = performance.now();
+  const step = (now: number) => {
+    const k = Math.min(1, (now - t0) / duration);
+    turn.t = start + (target - start) * ease(k);
+    turn.lift = lift0 * (1 - k);
+    drawTurn(turn);
+    if (k < 1) return requestAnimationFrame(step);
+    turn.curl.remove();
+    // Landed on the earlier page going back, or fell back to the page we started on going forward.
+    if (!turn.forward && complete) jumpTo(paper, turn.to);
+    if (turn.forward && !complete) jumpTo(paper, turn.from);
     turning = false;
   };
-  swing.onfinish = done;
-  swing.oncancel = done;
+  requestAnimationFrame(step);
+}
+
+/** Turn to a page with the full curl, as the buttons, keys and links do. */
+function goToPage(paper: HTMLElement, index: number) {
+  if (turning) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const to = Math.max(0, Math.min(pagesOf(paper).length - 1, index));
+  if (to === currentIndex(paper)) return;
+  if (reduce) return jumpTo(paper, to);
+  turning = true;
+  const turn = beginTurn(paper, to, true);
+  if (!turn) {
+    turning = false;
+    return;
+  }
+  settle(paper, turn, true);
 }
 
 /**
@@ -134,29 +136,78 @@ export function FlipFolio() {
     };
     window.addEventListener("keydown", key);
 
-    // A sideways swipe turns the page (native sideways scrolling is off so every turn is drawn).
-    let sx = 0;
-    let sy = 0;
-    let st = 0;
-    let skip = false;
-    const touchStart = (e: TouchEvent) => {
-      const t = e.touches[0];
-      sx = t.clientX;
-      sy = t.clientY;
-      st = Date.now();
-      skip = !!(e.target as HTMLElement).closest(".marquee, .chart-scroll, .crossword, .timeline-scroll, .chart");
+    // Drag the page: it curls after your finger (or mouse) and finishes or falls back when you let go.
+    let down: { x: number; y: number; t: number; id: number } | null = null;
+    let drag: Turn | null = null;
+    let lastX = 0;
+    let lastT = 0;
+    let vx = 0;
+    const blocked = (el: EventTarget | null) =>
+      !!(el as HTMLElement | null)?.closest?.(".marquee, .chart-scroll, .crossword, .timeline-scroll, .chart, input, textarea, button, select");
+    const pointerDown = (e: PointerEvent) => {
+      if (turning || (e.pointerType === "mouse" && e.button !== 0) || blocked(e.target)) return;
+      down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId };
+      lastX = e.clientX;
+      lastT = down.t;
+      vx = 0;
     };
-    const touchEnd = (e: TouchEvent) => {
-      if (skip) return;
-      const t = e.changedTouches[0];
-      const dx = t.clientX - sx;
-      const dy = t.clientY - sy;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 900) {
-        goToPage(paper, currentIndex(paper) + (dx < 0 ? 1 : -1));
+    const pointerMove = (e: PointerEvent) => {
+      if (!down || e.pointerId !== down.id) return;
+      const dx = e.clientX - down.x;
+      const dy = e.clientY - down.y;
+      const now = performance.now();
+      vx = (e.clientX - lastX) / Math.max(1, now - lastT);
+      lastX = e.clientX;
+      lastT = now;
+      if (!drag) {
+        if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) {
+          if (Math.abs(dy) > 14) down = null; // a vertical scroll, not a turn
+          return;
+        }
+        const i = currentIndex(paper);
+        const to = i + (dx < 0 ? 1 : -1);
+        if (to < 0 || to >= els.length) {
+          down = null;
+          return;
+        }
+        turning = true;
+        const r = paper.getBoundingClientRect();
+        drag = beginTurn(paper, to, down.y - r.top > r.height / 2);
+        if (!drag) {
+          turning = false;
+          down = null;
+          return;
+        }
+        document.documentElement.classList.add("curling");
+        try {
+          paper.setPointerCapture(e.pointerId);
+        } catch {}
       }
+      // A finger's width of travel turns about half a page.
+      const W = drag.curl.width;
+      const travel = drag.forward ? -dx : dx;
+      const k = Math.max(0, Math.min(1, travel / (W * 0.9)));
+      drag.t = drag.forward ? k : 1 - k;
+      const r = paper.getBoundingClientRect();
+      const fy = e.clientY - r.top;
+      drag.lift = Math.max(-drag.curl.height * 0.3, Math.min(drag.curl.height * 0.3, drag.curl.corner.y === 0 ? fy - down.y + r.top : down.y - r.top - fy));
+      drawTurn(drag);
     };
-    paper.addEventListener("touchstart", touchStart, { passive: true });
-    paper.addEventListener("touchend", touchEnd, { passive: true });
+    const pointerUp = (e: PointerEvent) => {
+      if (!down || e.pointerId !== down.id) return;
+      down = null;
+      document.documentElement.classList.remove("curling");
+      if (!drag) return;
+      const turn = drag;
+      drag = null;
+      const progress = turn.forward ? turn.t : 1 - turn.t;
+      const flick = (turn.forward ? -vx : vx) > 0.5;
+      settle(paper, turn, progress > 0.33 || flick, TURN_MS * 0.8);
+    };
+    paper.addEventListener("pointerdown", pointerDown);
+    window.addEventListener("pointermove", pointerMove);
+    window.addEventListener("pointerup", pointerUp);
+    window.addEventListener("pointercancel", pointerUp);
 
     // A sideways trackpad swipe turns one page per gesture.
     let acc = 0;
@@ -200,8 +251,10 @@ export function FlipFolio() {
     return () => {
       document.removeEventListener("click", click, true);
       paper.removeEventListener("scroll", onScroll);
-      paper.removeEventListener("touchstart", touchStart);
-      paper.removeEventListener("touchend", touchEnd);
+      paper.removeEventListener("pointerdown", pointerDown);
+      window.removeEventListener("pointermove", pointerMove);
+      window.removeEventListener("pointerup", pointerUp);
+      window.removeEventListener("pointercancel", pointerUp);
       paper.removeEventListener("wheel", wheel);
       window.removeEventListener("keydown", key);
       window.removeEventListener("resize", onResize);
