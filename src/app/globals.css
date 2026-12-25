@@ -5558,3 +5558,10 @@ html {
 .section-tab .clip-link + .section-tab-name {
   margin-left: 0;
 }
+/* Fold covers (~280px): a narrower photo leaves the lead paragraph a usable measure. */
+@media (max-width: 340px) {
+  .story .lead-photo {
+    width: 34%;
+    margin-left: 0.7rem;
+  }
+}
