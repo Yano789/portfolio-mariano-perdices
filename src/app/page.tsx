@@ -39,7 +39,7 @@ import {
   cfa,
   research,
 } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { projects, teammates } from "@/data/projects";
 
 // Philippines, Singapore, the US (Berkeley) and Spain (IE University), from `education`.
 const COUNTRIES_STUDIED = 4;
@@ -343,6 +343,7 @@ export default function Home() {
               <p className="kicker">{lead.myRole} · {lead.year}</p>
               <h3>{lead.title}</h3>
               <p className="dropcap small">{lead.summary}</p>
+              {teammates(lead.slug) && <p className="credit-line">With {teammates(lead.slug)}.</p>}
               <p className="filed">Filed under: {lead.tags.join(", ")}</p>
               <span className="continued">Continued on page C2 →</span>
             </div>
@@ -399,6 +400,7 @@ export default function Home() {
                 <p className="kicker">{p.myRole} · {p.year}</p>
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
+                {teammates(p.slug) && <p className="credit-line">With {teammates(p.slug)}.</p>}
                 <span className="continued">Continued on page C{i + 3} →</span>
               </Link>
             ))}
@@ -598,6 +600,7 @@ export default function Home() {
                   <p className="kicker">{e.kicker}</p>
                   <h3>{e.title}</h3>
                   <p className="op-source">{e.source}</p>
+                  {"cover" in e && e.cover ? <PressFigure slot={slots.veil} className="op-cover" /> : null}
                   <p>{e.standfirst}</p>
                   {"excerpt" in e && e.excerpt ? <blockquote className="op-excerpt">&ldquo;{e.excerpt}&rdquo;</blockquote> : null}
                   {"byline" in e && e.byline ? (
@@ -607,6 +610,7 @@ export default function Home() {
                   ) : (
                     <p className="op-module">
                       <span>Learned in</span> {e.module}. <em>Cites {e.cites}.</em>
+                      {"coauthors" in e && e.coauthors ? <> Group report with {e.coauthors}.</> : null}
                     </p>
                   )}
                 </article>
@@ -743,7 +747,10 @@ export default function Home() {
                   <li key={h.title}>
                     <span className="honour-year">{h.year}</span>
                     <span className="honour-title">{h.title}</span>
-                    <span className="honour-by">{h.by}</span>
+                    <span className="honour-by">
+                      {h.by}
+                      {"team" in h && h.team && teammates(h.team) ? <span className="honour-team"> With {teammates(h.team)}.</span> : null}
+                    </span>
                     <OrgLogo name={h.by} className="org-logo honour-logo" />
                   </li>
                 ))}

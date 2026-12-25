@@ -4802,3 +4802,28 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
   font-style: italic;
   line-height: 1.35;
 }
+.op-cover {
+  margin: 0.5rem 0 0.7rem;
+}
+.credit-line {
+  margin: 0.4rem 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+.honour-team {
+  display: block;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+.feature-lead p.credit-line,
+.feature p.credit-line {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  text-align: left;
+  text-indent: 0;
+  hyphens: none;
+}

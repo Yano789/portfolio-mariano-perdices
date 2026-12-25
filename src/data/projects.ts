@@ -263,3 +263,11 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/** Everyone on a project except Perdices, as "A, B and C", for credit lines. */
+export function teammates(slug: string): string | null {
+  const p = projects.find((x) => x.slug === slug);
+  const names = (p?.team ?? []).map((m) => m.name).filter((n) => !/Perdices/.test(n));
+  if (!names.length) return null;
+  return names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}

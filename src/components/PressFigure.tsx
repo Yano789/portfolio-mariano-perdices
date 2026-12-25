@@ -29,7 +29,7 @@ export function PressFigure({ slot, fig, className = "" }: { slot: PhotoSlot; fi
       )}
       <figcaption>
         {fig && <strong>{fig}</strong>} {slot.caption}
-        {slot.credit && <span className="photo-credit"> Photo: {slot.credit}.</span>}
+        {slot.credit && <span className="photo-credit"> {/^AI /.test(slot.credit) ? "" : "Photo: "}{slot.credit}.</span>}
       </figcaption>
     </figure>
   );

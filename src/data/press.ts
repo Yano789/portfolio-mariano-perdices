@@ -167,6 +167,15 @@ export const slots = {
     src: "/images/press/sugbu-relief.jpg",
     focus: "50% 75%",
   },
+  veil: {
+    shot: "Story cover",
+    brief: "Cover for Veil of Equality.",
+    caption: "Cover for Veil of Equality: the library book that opens onto Khopeskia.",
+    ratio: "wide",
+    src: "/images/press/veil-cover.jpg",
+    focus: "50% 55%",
+    credit: "AI illustration, made with Canva",
+  },
   guitar: {
     shot: "The guitar",
     brief: "You holding a red electric guitar, any setting.",

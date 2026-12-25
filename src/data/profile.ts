@@ -105,9 +105,9 @@ export const education = [
 ];
 
 export const honors = [
-  { title: "Singtel Information Systems and Programming Award, Honourable Mention, for Kairo", by: "Singtel, at SUTD", year: "2025" },
-  { title: "CFA Institute Research Challenge, national finalist", by: "CFA Institute", year: "2024" },
-  { title: "CFA Institute Research Challenge, 1st place in SUTD’s internal selection", by: "CFA Institute, at SUTD", year: "2023" },
+  { title: "Singtel Information Systems and Programming Award, Honourable Mention, for Kairo", by: "Singtel, at SUTD", year: "2025", team: "kairo" },
+  { title: "CFA Institute Research Challenge, national finalist", by: "CFA Institute", year: "2024", team: "cfa-research-challenge" },
+  { title: "CFA Institute Research Challenge, 1st place in SUTD’s internal selection", by: "CFA Institute, at SUTD", year: "2023", team: "cfa-research-challenge" },
   { title: "ASEAN Undergraduate Scholarship", by: "SUTD", year: "2023" },
   { title: "Bene Award", by: "PAREF Springdale School", year: "2022" },
   { title: "Best Research Presenter", by: "PAREF Springdale School", year: "2022" },
@@ -256,6 +256,7 @@ export const essays = [
     standfirst:
       "Oracle Cop claimed 99.91% accuracy. Searle’s Chinese Room shows that right answers alone prove nothing; the real test, as Turing’s viva voce suggests, is whether it can explain why.",
     module: "02.183 Philosophy of Artificial Intelligence, SUTD",
+    coauthors: "Ammond Wong Kar Jun, Wong Wei Han Andre, Sathyanarayanan Balamurugan and Thiha",
     cites: "Turing (1950); Searle (1980)",
   },
   {
@@ -265,6 +266,7 @@ export const essays = [
     standfirst:
       "Users thought Oracle Cop was conscious. The causes were design choices: a human-sounding name, live training that looks like learning, and one apparent watcher where there are only separate calculations.",
     module: "02.183 Philosophy of Artificial Intelligence, SUTD",
+    coauthors: "Ammond Wong Kar Jun, Wong Wei Han Andre, Sathyanarayanan Balamurugan and Thiha",
     cites: "Chalmers (2023); Birch (2026); Freiman (2022)",
   },
   {
@@ -311,6 +313,7 @@ export const essays = [
       "A student opens a glowing book in the library and wakes in Khopeskia, a walled city run on rules, then flees to Plutarchia, a democracy that has voted everyone unlike its majority into a soldier caste.",
     excerpt:
       "Khopeskia suffocated its citizens with control, while Plutarchia, beneath its facade of freedom, enabled the tyranny of the majority.",
+    cover: true,
     byline: "Valerie Lim, Nadine Moiras, Beatriz Ong and Mariano Perdices, SUTD",
   },
   {
