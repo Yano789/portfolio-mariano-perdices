@@ -121,8 +121,8 @@ export const slots = {
   },
   golf: {
     shot: "Golf swing",
-    brief: "Your follow-through on a course or range, shot from behind or side-on.",
-    caption: "On the range with the Golf Interest Group.",
+    brief: "Teeing off from the tee box.",
+    caption: "Teeing off from the tee box.",
     ratio: "portrait",
     src: "/images/press/golf-drive.jpg",
     focus: "50% 40%",
