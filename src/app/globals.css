@@ -411,6 +411,7 @@ ol {
   top: 0;
   z-index: 50;
   background: color-mix(in srgb, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--ink);
@@ -683,6 +684,7 @@ ol {
 }
 .story p {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
   -webkit-hyphens: auto;
   line-height: 1.7;
@@ -1047,6 +1049,7 @@ a:hover .continued {
 }
 .job-body p {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 .job-body p + p {
@@ -1081,6 +1084,7 @@ a:hover .continued {
   margin-top: 0.9rem;
   font-size: var(--step-0);
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 .features {
@@ -2009,6 +2013,7 @@ html {
   overflow-y: hidden;
   scrollbar-width: none;
   cursor: grab;
+  -webkit-user-select: none;
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-x pan-y;
@@ -2456,6 +2461,7 @@ html {
   font-size: 0.98rem;
   line-height: 1.55;
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 
@@ -2499,6 +2505,7 @@ html {
 }
 .dispatch p:not(.kicker) {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 .campus-side {
@@ -2530,6 +2537,7 @@ html {
 }
 .editorial p:not(.kicker) {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
   line-height: 1.7;
 }
@@ -3040,6 +3048,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
 .markets-note,
 .dispatch p:not(.kicker) {
   text-align: left;
+  -webkit-hyphens: manual;
   hyphens: manual;
 }
 .job-body .pull {
@@ -3120,6 +3129,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
    ========================================================= */
 .section-front h2 {
   overflow-wrap: break-word;
+  -webkit-hyphens: manual;
   hyphens: manual;
 }
 @media (max-width: 480px) {
@@ -3127,6 +3137,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
   .paper p,
   .story-body p,
   .lead-body p {
+    -webkit-hyphens: auto;
     hyphens: auto;
   }
 }
@@ -3629,6 +3640,7 @@ html[data-edition="evening"] .sky-thumb {
   }
   .honour-title {
     overflow-wrap: normal;
+    -webkit-hyphens: auto;
     hyphens: auto;
   }
 }
@@ -3706,6 +3718,7 @@ html[data-edition="evening"] .feature-plate {
 .plate-title.plate-long {
   font-size: clamp(1.3rem, 2vw, 1.75rem);
   line-height: 1.05;
+  -webkit-hyphens: none;
   hyphens: none;
   text-wrap: balance;
 }
@@ -4280,6 +4293,7 @@ html[data-edition="evening"] .feature-plate {
 }
 html.curling,
 html.curling * {
+  -webkit-user-select: none !important;
   user-select: none !important;
   cursor: grabbing;
 }
@@ -4813,6 +4827,7 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
   line-height: 1.5;
   text-align: left;
   text-indent: 0;
+  -webkit-hyphens: none;
   hyphens: none;
 }
 
@@ -5132,7 +5147,15 @@ html {
   .paper > .page-back {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+  }
+  /* Auto margins centre the content but never push it above the top of a short screen. */
+  .paper > #comics > :first-child,
+  .paper > .page-back > :first-child {
+    margin-top: auto;
+  }
+  .paper > #comics > :last-child,
+  .paper > .page-back > :last-child {
+    margin-bottom: auto;
   }
 }
 
