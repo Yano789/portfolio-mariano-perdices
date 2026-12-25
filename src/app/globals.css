@@ -5453,3 +5453,8 @@ html {
     columns: 1;
   }
 }
+@media (max-width: 480px) {
+  .skill-index ul {
+    columns: 1;
+  }
+}
