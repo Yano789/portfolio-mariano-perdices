@@ -3249,11 +3249,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
     margin: 0.35rem 1.4rem 0.9rem 0;
   }
 }
-@media (max-width: 820px) {
-  .paper p {
-    text-align: left !important;
-  }
-}
+
 @media (min-width: 1001px) {
   .review > .press-fig {
     float: left;
@@ -5067,5 +5063,46 @@ html {
   }
   .front-side .plate .slot {
     max-height: 22rem;
+  }
+}
+/* Phones: a readability floor for small print (captions, credits, labels). */
+@media (max-width: 720px) {
+  .press-fig figcaption,
+  .story .lead-photo figcaption,
+  .press-fig:not(.lead-photo):has(+ p, + .job-body, + .op-excerpt) figcaption,
+  figcaption,
+  .credit-line,
+  .feature p.credit-line,
+  .op-module,
+  .photo-credit {
+    font-size: max(10.5px, 0.8rem) !important;
+    line-height: 1.4;
+  }
+  .kicker,
+  .fn-year,
+  .rec-when,
+  .flow-n,
+  .chart-source,
+  .fig-label,
+  th,
+  .inside-page,
+  .sky-kicker {
+    font-size: max(10px, 0.75rem);
+  }
+  .features .feature-plate .plate-sub,
+  .features .feature-plate .plate-kicker {
+    font-size: 8px;
+  }
+}
+
+@media (min-width: 1001px) {
+  .arts.fill-cols .review > .press-fig {
+    float: none;
+    width: 100%;
+    margin: 0 0 0.8rem;
+  }
+  .arts.fill-cols .review > .press-fig .slot {
+    aspect-ratio: auto;
+    min-height: 15rem;
   }
 }
