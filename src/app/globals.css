@@ -5468,3 +5468,18 @@ html {
     display: none;
   }
 }
+/* Phones, round 8: the two school plates share a row, and the field notes read at body size. */
+@media (max-width: 720px) {
+  .school-plates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+  .school-plates .press-fig .slot {
+    aspect-ratio: 4 / 3;
+  }
+  .fn-text {
+    font-size: max(12px, 0.92rem);
+    line-height: 1.4;
+  }
+}
