@@ -46,7 +46,7 @@ const COUNTRIES_STUDIED = 4;
 
 const stats = [
   { value: projects.length, label: "Projects shipped", icon: "Technology" },
-  { value: experience.length, label: experience.length === 1 ? "Internship" : "Internships", icon: "Business" },
+  { value: fixtures.filter((f) => /University Games/.test(f.event)).length, label: "University Games for SUTD", icon: "Sports" },
   { value: COUNTRIES_STUDIED, label: "Countries studied in", icon: "Globe" },
   { value: languages.length, label: "Languages, one fluent", icon: "Languages" },
 ];
