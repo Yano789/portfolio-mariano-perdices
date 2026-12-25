@@ -4794,3 +4794,30 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
     padding: 1.1rem 1.25rem;
   }
 }
+
+/* Business with one internship: the lead story and Markets share the row. */
+.business.business-solo {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+@media (max-width: 1000px) {
+  .business.business-solo .job-lead {
+    grid-column: auto;
+    padding: 0 1.5rem 0 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+}
+@media (max-width: 720px) {
+  .business.business-solo {
+    grid-template-columns: 1fr;
+  }
+  .business.business-solo .job-lead {
+    padding: 0;
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  .business.business-solo .job-lead > .press-fig,
+  .business.business-solo .job-lead > .press-fig .slot {
+    width: 100%;
+  }
+}
