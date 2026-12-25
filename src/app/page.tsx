@@ -280,7 +280,7 @@ export default function Home() {
               <div className="job-body">
                 <p className="dropcap small">
                   At the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices turned partner PDFs into a database
-                  and a network map, alongside a full-time diploma.
+                  and a network map.
                 </p>
               </div>
               <p className="filed">Filed under: {aboitiz.skills.join(", ")}</p>

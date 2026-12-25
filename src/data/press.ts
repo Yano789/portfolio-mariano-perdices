@@ -72,7 +72,7 @@ export const slots = {
   psb: {
     shot: "PSB Academy",
     brief: "The PSB Academy campus in Singapore.",
-    caption: "PSB Academy, Singapore, where the diploma ran alongside a full-time job.",
+    caption: "PSB Academy, Singapore.",
     ratio: "wide",
     src: "/images/press/psb-academy.jpg",
     credit: "PSB Academy",
