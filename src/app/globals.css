@@ -5186,3 +5186,15 @@ html {
   font-style: italic;
   color: var(--ink-soft);
 }
+
+/* Round 5 (Dec 26): legibility. */
+:focus-visible {
+  outline-width: 2px;
+}
+.ticket .ticket-head,
+.ticket .ticket-no {
+  color: var(--ink-soft);
+}
+.ticket .ticket-main {
+  color: color-mix(in srgb, var(--green) 75%, var(--ink));
+}
