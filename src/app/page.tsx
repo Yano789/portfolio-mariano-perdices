@@ -170,6 +170,7 @@ export default function Home() {
 
             <div className="front-grid">
               <div className="story columns-3">
+                <PressFigure slot={slots.headshot} fig="Fig. 1." className="plate lead-photo" />
                 <p className="dropcap">
                   Hi, I&rsquo;m <strong>Yano</strong>, a final-year Computer Science and Design student at SUTD. I build where data,
                   software and design overlap: a food-security model, a medicine-label scanner, a clinic chatbot.
