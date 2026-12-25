@@ -615,8 +615,8 @@ export default function Home() {
           </SectionFront>
           <div className="sports-photos">
             <PressFigure slot={slots.spike} fig="Fig. 10." />
-            <PressFigure slot={slots.golf} fig="Fig. 11." className="fill golf-photo" />
-            <PressFigure slot={slots.team} fig="Fig. 12." />
+            <PressFigure slot={slots.team} fig="Fig. 11." />
+            <PressFigure slot={slots.golf} fig="Fig. 12." className="fill golf-photo" />
           </div>
           <div className="sports fill-cols">
             <article className="match">
