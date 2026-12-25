@@ -1,5 +1,6 @@
 import { person } from "@/data/profile";
 import { Brand } from "./Brand";
+import { SkillIndex } from "./SkillIndex";
 
 export function Contact() {
   return (
@@ -25,6 +26,7 @@ export function Contact() {
             <p className="advert-small">Apply in confidence. Replies within a day or two.</p>
           </div>
         </div>
+        <SkillIndex />
         <div className="footer">
           <span>Printed and published in {person.location} by {person.name}. © {new Date().getFullYear()}</span>
           <nav aria-label="Profiles">
