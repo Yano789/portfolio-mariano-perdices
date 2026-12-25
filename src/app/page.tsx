@@ -23,7 +23,6 @@ import { slots } from "@/data/press";
 import {
   person,
   experience,
-  certificates,
   leadership,
   education,
   honors,
@@ -266,15 +265,6 @@ export default function Home() {
                 </p>
               </div>
               <p className="filed">Filed under: {fujifilm.skills.join(", ")}</p>
-              {certificates.map((c) => (
-                <div className="cert-note" key={c.title}>
-                  <p className="kicker">Continuing education · {c.awarded}</p>
-                  <h4>{c.title}</h4>
-                  <p>
-                    {c.kind}, {c.issuer}. {c.credit}.
-                  </p>
-                </div>
-              ))}
             </article>
 
             <aside className="markets">
@@ -299,7 +289,7 @@ export default function Home() {
               <div className="record">
                 <h3 className="col-head">The record</h3>
                 <ol>
-                  <li><span className="rec-when">{certificates[0].awarded}</span><span className="rec-what">{certificates[0].issuer} certificate, {certificates[0].title}</span></li>
+                  <li><span className="rec-when">May 2023</span><span className="rec-what">MIT xPRO professional certificate, Designing and Building AI Products and Services</span></li>
                   <li><span className="rec-when">{cfa.when.split(" to ")[0]}</span><span className="rec-what">CFA Research Challenge, national finalist</span></li>
                   <li><span className="rec-when">{fujifilm.start}</span><span className="rec-what">FUJIFILM Business Innovation, digital transformation intern</span></li>
                   <li className="rec-next"><span className="rec-when">2027</span><span className="rec-what">Graduates from SUTD. Open to data, AI and software roles</span></li>
@@ -709,7 +699,7 @@ export default function Home() {
               <h3>On stage with the SUTD Bands Club</h3>
               <PressFigure slot={slots.stage} fig="Fig. 14." />
               <p>
-                Six shows with the SUTD Bands Club between problem sets, from Camp Rock in first year to SpringHeads 2025.
+                Six shows between problem sets, from Camp Rock in first year to SpringHeads 2025.
               </p>
               <p className="review-verdict">Verdict: would book again.</p>
               <div className="ticket" aria-hidden="true">

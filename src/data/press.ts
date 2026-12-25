@@ -130,7 +130,7 @@ export const slots = {
   stage: {
     shot: "On stage",
     brief: "You playing guitar under stage lights with the Bands Club.",
-    caption: "On stage with the SUTD Bands Club.",
+    caption: "Mid-set at a Bands Club show.",
     ratio: "portrait",
     src: "/images/press/bands-stage.jpg",
     focus: "62% 40%",

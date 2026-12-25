@@ -63,16 +63,6 @@ export const leadership = [
   { role: "Student Body Secretary", org: "PAREF Springdale School", when: "2020 to 2021" },
 ];
 
-export const certificates = [
-  {
-    title: "Designing and Building AI Products and Services",
-    issuer: "MIT xPRO",
-    kind: "Professional certificate",
-    awarded: "May 2023",
-    credit: "5 Continuing Education Units",
-  },
-];
-
 export const education = [
   {
     school: "Singapore University of Technology and Design",
@@ -114,7 +104,7 @@ export const honors = [
 export const certifications = [
   { title: "Kubernetes Fundamentals", by: "Dell Technologies", year: "2026" },
   { title: "Docker Fundamentals", by: "Dell Technologies", year: "2025" },
-  { title: "Designing and Building AI Products and Services", by: "MIT, via Emeritus", year: "2023" },
+  { title: "Designing and Building AI Products and Services", by: "MIT xPRO professional certificate", year: "May 2023" },
   { title: "Diploma in InfoComm Technology", by: "PSB Academy", year: "2023" },
 ];
 
