@@ -651,18 +651,22 @@ export default function Home() {
               <p className="kicker">Volleyball · 2024 to 2025</p>
               <h3>Perdices named Vice President of SUTD Volleyball</h3>
               <p>
-                Running a club at a university where every week has a deadline is mostly logistics: court bookings, training
-                rosters, and getting a squad to the Singapore University Games. Perdices did that for a season as vice president,
-                represented SUTD at the 2024 Games, staffed the club&rsquo;s booth at the Fifth Row Showcase and Open House, and was
-                back on court as a player at SUniG 2025.
+                As vice president of the SUTD Volleyball Club, Perdices managed the club&rsquo;s recreational sessions three times
+                a week, every Tuesday, Friday and Sunday, all year round. The intro sessions drew 80 people, and about 40 kept coming. He represented SUTD at the 2024 Singapore University Games, staffed the club&rsquo;s booth at the Fifth Row
+                Showcase and Open House, and was back on court as a player at SUniG 2025.
               </p>
+              <ul className="figures figures-tight rec-figures" aria-label="Recreational sessions in figures">
+                <li><span className="fig-num">3</span><span className="fig-label">sessions a week: Tuesday, Friday, Sunday</span></li>
+                <li><span className="fig-num">80</span><span className="fig-label">at the intro sessions</span></li>
+                <li><span className="fig-num">40</span><span className="fig-label">or so kept coming after that</span></li>
+              </ul>
             </article>
             <article className="match">
               <p className="kicker">Golf · 2025 to now</p>
               <h3>Keeping score: Secretary of the Golf Interest Group</h3>
               <p>
-                Secretary of SUTD&rsquo;s Golf Interest Group since 2025, handling the club&rsquo;s paperwork, sign-ups and range
-                sessions. The handicap is not for publication.
+                As Secretary of SUTD&rsquo;s Golf Interest Group since 2025, Perdices helped manage the club&rsquo;s virtual golf
+                simulator and guided members on their swing and form at the range. The handicap is not for publication.
               </p>
               <PressFigure slot={slots.putt} fig="Fig. 14." />
             </article>

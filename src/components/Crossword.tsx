@@ -174,6 +174,13 @@ export function Crossword() {
             </ol>
           </div>
         ))}
+        <aside className="xw-note">
+          <h3>Solver&rsquo;s corner</h3>
+          <p>
+            Every answer is printed somewhere in this edition: on the front page and in Business, Technology, Campus and
+            Sports. Stuck? Turn back a few pages, or press Reveal.
+          </p>
+        </aside>
       </div>
     </div>
   );

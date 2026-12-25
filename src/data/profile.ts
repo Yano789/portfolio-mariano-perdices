@@ -175,8 +175,8 @@ export const timeline: { range: [number, number]; now: number; rows: { name: str
     {
       name: "Clubs",
       bars: [
-        { label: "Volleyball VP", start: 2024.0, end: 2025.0, kind: "lead", note: "Vice President of the SUTD Volleyball Club." },
-        { label: "Golf", start: 2025.0, end: 2026.9, kind: "lead", note: "Secretary of the SUTD Golf Interest Group." },
+        { label: "Volleyball VP", start: 2024.0, end: 2025.0, kind: "lead", note: "Vice President of the SUTD Volleyball Club. Managed the recreational sessions three times a week, year-round." },
+        { label: "Golf", start: 2025.0, end: 2026.9, kind: "lead", note: "Secretary of the SUTD Golf Interest Group. Helped manage the virtual golf simulator and guided members at the range." },
       ],
     },
   ],

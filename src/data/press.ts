@@ -80,9 +80,9 @@ export const slots = {
   houseGuardian: {
     shot: "House Guardian",
     brief: "You with your residents at a hall event or floor gathering.",
-    caption: "House pride: the team with the HWE 2025 trophy in the SUTD residences.",
+    caption: "A post-House Guardian meal with Zhi Feng, KY and Fareed.",
     ratio: "wide",
-    src: "/images/press/house-trophy.jpg",
+    src: "/images/press/house-guardian-meal.jpg",
     focus: "50% 12%",
   },
   berkeley: {
@@ -130,7 +130,7 @@ export const slots = {
   putt: {
     shot: "The putt",
     brief: "On the green.",
-    caption: "Lining up a putt with the Golf Interest Group.",
+    caption: "Putting at the SIT Golf Tournament.",
     ratio: "wide",
     src: "/images/press/golf-putt.jpg",
     focus: "50% 45%",
