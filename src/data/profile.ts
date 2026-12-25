@@ -51,19 +51,6 @@ export const experience: Experience[] = [
     ],
     skills: ["Power Apps", "Power Automate", "SharePoint", "Excel"],
   },
-  {
-    org: "Aboitiz Data Innovation",
-    role: "Data Solutions",
-    kind: "Internship",
-    start: "Oct 2022",
-    end: "Aug 2023",
-    place: "Singapore, hybrid",
-    points: [
-      "Built a Partner Relationship Management network: wrote Python scripts on Databricks to clean PDFs and convert them into a structured database.",
-      "Mapped multivariable datasets as network graphs in Gephi to make relationships visible to the team.",
-    ],
-    skills: ["Python", "pandas", "NumPy", "Databricks", "Gephi", "Team leadership"],
-  },
 ];
 
 export const leadership = [
@@ -74,6 +61,16 @@ export const leadership = [
   { role: "Orientation Group Leader", org: "SUTD Student Government", when: "2024" },
   { role: "Student Body Vice President", org: "PAREF Springdale School", when: "2021 to 2022" },
   { role: "Student Body Secretary", org: "PAREF Springdale School", when: "2020 to 2021" },
+];
+
+export const certificates = [
+  {
+    title: "Designing and Building AI Products and Services",
+    issuer: "MIT xPRO",
+    kind: "Professional certificate",
+    awarded: "May 2023",
+    credit: "5 Continuing Education Units",
+  },
 ];
 
 export const education = [
@@ -139,7 +136,6 @@ export const timeline: { range: [number, number]; now: number; rows: { name: str
     {
       name: "Work",
       bars: [
-        { label: "Aboitiz", start: 2022.75, end: 2023.6, kind: "work", note: "Data Solutions intern. Python and Databricks pipelines that turned PDFs into a partner database." },
         { label: "CFA Challenge", start: 2023.75, end: 2024.12, kind: "work", note: "Equity research team. Pitched a contrarian SELL on Sembcorp Industries and reached the national finals." },
         { label: "FUJIFILM", start: 2025.67, end: 2025.99, kind: "work", note: "Digital Transformation intern. Power Apps and Power Automate; 3rd at FBSG Innovfest." },
       ],

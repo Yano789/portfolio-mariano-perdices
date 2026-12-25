@@ -4473,7 +4473,7 @@ html[data-edition="evening"] .curl-flap {
   scroll-snap-type: none;
 }
 
-/* Business: the record (a small career timeline) and the full-width Aboitiz flow. */
+/* Business: the record (a small career timeline) and the full-width flow diagram. */
 .record {
   margin-top: 1.5rem;
 }
@@ -5142,4 +5142,47 @@ html {
     flex-direction: column;
     justify-content: center;
   }
+}
+
+/* Business with one internship: the lead story and Markets share the row. */
+.business.business-solo {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+@media (max-width: 1000px) {
+  .business.business-solo .job-lead {
+    grid-column: auto;
+    padding: 0 1.5rem 0 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+}
+@media (max-width: 720px) {
+  .business.business-solo {
+    grid-template-columns: 1fr;
+  }
+  .business.business-solo .job-lead {
+    padding: 0;
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  .business.business-solo .job-lead > .press-fig,
+  .business.business-solo .job-lead > .press-fig .slot {
+    width: 100%;
+  }
+}
+.cert-note {
+  margin-top: 1.4rem;
+  padding: 0.9rem 0 0;
+  border-top: 3px double var(--ink);
+}
+.cert-note h4 {
+  margin: 0.25rem 0 0.3rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.cert-note p:last-child {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-soft);
 }
