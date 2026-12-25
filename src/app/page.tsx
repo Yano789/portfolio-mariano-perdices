@@ -599,9 +599,16 @@ export default function Home() {
                   <h3>{e.title}</h3>
                   <p className="op-source">{e.source}</p>
                   <p>{e.standfirst}</p>
-                  <p className="op-module">
-                    <span>Learned in</span> {e.module}. <em>Cites {e.cites}.</em>
-                  </p>
+                  {"excerpt" in e && e.excerpt ? <blockquote className="op-excerpt">&ldquo;{e.excerpt}&rdquo;</blockquote> : null}
+                  {"byline" in e && e.byline ? (
+                    <p className="op-module">
+                      <span>By</span> {e.byline}.
+                    </p>
+                  ) : (
+                    <p className="op-module">
+                      <span>Learned in</span> {e.module}. <em>Cites {e.cites}.</em>
+                    </p>
+                  )}
                 </article>
               ))}
             </div>

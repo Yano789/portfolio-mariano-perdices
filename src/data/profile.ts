@@ -304,6 +304,16 @@ export const essays = [
     cites: "Shōnagon (trans. Morris, 1967); Kuo (2005)",
   },
   {
+    title: "Veil of Equality",
+    kicker: "Fiction · 2024",
+    source: "An original short story, written as a group of four",
+    standfirst:
+      "A student opens a glowing book in the library and wakes in Khopeskia, a walled city run on rules, then flees to Plutarchia, a democracy that has voted everyone unlike its majority into a soldier caste.",
+    excerpt:
+      "Khopeskia suffocated its citizens with control, while Plutarchia, beneath its facade of freedom, enabled the tyranny of the majority.",
+    byline: "Valerie Lim, Nadine Moiras, Beatriz Ong and Mariano Perdices, SUTD",
+  },
+  {
     title: "From one faith to many skills",
     kicker: "Sociology · 2023",
     source: "A reflection on Durkheim and a class in Cebu",

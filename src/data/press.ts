@@ -162,8 +162,10 @@ export const slots = {
   outreach: {
     shot: "Relief drive",
     brief: "SUGBU Young Leaders packing or delivering relief buckets in Cebu.",
-    caption: "Packing relief buckets with SUGBU Young Leaders, Cebu.",
+    caption: "With SUGBU Young Leaders on a relief drive in Cebu.",
     ratio: "wide",
+    src: "/images/press/sugbu-relief.jpg",
+    focus: "50% 75%",
   },
   guitar: {
     shot: "The guitar",

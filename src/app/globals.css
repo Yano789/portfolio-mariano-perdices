@@ -4794,3 +4794,11 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
     padding: 1.1rem 1.25rem;
   }
 }
+.op-excerpt {
+  margin: 0.6rem 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--green);
+  font-family: var(--display);
+  font-style: italic;
+  line-height: 1.35;
+}
