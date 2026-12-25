@@ -5106,3 +5106,40 @@ html {
     min-height: 15rem;
   }
 }
+
+/* Round 2 (Dec 26): tablet and desktop clean-up. */
+@media (min-width: 721px) {
+  /* The back page keeps clear of the turn tabs, like every other page. */
+  .paper > .page-back > .contact > .wrap {
+    padding-left: max(var(--gutter), 4.25rem);
+    padding-right: max(var(--gutter), 4.25rem);
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  /* Floated pictures inside fill-cols rows: let the copy wrap round them. */
+  .fill-cols > .job-lead,
+  .fill-cols > .review {
+    display: flow-root;
+  }
+  .fill-cols > .job-lead > .press-fig,
+  .fill-cols > .review > .press-fig {
+    display: block;
+  }
+  .fill-cols > .job-lead > .press-fig .slot,
+  .fill-cols > .review > .press-fig .slot {
+    flex: none;
+  }
+  /* Front: Fig. 1 fills its column beside In Brief. */
+  .front-side .plate .slot {
+    width: 100%;
+  }
+}
+@media (min-width: 721px) {
+  /* Short pages (the strip, the back page) sit in the middle of the sheet, not at the top of a blank one. */
+  .paper > #comics,
+  .paper > .page-back {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
