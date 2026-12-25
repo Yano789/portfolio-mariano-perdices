@@ -53,7 +53,7 @@ const stats = [
 
 /** The paper's sections, in order. Drives the front-page index and the mobile page turner. */
 const sections = [
-  { id: "work", letter: "B", name: "Business", hook: "How an intern\u2019s apps took third at FUJIFILM\u2019s Innovfest" },
+  { id: "work", letter: "B", name: "Business", hook: "How a FUJIFILM team\u2019s apps took third at Innovfest" },
   { id: "projects", letter: "C", name: "Technology", hook: "Six projects, from a clinic chatbot to cosmetics search" },
   { id: "campus", letter: "D", name: "Campus", hook: "Five schools, four countries, dispatches from Berkeley and Madrid" },
   { id: "opinion", letter: "E", name: "Opinion", hook: "Why an engineer should read history" },
@@ -249,7 +249,7 @@ export default function Home() {
                 {fujifilm.start} to {fujifilm.end} · {fujifilm.place}
               </p>
               <h3>
-                At FUJIFILM, an intern&rsquo;s apps take third at Innovfest
+                At FUJIFILM, the team&rsquo;s apps take third at Innovfest
               </h3>
               <p className="job-role">{fujifilm.role}, <em>{fujifilm.org}</em></p>
               <PressFigure slot={slots.innovfest} fig="Fig. 2." />
@@ -593,6 +593,22 @@ export default function Home() {
                   Artificial Intelligence, after Turing&rsquo;s viva voce (1950): a 99.91% accuracy score only fills the first row.
                 </figcaption>
               </figure>
+              <aside className="cited">
+                <h4>Works cited on this page</h4>
+                <ul>
+                  <li>Turing, A. (1950). Computing Machinery and Intelligence.</li>
+                  <li>Searle, J. (1980). Minds, Brains, and Programs.</li>
+                  <li>Chalmers, D. (2023). Could a Large Language Model Be Conscious?</li>
+                  <li>Birch, J. (2026).</li>
+                  <li>Freiman, O. (2022).</li>
+                  <li>Katz, Y. (2020). Artificial Whiteness.</li>
+                  <li>Acemoglu, D. and Johnson, S. (2023). Power and Progress.</li>
+                  <li>Chang, H. (1964). Commissioner Lin and the Opium War.</li>
+                  <li>Sei Shōnagon. The Pillow Book, trans. I. Morris (1967).</li>
+                  <li>Kuo Pao Kun (2005). The Coffin Is Too Big for the Hole.</li>
+                  <li>Durkheim, É. (1893). The Division of Labour in Society.</li>
+                </ul>
+              </aside>
             </article>
             <div className="op-eds">
               {essays.map((e) => (
@@ -750,6 +766,7 @@ export default function Home() {
                     <span className="honour-by">
                       {h.by}
                       {"team" in h && h.team && teammates(h.team) ? <span className="honour-team"> With {teammates(h.team)}.</span> : null}
+                      {"with" in h && h.with ? <span className="honour-team"> With {h.with}.</span> : null}
                     </span>
                     <OrgLogo name={h.by} className="org-logo honour-logo" />
                   </li>
@@ -757,7 +774,7 @@ export default function Home() {
               </ul>
               <p className="research-note">
                 <strong>On the research:</strong> the Best Research Presenter award was for &ldquo;{research.title},&rdquo; a
-                study of whether more time on screens means taking longer to fall asleep.
+                study of whether more time on screens means taking longer to fall asleep, done with Ethan Ong.
               </p>
             </div>
             <div className="honours-side">

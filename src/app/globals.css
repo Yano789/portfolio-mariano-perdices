@@ -4827,3 +4827,61 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
   text-indent: 0;
   hyphens: none;
 }
+
+/* =========================================================
+   Newsprint scale (Dec 25): set closer to a real paper's
+   type size. Everything sized in rem shrinks with it.
+   ========================================================= */
+html {
+  font-size: 87.5%;
+}
+:root {
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: clamp(2.25rem, 5.5vw, 4.25rem);
+  --step-hero: clamp(2.75rem, 9vw, 8.5rem);
+}
+@media (max-width: 720px) {
+  html {
+    font-size: 81.25%;
+  }
+}
+.headline {
+  font-size: clamp(2.1rem, 4.6vw, 4.25rem);
+}
+.section-front h2 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+}
+.feature-lead h3 {
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+}
+.contact-title {
+  font-size: clamp(2.1rem, 5.5vw, 3.75rem);
+}
+.cited {
+  margin-top: 1.4rem;
+  padding-top: 0.6rem;
+  border-top: 3px double var(--ink);
+}
+.cited h4 {
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cited ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cited li {
+  padding: 0.3rem 0;
+  border-bottom: 1px dotted var(--rule);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--ink-soft);
+}

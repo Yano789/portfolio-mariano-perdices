@@ -47,7 +47,7 @@ export const experience: Experience[] = [
     place: "Singapore, hybrid",
     points: [
       "Built internal apps and automated business workflows with Microsoft Power Apps, Power Automate and SharePoint.",
-      "Placed 3rd at FBSG Innovfest.",
+      "Placed 3rd at FBSG Innovfest as part of the digital transformation team.",
     ],
     skills: ["Power Apps", "Power Automate", "SharePoint", "Excel"],
   },
@@ -110,7 +110,7 @@ export const honors = [
   { title: "CFA Institute Research Challenge, 1st place in SUTD’s internal selection", by: "CFA Institute, at SUTD", year: "2023", team: "cfa-research-challenge" },
   { title: "ASEAN Undergraduate Scholarship", by: "SUTD", year: "2023" },
   { title: "Bene Award", by: "PAREF Springdale School", year: "2022" },
-  { title: "Best Research Presenter", by: "PAREF Springdale School", year: "2022" },
+  { title: "Best Research Presenter", by: "PAREF Springdale School", year: "2022", with: "Ethan Ong" },
   { title: "Top of the graduating batch, 1st of 38 (grade average 97)", by: "PAREF Springdale School", year: "2022" },
 ];
 
@@ -341,5 +341,6 @@ export const cfa = {
 export const research = {
   title: "The relationship between screen time and sleep latency among male adolescent students",
   award: "Best Research Presenter, PAREF Springdale School",
+  with: "Ethan Ong",
   year: "2022",
 };

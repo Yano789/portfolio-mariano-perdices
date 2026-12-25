@@ -24,7 +24,7 @@ export const slots = {
   innovfest: {
     shot: "FUJIFILM Innovfest",
     brief: "You and the team on stage or with the 3rd-place award at FBSG Innovfest, 2025.",
-    caption: "Third place at FBSG Innovfest, December 2025.",
+    caption: "Third place at FBSG Innovfest, December 2025. Credit to the whole digital transformation team.",
     ratio: "wide",
     src: "/images/press/innovfest-fbsg.jpg",
     focus: "50% 45%",
