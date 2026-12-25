@@ -183,6 +183,7 @@ export default function Home() {
                 <p className="story-links">
                   <a href={`mailto:${person.email}`}><Brand name="email" />Write to the editor</a>
                   <a href={person.calendar} target="_blank" rel="noreferrer"><Brand name="calendar" />Book a call</a>
+                  <a href="/resume">One-page résumé</a>
                   {person.links.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noreferrer"><Brand name={l.label} />{l.label}</a>
                   ))}

@@ -20,6 +20,7 @@ export function Contact() {
                 Email me <span aria-hidden="true">→</span>
               </a>
               <a className="btn ghost" href={person.calendar} target="_blank" rel="noreferrer"><Brand name="calendar" />Book a call</a>
+              <a className="btn ghost" href="/resume">One-page résumé</a>
             </div>
             <p className="advert-small">Apply in confidence. Replies within a day or two.</p>
           </div>
