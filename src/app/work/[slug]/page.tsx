@@ -74,6 +74,12 @@ export default async function ProjectPage({ params }: Props) {
               {s.list && <ul>{s.list.map((li) => <li key={li}>{li}</li>)}</ul>}
             </section>
           ))}
+          {!project.team && project.teamNote && (
+            <section data-reveal>
+              <h2>The team</h2>
+              <p>Built with {project.teamNote}.</p>
+            </section>
+          )}
           {project.team && (
             <section data-reveal>
               <h2>The team</h2>

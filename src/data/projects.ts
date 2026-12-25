@@ -12,6 +12,8 @@ export type Project = {
   images?: string[];
   link?: { label: string; href: string };
   team?: TeamMember[];
+  /** A general credit when teammates aren't named individually. */
+  teamNote?: string;
   sections: Section[];
 };
 
@@ -174,6 +176,7 @@ export const projects: Project[] = [
       "Image search for cosmetics. Upload a photo of a product and GlamScan works out what it is and finds visually similar products, ranked by shade.",
     tags: ["CLIP", "FAISS", "Computer vision", "Python"],
     link: { label: "Source on GitHub", href: "https://github.com/Yano789/GlamScan" },
+    teamNote: "my groupmates at IE University",
     sections: [
       {
         heading: "How it works",
@@ -268,6 +271,6 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 export function teammates(slug: string): string | null {
   const p = projects.find((x) => x.slug === slug);
   const names = (p?.team ?? []).map((m) => m.name).filter((n) => !/Perdices/.test(n));
-  if (!names.length) return null;
+  if (!names.length) return p?.teamNote ?? null;
   return names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
