@@ -15,7 +15,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  const images = project.cover ? [{ url: project.cover, alt: project.title }] : undefined;
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: { title: project.title, description: project.summary, type: "article", images },
+    twitter: { card: images ? "summary_large_image" : "summary", title: project.title, description: project.summary },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
