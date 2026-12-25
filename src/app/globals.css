@@ -5190,3 +5190,22 @@ html {
 .ticket .ticket-main {
   color: color-mix(in srgb, var(--green) 75%, var(--ink));
 }
+/* Opinion on wide screens: essays may run on into the next column, as in print, so both columns end level. */
+@media (min-width: 1001px) {
+  .op-eds .op-ed {
+    break-inside: auto;
+  }
+  .op-eds .op-ed .kicker,
+  .op-eds .op-ed h3,
+  .op-eds .op-ed .op-source,
+  .op-eds .op-ed .op-cover,
+  .op-eds .op-ed blockquote,
+  .op-eds .op-ed .op-module {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  .op-eds .op-ed p {
+    orphans: 3;
+    widows: 3;
+  }
+}
