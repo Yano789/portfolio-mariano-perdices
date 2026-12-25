@@ -4912,3 +4912,15 @@ html {
     margin-top: 0;
   }
 }
+
+/* Body copy is justified like a printed column. Zero specificity, so
+   any element that sets its own alignment (centred notes, labels) keeps it. */
+:where(main p, .op-ed p, .story p) {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+}
+:where(main .kicker, main .credit-line, main .op-module, main .filed, main .story-links, main .job-role, main .op-source, main .section-front p) {
+  text-align: left;
+}
