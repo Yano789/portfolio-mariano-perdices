@@ -18,6 +18,7 @@ import { PressFigure } from "@/components/PressFigure";
 import { FlipFolio } from "@/components/FlipFolio";
 import { RouteMap } from "@/components/RouteMap";
 import { Flow } from "@/components/Flow";
+import { ClipLink } from "@/components/ClipLink";
 import { BarChart } from "@/components/BarChart";
 import { slots } from "@/data/press";
 import {
@@ -70,6 +71,7 @@ function SectionFront({ letter, name, id, title, children }: { letter: string; n
     <div className="section-front">
       <div className="section-tab">
         <span>Section {letter}</span>
+        <ClipLink page={id.replace(/-title$/, "")} name={name} />
         <span className="section-tab-name">
           <SectionIcon name={name} />
           {name}

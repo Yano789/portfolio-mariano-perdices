@@ -5529,3 +5529,32 @@ html {
   height: max(100%, 44px);
   transform: translate(-50%, -50%);
 }
+/* "Clip" button in each section tab */
+.clip-link {
+  margin-left: auto;
+  margin-right: 1rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--paper) 45%, transparent);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.clip-link:hover,
+.clip-link:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media print {
+  .clip-link {
+    display: none;
+  }
+}
+.section-tab {
+  align-items: center;
+}
+.section-tab .clip-link + .section-tab-name {
+  margin-left: 0;
+}
