@@ -161,7 +161,7 @@ export default function Home() {
             </h1>
             <p className="deck">
               From a top-of-batch STEM student in Cebu to a final-year ASEAN Scholar at SUTD: an internship, six shipped projects, a
-              national finals pitch, and a habit of turning messy information into something people can use.
+              national finals pitch, and a habit of turning messy information into something people can use. Now looking for data, AI and software roles.
             </p>
             <div className="byline">
               <span>By <strong>Yano</strong>, staff writer</span>
