@@ -5483,3 +5483,13 @@ html {
     line-height: 1.4;
   }
 }
+/* Write-ups on phones: screenshots two to a row, like a contact sheet. */
+@media (max-width: 720px) and (min-width: 340px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+  .gallery figcaption {
+    font-size: max(11px, 0.78rem);
+  }
+}

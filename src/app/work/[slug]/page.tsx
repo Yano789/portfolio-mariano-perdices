@@ -136,7 +136,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </aside>
       </main>
-      <Contact />
+      <Contact showIndex={false} />
     </>
   );
 }
