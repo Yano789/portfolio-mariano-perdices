@@ -21,7 +21,7 @@ export function EditionToggle() {
   };
 
   return (
-    <button type="button" className="edition-toggle" onClick={flip} aria-pressed={edition === "evening"} title="Switch edition">
+    <button type="button" className="edition-toggle" onClick={flip} aria-pressed={edition === "evening"} aria-label="Evening edition (dark pages)" title="Switch edition">
       <span aria-hidden="true">{edition === "morning" ? "☾" : "☀"}</span>
       <span className="edition-label">{edition === "morning" ? "Evening edition" : "Morning edition"}</span>
     </button>

@@ -5493,3 +5493,16 @@ html {
     font-size: max(11px, 0.78rem);
   }
 }
+/* Touch targets: small controls get an invisible 44px hit area. */
+.edition-toggle {
+  position: relative;
+}
+.edition-toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
