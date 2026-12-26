@@ -5565,3 +5565,14 @@ html {
     margin-left: 0.7rem;
   }
 }
+@media (min-width: 721px) and (max-width: 1000px) {
+  /* Second Business story beside Markets: the photo grows, but no taller than a portrait plate. */
+  .business .job:not(.job-lead) > .press-fig {
+    flex: none;
+  }
+  .business .job:not(.job-lead) > .press-fig .slot {
+    flex: none;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+}

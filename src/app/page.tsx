@@ -47,7 +47,7 @@ const COUNTRIES_STUDIED = 4;
 
 const stats = [
   { value: projects.length, label: "Projects shipped", icon: "Technology" },
-  { value: fixtures.filter((f) => /University Games/.test(f.event)).length, label: "University Games for SUTD", icon: "Sports" },
+  { value: experience.length, label: "Internships", icon: "Business" },
   { value: COUNTRIES_STUDIED, label: "Countries studied in", icon: "Globe" },
   { value: languages.length, label: "Languages, one fluent", icon: "Languages" },
 ];
@@ -97,7 +97,7 @@ export default function Home() {
   };
 
   const [lead, ...features] = projects;
-  const [fujifilm] = experience;
+  const [fujifilm, aboitiz] = experience;
 
   return (
     <>
@@ -162,7 +162,7 @@ export default function Home() {
               <span className="hl-line">builds where data, software <em>and design</em> meet</span>
             </h1>
             <p className="deck">
-              From a top-of-batch STEM student in Cebu to a final-year ASEAN Scholar at SUTD: an internship, six shipped projects, a
+              From a top-of-batch STEM student in Cebu to a final-year ASEAN Scholar at SUTD: two internships, six shipped projects, a
               national finals pitch, and a habit of turning messy information into something people can use. Now looking for data, AI and software roles.
             </p>
             <div className="byline">
@@ -178,7 +178,7 @@ export default function Home() {
                   software and design overlap: a food-security model, a medicine-label scanner, a clinic chatbot.
                 </p>
                 <p>
-                  Cebu-raised, top of my batch, then Singapore at 18: a diploma at PSB, an ASEAN Scholarship to SUTD, and an internship at FUJIFILM. I graduate in 2027 and I&rsquo;m looking for data, AI and
+                  Cebu-raised, top of my batch, then Singapore at 18: a diploma at PSB, a data internship at Aboitiz, an ASEAN Scholarship to SUTD, and an internship at FUJIFILM. I graduate in 2027 and I&rsquo;m looking for data, AI and
                   software roles. {person.availability}
                 </p>
                 <RouteMap className="front-map" />
@@ -241,10 +241,11 @@ export default function Home() {
         {/* ================= Section B: Business ================= */}
         <section className="page wrap section" id="work" aria-labelledby="work-title" data-page="B1" data-name="Business">
           <SectionFront letter="B" name="Business" id="work-title" title="Business">
-            An internship that turned manual processes into apps, and a stock pitch that made the national finals.
+            Two internships, two years and two industries apart: one turning documents into data, one turning manual processes
+            into apps.
           </SectionFront>
 
-          <div className="business business-solo fill-cols">
+          <div className="business fill-cols">
             <article className="job job-lead">
               <OrgLogo name={fujifilm.org} className="org-logo masthead-logo" />
               <p className="kicker">
@@ -269,6 +270,22 @@ export default function Home() {
               </div>
               <p className="filed">Filed under: {fujifilm.skills.join(", ")}</p>
             </article>
+            <article className="job">
+              <OrgLogo name={aboitiz.org} className="org-logo masthead-logo" />
+              <p className="kicker">
+                {aboitiz.start} to {aboitiz.end} · {aboitiz.place}
+              </p>
+              <h3>Turning a pile of PDFs into a partner network</h3>
+              <p className="job-role">{aboitiz.role} intern, <em>{aboitiz.org}</em></p>
+              <PressFigure slot={slots.aboitiz} fig="Fig. 3." />
+              <div className="job-body">
+                <p className="dropcap small">
+                  At the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices turned partner PDFs into a database
+                  and a network map.
+                </p>
+              </div>
+              <p className="filed">Filed under: {aboitiz.skills.join(", ")}</p>
+            </article>
 
             <aside className="markets">
               <h3 className="col-head">Markets</h3>
@@ -288,10 +305,11 @@ export default function Home() {
                 Four first-term students, five months, one contrarian call: sell Sembcorp. It won SUTD&rsquo;s round and reached
                 the national finals.
               </p>
-              <PressFigure slot={slots.cfa} fig="Fig. 3." />
+              <PressFigure slot={slots.cfa} fig="Fig. 4." />
               <div className="record">
                 <h3 className="col-head">The record</h3>
                 <ol>
+                  <li><span className="rec-when">{aboitiz.start}</span><span className="rec-what">Aboitiz Data Innovation, data solutions intern</span></li>
                   <li><span className="rec-when">May 2023</span><span className="rec-what">MIT xPRO professional certificate, Designing and Building AI Products and Services</span></li>
                   <li><span className="rec-when">{cfa.when.split(" to ")[0]}</span><span className="rec-what">CFA Research Challenge, national finalist</span></li>
                   <li><span className="rec-when">{fujifilm.start}</span><span className="rec-what">FUJIFILM Business Innovation, digital transformation intern</span></li>
@@ -300,6 +318,16 @@ export default function Home() {
               </div>
             </aside>
           </div>
+          <Flow
+            className="business-flow"
+            title="Aboitiz: how the pile of PDFs became a map"
+            steps={[
+              { label: "Partner PDFs", note: "Unstructured, scattered" },
+              { label: "Python on Databricks", note: "Clean and parse" },
+              { label: "Partner database", note: "Structured PRM records" },
+              { label: "Network graph", note: "Mapped in Gephi" },
+            ]}
+          />
         </section>
 
         {/* ================= Section C: Technology ================= */}
@@ -401,7 +429,7 @@ export default function Home() {
           <SectionFront letter="D" name="Campus" id="campus-title" title="Campus">
             Five schools in four countries, and what happened when.
           </SectionFront>
-          <PressFigure slot={slots.campus} fig="Fig. 4." className="campus-banner" />
+          <PressFigure slot={slots.campus} fig="Fig. 5." className="campus-banner" />
           <div className="campus">
             <div className="campus-list">
               <div className="campus-col">
@@ -434,8 +462,8 @@ export default function Home() {
                 ))}
               </ul>
               <div className="school-plates">
-                <PressFigure slot={slots.springdale} fig="Fig. 5." />
-                <PressFigure slot={slots.psb} fig="Fig. 6." />
+                <PressFigure slot={slots.springdale} fig="Fig. 6." />
+                <PressFigure slot={slots.psb} fig="Fig. 7." />
               </div>
               </div>
             </div>
@@ -448,7 +476,7 @@ export default function Home() {
             <article className="dispatch">
               <p className="kicker">Dispatch · Berkeley, California · Summer 2024</p>
               <h3>Reading a city by walking it</h3>
-              <PressFigure slot={slots.berkeley} fig="Fig. 7." />
+              <PressFigure slot={slots.berkeley} fig="Fig. 8." />
               <p>
                 Two courses and a lot of walking: field reports on Alcatraz, Oakland&rsquo;s First Baptist Church and the clipped
                 &ldquo;broccoli trees&rdquo; of Jefferson Avenue.
@@ -457,7 +485,7 @@ export default function Home() {
             <article className="dispatch">
               <p className="kicker">Dispatch · Madrid · Spring 2026</p>
               <h3>A semester of AI in Madrid</h3>
-              <PressFigure slot={slots.madrid} fig="Fig. 8." />
+              <PressFigure slot={slots.madrid} fig="Fig. 9." />
               <p>
                 From January to May 2026, Perdices swapped Upper Changi for IE University&rsquo;s Computer Science and Artificial
                 Intelligence programme in Madrid: a semester of classes in English, with the city&rsquo;s Spanish as the daily
@@ -507,7 +535,7 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-              <PressFigure slot={slots.houseGuardian} fig="Fig. 9." />
+              <PressFigure slot={slots.houseGuardian} fig="Fig. 10." />
             </div>
           </div>
         </section>
@@ -616,9 +644,9 @@ export default function Home() {
             Off the keyboard: volleyball, golf, and two university games.
           </SectionFront>
           <div className="sports-photos">
-            <PressFigure slot={slots.spike} fig="Fig. 10." />
-            <PressFigure slot={slots.team} fig="Fig. 11." />
-            <PressFigure slot={slots.golf} fig="Fig. 12." className="fill golf-photo" />
+            <PressFigure slot={slots.spike} fig="Fig. 11." />
+            <PressFigure slot={slots.team} fig="Fig. 12." />
+            <PressFigure slot={slots.golf} fig="Fig. 13." className="fill golf-photo" />
           </div>
           <div className="sports fill-cols">
             <article className="match">
@@ -642,7 +670,7 @@ export default function Home() {
                 As Secretary of SUTD&rsquo;s Golf Interest Group since 2025, Perdices helped manage the club&rsquo;s virtual golf
                 simulator and guided members on their swing and form at the range. The handicap is not for publication.
               </p>
-              <PressFigure slot={slots.putt} fig="Fig. 13." />
+              <PressFigure slot={slots.putt} fig="Fig. 14." />
             </article>
             <div className="scoreboard">
               <h3 className="col-head">Leadership standings</h3>
@@ -700,7 +728,7 @@ export default function Home() {
             <article className="review">
               <p className="kicker">Live music · 2023 to 2025</p>
               <h3>On stage with the SUTD Bands Club</h3>
-              <PressFigure slot={slots.stage} fig="Fig. 14." />
+              <PressFigure slot={slots.stage} fig="Fig. 15." />
               <p>
                 Six shows between problem sets, from Camp Rock in first year to SpringHeads 2025.
               </p>
@@ -724,7 +752,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="listings-foot">All performances with the SUTD Bands Club.</p>
-              <PressFigure slot={slots.band} fig="Fig. 15." />
+              <PressFigure slot={slots.band} fig="Fig. 16." />
             </div>
           </div>
         </section>
@@ -757,7 +785,7 @@ export default function Home() {
               </p>
             </div>
             <div className="honours-side">
-              <PressFigure slot={slots.recognition} fig="Fig. 16." className="honours-photo" />
+              <PressFigure slot={slots.recognition} fig="Fig. 17." className="honours-photo" />
               <BarChart
                 title="Honours by year"
                 bars={[...new Set(honors.map((h) => String(h.year)))]
@@ -784,7 +812,7 @@ export default function Home() {
                   <p>{c.detail}</p>
                 </article>
               ))}
-              <PressFigure slot={slots.outreach} fig="Fig. 17." />
+              <PressFigure slot={slots.outreach} fig="Fig. 18." />
             </div>
           </div>
         </section>

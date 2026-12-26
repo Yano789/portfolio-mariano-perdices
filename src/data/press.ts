@@ -29,6 +29,14 @@ export const slots = {
     src: "/images/press/innovfest-fbsg.jpg",
     focus: "50% 45%",
   },
+  aboitiz: {
+    shot: "At the desk",
+    brief: "Any shot from the Aboitiz Data Innovation office, or a screen of a Gephi network graph.",
+    caption: "With the Aboitiz Data Innovation team.",
+    ratio: "square",
+    src: "/images/press/aboitiz-team.jpg",
+    focus: "22% 40%",
+  },
   hackathon: {
     shot: "Hackathon team",
     brief: "The Paytient team at the NUS-Guru Generative AI Challenge, ideally mid-pitch.",
