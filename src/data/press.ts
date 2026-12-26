@@ -97,7 +97,7 @@ export const slots = {
   madrid: {
     shot: "Exchange in Madrid",
     brief: "You in Madrid or on the IE University campus during the exchange.",
-    caption: "Between classes at IE University, Madrid.",
+    caption: "IE University, Madrid.",
     ratio: "portrait",
     src: "/images/press/ie-madrid.jpg",
     credit: "IE University",

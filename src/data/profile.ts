@@ -238,7 +238,7 @@ export const community = [
     title: "PAREF Springdale student council",
     when: "2020 to 2022",
     detail:
-      "Secretary, then Vice President. School-wide events for around 500 students.",
+      "Secretary, then Vice President. School-wide events during COVID drew 1,000 people.",
   },
   {
     title: "Rotaract Club beach cleanup",

@@ -654,7 +654,7 @@ export default function Home() {
               <p className="kicker">Golf · 2025 to now</p>
               <h3>Perdices made Secretary of SUTD golf group</h3>
               <p>
-                Perdices has been Secretary of SUTD&rsquo;s Golf Interest Group since 2025. He helped manage the club&rsquo;s virtual golf simulator and guided members on their swing and form at the range. His handicap is not for publication.
+                Perdices has been Secretary of SUTD&rsquo;s Golf Interest Group since 2025. He helped manage the club&rsquo;s virtual golf simulator and guided members on their swing and form at the range. He also played in the SIT Golf Tournament. His handicap is not for publication.
               </p>
               <PressFigure slot={slots.putt} fig="Fig. 14." />
             </article>
@@ -785,8 +785,8 @@ export default function Home() {
             <h3 className="col-head">In the community</h3>
             <ul className="figures" aria-label="Community work in figures">
               <li><span className="fig-num">200</span><span className="fig-label">buckets of relief goods to typhoon-hit towns</span></li>
-              <li><span className="fig-num">500+</span><span className="fig-label">students and faculty reached with SUGBU</span></li>
-              <li><span className="fig-num">1,000+</span><span className="fig-label">attendees at student-council events</span></li>
+              <li><span className="fig-num">500</span><span className="fig-label">at SUGBU charity events</span></li>
+              <li><span className="fig-num">1,000</span><span className="fig-label">at school events during COVID</span></li>
               <li><span className="fig-num">5</span><span className="fig-label">years with SUGBU Young Leaders, Cebu</span></li>
             </ul>
             <div className="community-grid fill-cols">

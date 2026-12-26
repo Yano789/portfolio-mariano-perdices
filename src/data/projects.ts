@@ -171,13 +171,17 @@ export const projects: Project[] = [
     slug: "glamscan",
     title: "GlamScan",
     year: "2026",
-    myRole: "Machine learning",
+    myRole: "Backend developer",
     summary:
       "Image search for make-up. Upload a photo of a product and GlamScan names the type, then finds similar-looking products and ranks them by how close the shade is.",
     tags: ["CLIP", "FAISS", "Computer vision", "Python"],
     link: { label: "Source on GitHub", href: "https://github.com/Yano789/GlamScan" },
     teamNote: "my groupmates at IE University",
     sections: [
+      {
+        heading: "My part",
+        body: "I built the backend.",
+      },
       {
         heading: "How it works",
         list: [
