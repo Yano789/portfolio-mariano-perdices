@@ -5576,3 +5576,232 @@ html {
     max-height: none;
   }
 }
+
+/* =========================================================
+   Technology: every story and its diagram share one ruled box
+   ========================================================= */
+.proj-block,
+.proj-pair,
+#projects .features {
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.proj-block {
+  padding: 1.25rem;
+}
+.proj-block .feature-lead {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--ink);
+}
+.proj-block .flow,
+.proj-pair .flow,
+.proj-pair .bar-chart {
+  margin: 0;
+  border: 0;
+}
+.proj-block .flow {
+  margin: 0 -1.25rem -1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+.proj-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.proj-pair > .feature {
+  padding: 1.25rem;
+  border: 0;
+  border-right: 1px solid var(--ink);
+}
+.proj-pair > .flow,
+.proj-pair > .bar-chart {
+  padding: 1.25rem;
+}
+.proj-pair > .bar-chart {
+  display: flex;
+  flex-direction: column;
+}
+.proj-pair > .bar-chart ul {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+#projects .features {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#projects .features .feature {
+  padding: 1.25rem;
+  border: 0;
+}
+#projects .features .feature + .feature {
+  border-left: 1px solid var(--ink);
+}
+#projects .proj-pair:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .proj-pair,
+  #projects .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-pair > .feature {
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  #projects .features .feature + .feature {
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  #projects .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #projects .features .feature + .feature {
+    border-top: 0;
+    border-left: 1px solid var(--ink);
+  }
+  #projects .features .feature {
+    padding: 1rem;
+  }
+}
+@media (max-width: 720px) {
+  .proj-block,
+  .proj-pair > .feature,
+  .proj-pair > .flow,
+  .proj-pair > .bar-chart,
+  #projects .features .feature {
+    padding: 0.9rem;
+  }
+  .proj-block .flow {
+    margin: 0 -0.9rem -0.9rem;
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+  .proj-block .feature-lead {
+    padding-bottom: 0.9rem;
+  }
+  .proj-block,
+  .proj-pair,
+  #projects .features {
+    margin-bottom: 0.9rem;
+  }
+}
+@media (max-width: 720px) {
+  .proj-pair > .feature {
+    display: flow-root;
+  }
+  .proj-pair > .feature > .feature-img {
+    float: right;
+    width: 42%;
+    margin: 0.15rem 0 0.4rem 0.8rem;
+  }
+  .proj-pair .feature-plate .plate-title {
+    font-size: 1rem;
+  }
+  .proj-pair .feature-plate .plate-sub,
+  .proj-pair .feature-plate .plate-kicker {
+    font-size: 0.5rem;
+  }
+  .proj-pair > .feature .continued {
+    clear: both;
+    display: block;
+  }
+}
+
+/* Phones: four-step diagrams sit two by two, read left to right, then down. */
+@media (max-width: 720px) {
+  .flow.flow .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.4rem;
+  }
+  .flow.flow .flow-steps .flow-step {
+    flex: none;
+    min-width: 0;
+  }
+  .flow.flow .flow-steps .flow-step:nth-child(even)::before {
+    left: -1.3rem;
+    top: 50%;
+    width: 1rem;
+    height: 0;
+    border: 0;
+    border-top: 1.5px solid var(--ink);
+  }
+  .flow.flow .flow-steps .flow-step:nth-child(even)::after {
+    left: -0.45rem;
+    top: calc(50% - 0.3rem);
+    border: 0.3rem solid transparent;
+    border-left: 0.4rem solid var(--ink);
+    border-right: 0;
+  }
+  .flow.flow .flow-steps .flow-step:nth-child(odd)::before {
+    left: 50%;
+    top: calc(-1rem + 1px);
+    width: calc(100% + 1.4rem);
+    height: 0.5rem;
+    border: 0;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .flow.flow .flow-steps .flow-step:nth-child(odd)::after {
+    left: calc(50% - 0.3rem + 0.5px);
+    top: -0.5rem;
+    border: 0.3rem solid transparent;
+    border-top: 0.45rem solid var(--ink);
+    border-bottom: 0;
+  }
+  .flow.flow .flow-steps .flow-step:first-child::before,
+  .flow.flow .flow-steps .flow-step:first-child::after {
+    content: none;
+  }
+  .flow.flow .flow-label {
+    font-size: 0.95rem;
+  }
+  .flow.flow .flow-note {
+    font-size: 0.8rem;
+  }
+}
+
+/* =========================================================
+   Blocky pages: every module on a section page is one ruled box
+   ========================================================= */
+.page.section > :not(.section-front):not(.press-fig) {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.page.section > .flow,
+.page.section > .comic {
+  border-top: 1px solid var(--ink);
+}
+.page.section > .features,
+.page.section > .proj-pair {
+  padding: 0;
+}
+.page.section > :last-child {
+  margin-bottom: 0;
+}
+.page.section > .press-fig {
+  margin: 0 0 1.25rem;
+  padding: 0.6rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+@media (max-width: 720px) {
+  .page.section > :not(.section-front):not(.press-fig) {
+    margin-bottom: 0.9rem;
+    padding: 0.9rem;
+  }
+  .page.section > .features,
+  .page.section > .proj-pair {
+    padding: 0;
+  }
+}
+.page.section > .corrections {
+  max-width: none;
+  width: auto;
+  margin-left: 0;
+  margin-right: 0;
+}

@@ -39,8 +39,8 @@ export const slots = {
   },
   hackathon: {
     shot: "Hackathon team",
-    brief: "The Paytient team at the NUS-Guru Generative AI Challenge, ideally mid-pitch.",
-    caption: "Team Paytient pitching at the NUS-Guru Generative AI Challenge, 2025.",
+    brief: "The Paytient team, NUS-Guru Generative AI Challenge (online submission).",
+    caption: "Team Paytient, NUS-Guru Generative AI Challenge, 2025.",
     ratio: "wide",
   },
   cfa: {
@@ -54,7 +54,7 @@ export const slots = {
   campus: {
     shot: "SUTD campus",
     brief: "A wide shot of the SUTD campus or your residence block, ideally at dusk.",
-    caption: "The SUTD campus at Upper Changi, where the residences sit a short walk from the labs.",
+    caption: "The SUTD campus at Upper Changi. The residences are a short walk from the labs.",
     ratio: "wide",
     src: "/images/press/campus-sutd.jpg",
     credit: "SUTD",
@@ -63,7 +63,7 @@ export const slots = {
   springdale: {
     shot: "PAREF Springdale",
     brief: "The school building in Cebu.",
-    caption: "PAREF Springdale School, Cebu. First of 38, class of 2022.",
+    caption: "PAREF Springdale School, Cebu, where he studied from 2010 to 2022.",
     ratio: "wide",
     src: "/images/press/paref-springdale.jpg",
     credit: "PAREF Springdale",
@@ -146,7 +146,7 @@ export const slots = {
   band: {
     shot: "The band",
     brief: "The whole band after a show, instruments in hand.",
-    caption: "After the set at SpringHeads.",
+    caption: "The band after its set at SpringHeads.",
     ratio: "wide",
     src: "/images/press/springheads-band.jpg",
     focus: "50% 45%",
@@ -170,7 +170,7 @@ export const slots = {
   veil: {
     shot: "Story cover",
     brief: "Cover for Veil of Equality.",
-    caption: "Cover for Veil of Equality: the library book that opens onto Khopeskia.",
+    caption: "The cover of Veil of Equality shows the library book that opens onto Khopeskia.",
     ratio: "wide",
     src: "/images/press/veil-cover.jpg",
     focus: "50% 55%",

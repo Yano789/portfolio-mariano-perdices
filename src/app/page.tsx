@@ -46,7 +46,7 @@ import { projects, teammates } from "@/data/projects";
 const COUNTRIES_STUDIED = 4;
 
 const stats = [
-  { value: projects.length, label: "Projects shipped", icon: "Technology" },
+  { value: projects.length, label: "Projects", icon: "Technology" },
   { value: experience.length, label: "Internships", icon: "Business" },
   { value: COUNTRIES_STUDIED, label: "Countries studied in", icon: "Globe" },
   { value: languages.length, label: "Languages, one fluent", icon: "Languages" },
@@ -54,9 +54,9 @@ const stats = [
 
 /** The paper's sections, in order. Drives the front-page index and the mobile page turner. */
 const sections = [
-  { id: "work", letter: "B", name: "Business", hook: "How a FUJIFILM team\u2019s apps took third at Innovfest" },
+  { id: "work", letter: "B", name: "Business", hook: "Power Apps at FUJIFILM, and third place at Innovfest" },
   { id: "projects", letter: "C", name: "Technology", hook: "Six projects, from a clinic chatbot to cosmetics search" },
-  { id: "campus", letter: "D", name: "Campus", hook: "Five schools, four countries, dispatches from Berkeley and Madrid" },
+  { id: "campus", letter: "D", name: "Campus", hook: "Letters from Berkeley and Madrid, and the road from Cebu" },
   { id: "opinion", letter: "E", name: "Opinion", hook: "Why an engineer should read history" },
   { id: "sports", letter: "F", name: "Sports", hook: "A volleyball VP and two University Games" },
   { id: "arts", letter: "G", name: "Arts", hook: "Six shows with the SUTD Bands Club, reviewed" },
@@ -80,6 +80,31 @@ function SectionFront({ letter, name, id, title, children }: { letter: string; n
       <h2 id={id}>{title}</h2>
       <p>{children}</p>
     </div>
+  );
+}
+
+function FeatureCard({ p }: { p: (typeof projects)[number] }) {
+  const page = `C${projects.indexOf(p) + 2}`;
+  return (
+    <Link href={`/work/${p.slug}`} className="feature">
+      {p.cover ? (
+        <div className="halftone feature-img">
+          <Image src={p.cover} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px" />
+        </div>
+      ) : (
+        <div className="feature-img feature-plate" aria-hidden="true">
+          <span className="plate-kicker">Page {page}</span>
+          <span className={`plate-title${p.title.length > 11 ? " plate-long" : ""}`}>{p.title}</span>
+          <span className="plate-rule" />
+          <span className="plate-sub">{p.tags.slice(0, 3).join(" · ")}</span>
+        </div>
+      )}
+      <p className="kicker">{p.myRole} · {p.year}</p>
+      <h3>{p.title}</h3>
+      <p>{p.summary}</p>
+      {teammates(p.slug) && <p className="credit-line">With {teammates(p.slug)}.</p>}
+      <span className="continued">Continued on page {page} →</span>
+    </Link>
   );
 }
 
@@ -113,7 +138,7 @@ export default function Home() {
               <img src="/images/press/berkeley-campanile.jpg" alt="" className="sky-thumb" />
               <span className="sky-text">
                 <span className="sky-kicker">Campus · D1</span>
-                <span className="sky-head">Cebu to Berkeley to Madrid: five schools, four countries</span>
+                <span className="sky-head">Five schools in four countries, from Cebu to Madrid</span>
               </span>
             </a>
             <a href="#sports" className="sky">
@@ -162,8 +187,7 @@ export default function Home() {
               <span className="hl-line">builds where data, software <em>and design</em> meet</span>
             </h1>
             <p className="deck">
-              From a top-of-batch STEM student in Cebu to a final-year ASEAN Scholar at SUTD: two internships, six shipped projects, a
-              national finals pitch, and a habit of turning messy information into something people can use. Now looking for data, AI and software roles.
+              Top of his batch in Cebu, now a final-year ASEAN Scholar at SUTD. Two internships, six projects and a CFA national final so far. He graduates in 2027 and wants a job in data, AI or software.
             </p>
             <div className="byline">
               <span>By <strong>Yano</strong>, staff writer</span>
@@ -174,12 +198,10 @@ export default function Home() {
               <div className="story columns-3">
                 <PressFigure slot={slots.headshot} fig="Fig. 1." className="plate lead-photo" />
                 <p className="dropcap">
-                  Hi, I&rsquo;m <strong>Yano</strong>, a final-year Computer Science and Design student at SUTD. I build where data,
-                  software and design overlap: a food-security model, a medicine-label scanner, a clinic chatbot.
+                  Hi, I&rsquo;m <strong>Yano</strong>, a final-year Computer Science and Design student at SUTD. Lately I have built a food-security model, a scanner that reads medicine labels and a chatbot for clinics.
                 </p>
                 <p>
-                  Cebu-raised, top of my batch, then Singapore at 18: a diploma at PSB, a data internship at Aboitiz, an ASEAN Scholarship to SUTD, and an internship at FUJIFILM. I graduate in 2027 and I&rsquo;m looking for data, AI and
-                  software roles. {person.availability}
+                  I grew up in Cebu and moved to Singapore at 18. I took a diploma at PSB and a data internship at Aboitiz, then won an ASEAN Scholarship to SUTD and interned at FUJIFILM. I graduate in 2027 and want a data, AI or software role. {person.availability}
                 </p>
                 <RouteMap className="front-map" />
                 <p className="story-links">
@@ -241,8 +263,7 @@ export default function Home() {
         {/* ================= Section B: Business ================= */}
         <section className="page wrap section" id="work" aria-labelledby="work-title" data-page="B1" data-name="Business">
           <SectionFront letter="B" name="Business" id="work-title" title="Business">
-            Two internships, two years and two industries apart: one turning documents into data, one turning manual processes
-            into apps.
+            Two internships, two years apart. At Aboitiz in 2022 he turned partner PDFs into a database. At FUJIFILM in 2025 he built apps to replace manual work.
           </SectionFront>
 
           <div className="business fill-cols">
@@ -252,15 +273,13 @@ export default function Home() {
                 {fujifilm.start} to {fujifilm.end} · {fujifilm.place}
               </p>
               <h3>
-                At FUJIFILM, the team&rsquo;s apps take third at Innovfest
+                FUJIFILM digital team takes third at Innovfest
               </h3>
               <p className="job-role">{fujifilm.role}, <em>{fujifilm.org}</em></p>
               <PressFigure slot={slots.innovfest} fig="Fig. 2." />
               <div className="job-body">
                 <p className="dropcap small">
-                  In FUJIFILM Business Innovation&rsquo;s digital transformation team, Perdices built internal apps in Power Apps
-                  and wired up workflows in Power Automate and SharePoint. The team&rsquo;s entry placed third at FBSG Innovfest,
-                  the company&rsquo;s innovation competition.
+                  FUJIFILM Business Innovation&rsquo;s digital transformation team placed third at FBSG Innovfest, the company&rsquo;s innovation competition, in December 2025. Perdices, an intern on the team, built internal apps in Power Apps and automated workflows with Power Automate and SharePoint.
                 </p>
                 <p className="pull small-pull">
                   &ldquo;Success isn&rsquo;t about trying to be the smartest person in the room or outperforming everyone around
@@ -275,13 +294,12 @@ export default function Home() {
               <p className="kicker">
                 {aboitiz.start} to {aboitiz.end} · {aboitiz.place}
               </p>
-              <h3>Turning a pile of PDFs into a partner network</h3>
-              <p className="job-role">{aboitiz.role} intern, <em>{aboitiz.org}</em></p>
+              <h3>Scattered partner PDFs become a network map</h3>
+              <p className="job-role">{aboitiz.role}, <em>{aboitiz.org}</em></p>
               <PressFigure slot={slots.aboitiz} fig="Fig. 3." />
               <div className="job-body">
                 <p className="dropcap small">
-                  At the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices turned partner PDFs into a database
-                  and a network map.
+                  At the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices wrote Python on Databricks to turn partner PDFs into a database, then mapped it in Gephi.
                 </p>
               </div>
               <p className="filed">Filed under: {aboitiz.skills.join(", ")}</p>
@@ -302,8 +320,7 @@ export default function Home() {
                 </tbody>
               </table>
               <p className="markets-note">
-                Four first-term students, five months, one contrarian call: sell Sembcorp. It won SUTD&rsquo;s round and reached
-                the national finals.
+                Four first-term students spent five months on one contrarian call, a SELL on Sembcorp. It won SUTD&rsquo;s internal round and reached the national finals.
               </p>
               <PressFigure slot={slots.cfa} fig="Fig. 4." />
               <div className="record">
@@ -320,11 +337,11 @@ export default function Home() {
           </div>
           <Flow
             className="business-flow"
-            title="Aboitiz: how the pile of PDFs became a map"
+            title="Aboitiz: from partner PDFs to a network map"
             steps={[
               { label: "Partner PDFs", note: "Unstructured, scattered" },
               { label: "Python on Databricks", note: "Clean and parse" },
-              { label: "Partner database", note: "Structured PRM records" },
+              { label: "Partner database", note: "One record per partner" },
               { label: "Network graph", note: "Mapped in Gephi" },
             ]}
           />
@@ -333,9 +350,10 @@ export default function Home() {
         {/* ================= Section C: Technology ================= */}
         <section className="page wrap section" id="projects" aria-labelledby="projects-title" data-page="C1" data-name="Technology">
           <SectionFront letter="C" name="Technology" id="projects-title" title="Technology">
-            Hackathon builds, coursework and personal projects. Each one has a full write-up on its own page.
+            Competition entries and class projects, all built in teams. Each one gets a full write-up on its own page.
           </SectionFront>
 
+          <div className="proj-block">
           <Link href={`/work/${lead.slug}`} className="feature-lead">
             {lead.cover && (
               <div className="halftone feature-img">
@@ -352,8 +370,7 @@ export default function Home() {
             </div>
           </Link>
 
-          <div className="explainers">
-            <Flow
+          <Flow
               title="Paytient, from consultation to report"
               steps={[
                 { label: "Consultation audio", note: "Hands-free" },
@@ -362,6 +379,10 @@ export default function Home() {
                 { label: "Medical report", note: "Plus a patient chatbot" },
               ]}
             />
+          </div>
+
+          <div className="proj-pair">
+            <FeatureCard p={features[0]} />
             <BarChart
               title="Food Security Index model: fit by scope"
               max={1}
@@ -373,6 +394,16 @@ export default function Home() {
               caption="R² on 187 countries over 20 years. The Human Development Index was the strongest single predictor."
               source="World Bank, FAO, Economist Impact"
             />
+          </div>
+
+          <div className="features">
+            {features.slice(1, -1).map((p) => (
+              <FeatureCard key={p.slug} p={p} />
+            ))}
+          </div>
+
+          <div className="proj-pair">
+            <FeatureCard p={features[features.length - 1]} />
             <Flow
               className="vertical"
               title="IM-CONNECTED: reading a medicine label"
@@ -383,44 +414,6 @@ export default function Home() {
                 { label: "Drug lookup", note: "FDA, NIH, RxNav, OpenFDA, then OpenAI" },
               ]}
             />
-          </div>
-
-          <div className="features">
-            {features.map((p, i) => (
-              <Link key={p.slug} href={`/work/${p.slug}`} className="feature">
-                {p.cover ? (
-                  <div className="halftone feature-img">
-                    <Image src={p.cover} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px" />
-                  </div>
-                ) : (
-                  <div className="feature-img feature-plate" aria-hidden="true">
-                    <span className="plate-kicker">Page C{i + 3}</span>
-                    <span className={`plate-title${p.title.length > 11 ? " plate-long" : ""}`}>{p.title}</span>
-                    <span className="plate-rule" />
-                    <span className="plate-sub">{p.tags.slice(0, 3).join(" · ")}</span>
-                  </div>
-                )}
-                <p className="kicker">{p.myRole} · {p.year}</p>
-                <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-                {teammates(p.slug) && <p className="credit-line">With {teammates(p.slug)}.</p>}
-                <span className="continued">Continued on page C{i + 3} →</span>
-              </Link>
-            ))}
-            {features.length % 3 !== 0 && (
-              <a className="feature editors-note" href="https://github.com/Yano789" target="_blank" rel="noreferrer">
-                <div className="feature-img feature-plate" aria-hidden="true">
-                  <Brand name="github" />
-                  <span className="plate-title">The archive</span>
-                  <span className="plate-rule" />
-                  <span className="plate-sub">github.com/Yano789</span>
-                </div>
-                <p className="kicker">Editor&rsquo;s note</p>
-                <h3>More in the archive</h3>
-                <p>Coursework, labs and smaller experiments live on GitHub.</p>
-                <span className="continued">Visit the archive →</span>
-              </a>
-            )}
           </div>
         </section>
 
@@ -446,7 +439,7 @@ export default function Home() {
               <ul className="figures figures-tight" aria-label="School record in figures">
                 <li><span className="fig-num">5</span><span className="fig-label">schools</span></li>
                 <li><span className="fig-num">4</span><span className="fig-label">countries</span></li>
-                <li><span className="fig-num">97</span><span className="fig-label">high-school grade</span></li>
+                <li><span className="fig-num">97</span><span className="fig-label">high-school average</span></li>
                 <li><span className="fig-num">1st</span><span className="fig-label">of 38, class of 2022</span></li>
               </ul>
               </div>
@@ -487,9 +480,7 @@ export default function Home() {
               <h3>A semester of AI in Madrid</h3>
               <PressFigure slot={slots.madrid} fig="Fig. 9." />
               <p>
-                From January to May 2026, Perdices swapped Upper Changi for IE University&rsquo;s Computer Science and Artificial
-                Intelligence programme in Madrid: a semester of classes in English, with the city&rsquo;s Spanish as the daily
-                homework.
+                From January to May 2026 Perdices left Upper Changi for an exchange semester at IE University in Madrid, studying Computer Science and Artificial Intelligence. His Spanish is still at beginner level.
               </p>
             </article>
             <aside className="field-notes">
@@ -508,7 +499,7 @@ export default function Home() {
                 <li>
                   <span className="fn-year">Today</span>
                   <span className="fn-title">The broccoli trees</span>
-                  <span className="fn-text">How Jefferson Avenue&rsquo;s clipped trees shade the street and get Berkeley walking.</span>
+                  <span className="fn-text">How the clipped trees on Jefferson Avenue shade the street and get people out walking.</span>
                 </li>
               </ul>
               <p className="fn-source">From Field Study of Buildings and Cities, UC Berkeley.</p>
@@ -543,15 +534,14 @@ export default function Home() {
         {/* ================= Section E: Opinion ================= */}
         <section className="page wrap section" id="opinion" aria-labelledby="opinion-title" data-page="E1" data-name="Opinion">
           <SectionFront letter="E" name="Opinion" id="opinion-title" title="Opinion &amp; Essays">
-            A Computer Science and Design degree at SUTD comes with a humanities spine. Each piece below credits the module it came from.
+            SUTD&rsquo;s Computer Science and Design degree carries humanities modules, and so did a summer at Berkeley. Most pieces below name the class they were written for.
           </SectionFront>
           <div className="opinion">
             <article className="editorial">
               <p className="kicker">The editor&rsquo;s view</p>
               <h3>Why an engineer should read history</h3>
               <p className="dropcap small">
-                Technology never lands on neutral ground: who gains depends on who already holds power. That question runs through
-                the essays opposite, and through the best software Perdices has worked on, which started with the people around it.
+                Who gains from a new technology depends on who already holds power. The essays opposite keep coming back to that idea. So does the best software Perdices has worked on, which started with the people who would use it.
               </p>
               <figure className="quad">
                 <p className="chart-title">Four kinds of power</p>
@@ -592,8 +582,7 @@ export default function Home() {
                   <span role="cell" className="viva-mark yes" aria-label="Yes">✓</span>
                 </div>
                 <figcaption>
-                  Same marks, different understanding. The thought experiment from Perdices&rsquo; group report in Philosophy of
-                  Artificial Intelligence, after Turing&rsquo;s viva voce (1950): a 99.91% accuracy score only fills the first row.
+                  Two students, the same marks, a different grasp of the work. The thought experiment comes from a group report in Philosophy of Artificial Intelligence and borrows Turing&rsquo;s viva voce (1950). Oracle Cop&rsquo;s 99.91% only fills the first row.
                 </figcaption>
               </figure>
               <aside className="cited">
@@ -628,7 +617,7 @@ export default function Home() {
                     </p>
                   ) : (
                     <p className="op-module">
-                      <span>Learned in</span> {e.module}. <em>Cites {e.cites}.</em>
+                      <span>Written for</span> {e.module}. <em>Cites {e.cites}.</em>
                       {"coauthors" in e && e.coauthors ? <> Group report with {e.coauthors}.</> : null}
                     </p>
                   )}
@@ -641,7 +630,7 @@ export default function Home() {
         {/* ================= Section F: Sports ================= */}
         <section className="page wrap section" id="sports" aria-labelledby="sports-title" data-page="F1" data-name="Sports">
           <SectionFront letter="F" name="Sports" id="sports-title" title="Sports">
-            Off the keyboard: volleyball, golf, and two university games.
+            Volleyball and golf at SUTD, and two Singapore University Games.
           </SectionFront>
           <div className="sports-photos">
             <PressFigure slot={slots.spike} fig="Fig. 11." />
@@ -653,9 +642,7 @@ export default function Home() {
               <p className="kicker">Volleyball · 2024 to 2025</p>
               <h3>Perdices named Vice President of SUTD Volleyball</h3>
               <p>
-                As vice president of the SUTD Volleyball Club, Perdices managed the club&rsquo;s recreational sessions three times
-                a week, every Tuesday, Friday and Sunday, all year round. The intro sessions drew 80 people, and about 40 kept coming. He represented SUTD at the 2024 Singapore University Games, staffed the club&rsquo;s booth at the Fifth Row
-                Showcase and Open House, and was back on court as a player at SUniG 2025.
+                As vice president of the SUTD Volleyball Club, Perdices ran the club&rsquo;s recreational sessions on Tuesdays, Fridays and Sundays, all year round. The intro sessions drew 80 people. About 40 kept coming. He represented SUTD at the 2024 Singapore University Games and staffed the club&rsquo;s booth at the Fifth Row Showcase and at Open House. In 2025 he went back to the Games as a player.
               </p>
               <ul className="figures figures-tight rec-figures" aria-label="Recreational sessions in figures">
                 <li><span className="fig-num">3</span><span className="fig-label">sessions a week: Tuesday, Friday, Sunday</span></li>
@@ -665,10 +652,9 @@ export default function Home() {
             </article>
             <article className="match">
               <p className="kicker">Golf · 2025 to now</p>
-              <h3>Keeping score: Secretary of the Golf Interest Group</h3>
+              <h3>Perdices made Secretary of SUTD golf group</h3>
               <p>
-                As Secretary of SUTD&rsquo;s Golf Interest Group since 2025, Perdices helped manage the club&rsquo;s virtual golf
-                simulator and guided members on their swing and form at the range. The handicap is not for publication.
+                Perdices has been Secretary of SUTD&rsquo;s Golf Interest Group since 2025. He helped manage the club&rsquo;s virtual golf simulator and guided members on their swing and form at the range. His handicap is not for publication.
               </p>
               <PressFigure slot={slots.putt} fig="Fig. 14." />
             </article>
@@ -722,7 +708,7 @@ export default function Home() {
         {/* ================= Section G: Arts ================= */}
         <section className="page wrap section" id="arts" aria-labelledby="arts-title" data-page="G1" data-name="Arts">
           <SectionFront letter="G" name="Arts" id="arts-title" title="Arts &amp; Entertainment">
-            Reviews, listings, and the occasional encore.
+            Six shows with the SUTD Bands Club, and where they played.
           </SectionFront>
           <div className="arts fill-cols">
             <article className="review">
@@ -730,9 +716,9 @@ export default function Home() {
               <h3>On stage with the SUTD Bands Club</h3>
               <PressFigure slot={slots.stage} fig="Fig. 15." />
               <p>
-                Six shows between problem sets, from Camp Rock in first year to SpringHeads 2025.
+                Perdices played six shows with the Bands Club, from Camp Rock in his first year to SpringHeads 2025.
               </p>
-              <p className="review-verdict">Verdict: would book again.</p>
+              <p className="review-verdict">Would book again.</p>
               <div className="ticket" aria-hidden="true">
                 <span className="ticket-head">SUTD Bands Club</span>
                 <span className="ticket-main">Admit one</span>
@@ -760,7 +746,7 @@ export default function Home() {
         {/* ================= Section H: Society ================= */}
         <section className="page wrap section" id="society" aria-labelledby="society-title" data-page="H1" data-name="Society">
           <SectionFront letter="H" name="Society" id="society-title" title="Honours &amp; Community">
-            Awards and recognition, announced with the usual ceremony, and the work that came before them.
+            Awards and recognition, and the community work behind them.
           </SectionFront>
           <div className="honours-wrap fill-cols">
             <div>
@@ -780,8 +766,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="research-note">
-                <strong>On the research:</strong> the Best Research Presenter award was for &ldquo;{research.title},&rdquo; a
-                study of whether more time on screens means taking longer to fall asleep, done with Ethan Ong.
+                <strong>On the research.</strong> The Best Research Presenter award was for &ldquo;{research.title}.&rdquo; Perdices and Ethan Ong asked whether more screen time means taking longer to fall asleep.
               </p>
             </div>
             <div className="honours-side">
@@ -820,7 +805,7 @@ export default function Home() {
         {/* ================= Section I: Comics ================= */}
         <section className="page wrap section" id="comics" aria-labelledby="comics-title" data-page="I1" data-name="Comics">
           <SectionFront letter="I" name="Comics" id="comics-title" title="The Funny Pages">
-            A strip about every developer&rsquo;s favourite way to spend an afternoon.
+            Six hours to automate a five-minute job. A strip.
           </SectionFront>
           <Comic />
           <aside className="corrections">
@@ -830,8 +815,7 @@ export default function Home() {
               pictured.
             </p>
             <p>
-              The Sports pages describe Perdices&rsquo; golf handicap as &ldquo;not for publication.&rdquo; Following a review,
-              the Paper can confirm it remains not for publication.
+              The Sports pages gave Perdices&rsquo; golf handicap as &ldquo;not for publication.&rdquo; The Paper has checked. It is still not for publication.
             </p>
             <p>
               An earlier edition described Perdices as fluent in three languages. He is fluent in English; his Spanish and Cebuano are at beginner level. His Python is unaffected.
@@ -842,7 +826,7 @@ export default function Home() {
         {/* ================= Section J: Puzzles ================= */}
         <section className="page wrap section" id="puzzles" aria-labelledby="puzzles-title" data-page="J1" data-name="Puzzles">
           <SectionFront letter="J" name="Puzzles" id="puzzles-title" title="The Yano Crossword">
-            Every answer is somewhere in this paper. Tap a square, type, and press Check when you&rsquo;re done.
+            Every answer appears somewhere in this edition. Tap a square, type, and press Check when you finish.
           </SectionFront>
           <Crossword />
         </section>

@@ -13,10 +13,10 @@ export const person = {
   nickname: "Yano",
   headline: "ASEAN Scholar and CFA Research Challenge national finalist",
   intro:
-    "I study Computer Science and Design at SUTD and work where data, software and design meet: machine learning models, AI apps, and tools that take repetitive work off people’s plates.",
+    "I study Computer Science and Design at SUTD. I build machine learning models, AI apps and small tools that automate repetitive work.",
   location: "Singapore",
   timeZone: "Asia/Singapore",
-  availability: "Open to roles in Singapore and remote, on-site or hybrid.",
+  availability: "Open to on-site or hybrid roles in Singapore, and to remote work.",
   avatar: "/images/avatar.jpg",
   email: "marianoperdices2010@gmail.com",
   calendar: "https://cal.com/mariano-perdices",
@@ -46,21 +46,21 @@ export const experience: Experience[] = [
     end: "Dec 2025",
     place: "Singapore, hybrid",
     points: [
-      "Built internal apps and automated business workflows with Microsoft Power Apps, Power Automate and SharePoint.",
+      "Built internal apps and automated manual workflows with Microsoft Power Apps, Power Automate and SharePoint.",
       "Placed 3rd at FBSG Innovfest as part of the digital transformation team.",
     ],
     skills: ["Power Apps", "Power Automate", "SharePoint", "Excel"],
   },
   {
     org: "Aboitiz Data Innovation",
-    role: "Data Solutions",
+        role: "Data Solutions Intern",
     kind: "Internship",
     start: "Oct 2022",
     end: "Aug 2023",
     place: "Singapore, hybrid",
     points: [
-      "Built a Partner Relationship Management network: wrote Python scripts on Databricks to clean PDFs and convert them into a structured database.",
-      "Mapped multivariable datasets as network graphs in Gephi to make relationships visible to the team.",
+      "Wrote Python scripts on Databricks that cleaned partner PDFs and loaded them into a partner relationship database.",
+      "Mapped the partner data as network graphs in Gephi so the team could see how partners were connected.",
     ],
     skills: ["Python", "pandas", "NumPy", "Databricks", "Gephi", "Team leadership"],
   },
@@ -140,8 +140,8 @@ export const timeline: { range: [number, number]; now: number; rows: { name: str
       name: "Work",
       bars: [
         { label: "Aboitiz", start: 2022.75, end: 2023.6, kind: "work", note: "Data Solutions intern. Python and Databricks pipelines that turned PDFs into a partner database." },
-        { label: "CFA Challenge", start: 2023.75, end: 2024.12, kind: "work", note: "Equity research team. Pitched a contrarian SELL on Sembcorp Industries and reached the national finals." },
-        { label: "FUJIFILM", start: 2025.67, end: 2025.99, kind: "work", note: "Digital Transformation intern. Power Apps and Power Automate; 3rd at FBSG Innovfest." },
+        { label: "CFA Challenge", start: 2023.75, end: 2024.12, kind: "work", note: "Equity research team of four. Argued a contrarian SELL on Sembcorp Industries and reached the national finals." },
+        { label: "FUJIFILM", start: 2025.67, end: 2025.99, kind: "work", note: "Digital Transformation intern. Built Power Apps tools; the team placed 3rd at FBSG Innovfest." },
       ],
     },
     {
@@ -163,7 +163,7 @@ export const timeline: { range: [number, number]; now: number; rows: { name: str
       name: "Leadership",
       bars: [
         { label: "Student body", start: 2020.45, end: 2022.2, kind: "lead", note: "Secretary, then Vice President of the student body at PAREF Springdale." },
-        { label: "Orientation, then RA", start: 2024.27, end: 2025.65, kind: "lead", note: "Orientation Group Leader for Freshmen Orientation 2024, then House Guardian in the SUTD residences, Sep 2024 to Aug 2025." },
+        { label: "Orientation, then RA", start: 2024.27, end: 2025.65, kind: "lead", note: "Led an orientation group in 2024, then served as a House Guardian in the SUTD residences from Sep 2024 to Aug 2025." },
       ],
     },
     {
@@ -208,8 +208,8 @@ export const fixtures = [
 
 /** Campus and community roles outside the classroom. */
 export const campusLife = [
-  { title: "Orientation Group Leader", detail: "Led a group of freshmen through SUTD Freshmen Orientation 2024, for Student Government.", when: "Apr to Sep 2024" },
-  { title: "Open House campus guide", detail: "House Guardian guide at SUTD Open House 2024 and 2025, plus volunteering at the Volleyball Club’s booth.", when: "2024 and 2025" },
+  { title: "Orientation Group Leader", detail: "Led a group of freshmen through Freshmen Orientation 2024 for the Student Government.", when: "Apr to Sep 2024" },
+  { title: "Open House campus guide", detail: "Showed visitors round as a House Guardian guide, and helped at the Volleyball Club’s booth.", when: "2024 and 2025" },
   { title: "Senior House Guardian", detail: "Back in the residences as a senior House Guardian.", when: "Sep 2026 to May 2027" },
   { title: "Marketwatch Club", detail: "Member of SUTD’s investing and markets club.", when: "Jul 2023 to Jan 2024" },
   { title: "Rotaract beach cleanup", detail: "Volunteered with the Rotaract Club.", when: "Oct 2023" },
@@ -232,7 +232,7 @@ export const community = [
     title: "SUGBU Young Leaders",
     when: "2016 to 2021",
     detail:
-      "Five years with a Cebu youth group. Coordinated 200 buckets of relief goods for typhoon-hit towns.",
+      "Five years with a youth group in Cebu. He coordinated 200 buckets of relief goods for typhoon-hit towns.",
   },
   {
     title: "PAREF Springdale student council",
@@ -250,11 +250,11 @@ export const community = [
 /** Essays and papers, used for the Opinion pages. Summaries of Yano's own coursework. */
 export const essays = [
   {
-    title: "A perfect score is not understanding",
+    title: "A high score is not understanding",
     kicker: "Philosophy · 2026",
     source: "Group report on Oracle Cop, a fictional crime-prediction system",
     standfirst:
-      "Oracle Cop claimed 99.91% accuracy. Searle’s Chinese Room shows that right answers alone prove nothing; the real test, as Turing’s viva voce suggests, is whether it can explain why.",
+      "Oracle Cop claimed 99.91% accuracy. The report uses Searle’s Chinese Room to argue that right answers on their own prove nothing, and Turing’s viva voce to propose a better test of whether the system can explain why.",
     module: "02.183 Philosophy of Artificial Intelligence, SUTD",
     coauthors: "Ammond Wong Kar Jun, Wong Wei Han Andre, Sathyanarayanan Balamurugan and Thiha",
     cites: "Turing (1950); Searle (1980)",
@@ -264,7 +264,7 @@ export const essays = [
     kicker: "Philosophy · 2026",
     source: "Perdices’ section of the same report, on consciousness",
     standfirst:
-      "Users thought Oracle Cop was conscious. The causes were design choices: a human-sounding name, live training that looks like learning, and one apparent watcher where there are only separate calculations.",
+      "Users came to believe Oracle Cop was conscious. Perdices blames the design. It had a human-sounding name, its live training looked like learning, and it seemed to have one watcher behind it when there were only separate calculations.",
     module: "02.183 Philosophy of Artificial Intelligence, SUTD",
     coauthors: "Ammond Wong Kar Jun, Wong Wei Han Andre, Sathyanarayanan Balamurugan and Thiha",
     cites: "Chalmers (2023); Birch (2026); Freiman (2022)",
@@ -274,7 +274,7 @@ export const essays = [
     kicker: "Technology · 2024",
     source: "On Artificial Whiteness by Yarden Katz",
     standfirst:
-      "Three myths sell AI: that it sees from nowhere, that it has passed human thought, and that it finds truth on its own. Each moves responsibility away from the people who build it.",
+      "The essay takes apart three myths used to sell AI. It sees from nowhere. It has moved past human thought. It finds truth by itself. Each one, Perdices argues, shifts responsibility away from the people who build it.",
     module: "Technology, Society and Culture, UC Berkeley",
     cites: "Katz (2020)",
   },
@@ -283,7 +283,7 @@ export const essays = [
     kicker: "Books · 2024",
     source: "On Power and Progress by Daron Acemoglu and Simon Johnson",
     standfirst:
-      "Pins power down into four kinds, from persuasion to coercion, and asks which one technology tends to hand to whom.",
+      "Perdices sorts power into four kinds, from persuasion to coercion, and asks which kind technology tends to hand to whom.",
     module: "Technology, Society and Culture, UC Berkeley",
     cites: "Acemoglu and Johnson (2023)",
   },
@@ -292,7 +292,7 @@ export const essays = [
     kicker: "History · 2025",
     source: "A review of Commissioner Lin and the Opium War by Hsin-pao Chang",
     standfirst:
-      "A 1964 history of the Opium War, read as a story of victimhood and as a product of the Vietnam War years it was written in.",
+      "A 1964 history of the Opium War, read two ways. One is as a story of victimhood. The other is as a book shaped by the Vietnam War years in which it was written.",
     module: "02.102 The World Since 1400, SUTD",
     cites: "Chang (1964)",
   },
@@ -301,16 +301,16 @@ export const essays = [
     kicker: "Literature · 2024",
     source: "On The Pillow Book and The Coffin Is Too Big for the Hole",
     standfirst:
-      "Sei Shōnagon and Kuo Pao Kun both look down on others. Read closely, that elitism comes from fear: of fading, of being forgotten, of ending up the same size as everyone else.",
+      "Both The Pillow Book and The Coffin Is Too Big for the Hole look down on other people. The essay traces that snobbery to fear of fading, of being forgotten, and of ending up the same size as everyone else.",
     module: "HASS literature elective, SUTD",
     cites: "Shōnagon (trans. Morris, 1967); Kuo (2005)",
   },
   {
     title: "Veil of Equality",
     kicker: "Fiction · 2024",
-    source: "An original short story, written as a group of four",
+    source: "An original short story by four SUTD students",
     standfirst:
-      "A student opens a glowing book in the library and wakes in Khopeskia, a walled city run on rules, then flees to Plutarchia, a democracy that has voted everyone unlike its majority into a soldier caste.",
+      "A student opens a glowing book in the library and wakes up in Khopeskia, a walled city run on rules. The escape leads to Plutarchia, a democracy whose majority has voted everyone unlike itself into a soldier caste.",
     excerpt:
       "Khopeskia suffocated its citizens with control, while Plutarchia, beneath its facade of freedom, enabled the tyranny of the majority.",
     cover: true,
@@ -321,7 +321,7 @@ export const essays = [
     kicker: "Sociology · 2023",
     source: "A reflection on Durkheim and a class in Cebu",
     standfirst:
-      "A Springdale class bonded first over shared faith (Durkheim’s mechanical solidarity), then split into subject experts who tutored each other (organic solidarity).",
+      "A Springdale class first held together through shared faith, which Durkheim calls mechanical solidarity. Later it divided into subject experts who tutored one another. That is his organic solidarity.",
     module: "First-year HASS, SUTD",
     cites: "Durkheim (1893)",
   },
