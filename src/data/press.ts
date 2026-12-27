@@ -24,15 +24,23 @@ export const slots = {
   innovfest: {
     shot: "FUJIFILM Innovfest",
     brief: "You and the team on stage or with the 3rd-place award at FBSG Innovfest, 2025.",
-    caption: "Third place at FBSG Innovfest, December 2025.",
+    caption: "Third place at FBSG Innovfest, December 2025. Credit to the whole digital transformation team.",
     ratio: "wide",
     src: "/images/press/innovfest-fbsg.jpg",
     focus: "50% 45%",
   },
+  aboitiz: {
+    shot: "At the desk",
+    brief: "Any shot from the Aboitiz Data Innovation office, or a screen of a Gephi network graph.",
+    caption: "With the Aboitiz Data Innovation team.",
+    ratio: "square",
+    src: "/images/press/aboitiz-team.jpg",
+    focus: "22% 40%",
+  },
   hackathon: {
     shot: "Hackathon team",
-    brief: "The Paytient team at the NUS-Guru Generative AI Challenge, ideally mid-pitch.",
-    caption: "Team Paytient pitching at the NUS-Guru Generative AI Challenge, 2025.",
+    brief: "The Paytient team, NUS-Guru Generative AI Challenge (online submission).",
+    caption: "Team Paytient, NUS-Guru Generative AI Challenge, 2025.",
     ratio: "wide",
   },
   cfa: {
@@ -46,7 +54,7 @@ export const slots = {
   campus: {
     shot: "SUTD campus",
     brief: "A wide shot of the SUTD campus or your residence block, ideally at dusk.",
-    caption: "The SUTD campus at Upper Changi, where the residences sit a short walk from the labs.",
+    caption: "The SUTD campus at Upper Changi. The residences are a short walk from the labs.",
     ratio: "wide",
     src: "/images/press/campus-sutd.jpg",
     credit: "SUTD",
@@ -55,7 +63,7 @@ export const slots = {
   springdale: {
     shot: "PAREF Springdale",
     brief: "The school building in Cebu.",
-    caption: "PAREF Springdale School, Cebu. First of 38, class of 2022.",
+    caption: "PAREF Springdale School, Cebu, where he studied from 2010 to 2022.",
     ratio: "wide",
     src: "/images/press/paref-springdale.jpg",
     credit: "PAREF Springdale",
@@ -72,9 +80,9 @@ export const slots = {
   houseGuardian: {
     shot: "House Guardian",
     brief: "You with your residents at a hall event or floor gathering.",
-    caption: "House pride: the team with the HWE 2025 trophy in the SUTD residences.",
+    caption: "A post-House Guardian meal with Zhi Feng, KY and Fareed.",
     ratio: "wide",
-    src: "/images/press/house-trophy.jpg",
+    src: "/images/press/house-guardian-meal.jpg",
     focus: "50% 12%",
   },
   berkeley: {
@@ -89,7 +97,7 @@ export const slots = {
   madrid: {
     shot: "Exchange in Madrid",
     brief: "You in Madrid or on the IE University campus during the exchange.",
-    caption: "Between classes at IE University, Madrid.",
+    caption: "IE University, Madrid.",
     ratio: "portrait",
     src: "/images/press/ie-madrid.jpg",
     credit: "IE University",
@@ -113,8 +121,8 @@ export const slots = {
   },
   golf: {
     shot: "Golf swing",
-    brief: "Your follow-through on a course or range, shot from behind or side-on.",
-    caption: "On the range with the Golf Interest Group.",
+    brief: "Teeing off from the tee box.",
+    caption: "Teeing off from the tee box.",
     ratio: "portrait",
     src: "/images/press/golf-drive.jpg",
     focus: "50% 40%",
@@ -122,7 +130,7 @@ export const slots = {
   putt: {
     shot: "The putt",
     brief: "On the green.",
-    caption: "Lining up a putt with the Golf Interest Group.",
+    caption: "Putting at the SIT Golf Tournament.",
     ratio: "wide",
     src: "/images/press/golf-putt.jpg",
     focus: "50% 45%",
@@ -130,7 +138,7 @@ export const slots = {
   stage: {
     shot: "On stage",
     brief: "You playing guitar under stage lights with the Bands Club.",
-    caption: "On stage with the SUTD Bands Club.",
+    caption: "Mid-set at a Bands Club show.",
     ratio: "portrait",
     src: "/images/press/bands-stage.jpg",
     focus: "62% 40%",
@@ -138,7 +146,7 @@ export const slots = {
   band: {
     shot: "The band",
     brief: "The whole band after a show, instruments in hand.",
-    caption: "After the set at SpringHeads.",
+    caption: "The band after its set at SpringHeads.",
     ratio: "wide",
     src: "/images/press/springheads-band.jpg",
     focus: "50% 45%",
@@ -154,8 +162,19 @@ export const slots = {
   outreach: {
     shot: "Relief drive",
     brief: "SUGBU Young Leaders packing or delivering relief buckets in Cebu.",
-    caption: "Packing relief buckets with SUGBU Young Leaders, Cebu.",
+    caption: "With SUGBU Young Leaders on a relief drive in Cebu.",
     ratio: "wide",
+    src: "/images/press/sugbu-relief.jpg",
+    focus: "50% 75%",
+  },
+  veil: {
+    shot: "Story cover",
+    brief: "Cover for Veil of Equality.",
+    caption: "The cover of Veil of Equality shows the library book that opens onto Khopeskia.",
+    ratio: "wide",
+    src: "/images/press/veil-cover.jpg",
+    focus: "50% 55%",
+    credit: "AI illustration, made with Canva",
   },
   guitar: {
     shot: "The guitar",

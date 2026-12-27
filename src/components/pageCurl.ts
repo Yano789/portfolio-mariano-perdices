@@ -60,6 +60,14 @@ function copyOf(page: HTMLElement): HTMLElement {
     if (!el.closest("svg")) el.removeAttribute("id");
   });
   inner.removeAttribute("id");
+  // Only what is on screen needs copying: drop the page's blocks that start below the fold,
+  // so a long page turns as quickly as a short one.
+  const fold = page.scrollTop + page.clientHeight;
+  const blocks = Array.from(page.children) as HTMLElement[];
+  const copies = Array.from(inner.children);
+  blocks.forEach((el, i) => {
+    if (el.offsetParent === page && el.offsetTop > fold) copies[i]?.remove();
+  });
   inner.setAttribute("aria-hidden", "true");
   inner.classList.add("curl-copy");
   const cs = getComputedStyle(page);

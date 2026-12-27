@@ -20,9 +20,10 @@ export const metadata: Metadata = {
     siteName: person.name,
     locale: "en_US",
     type: "website",
-    images: [{ url: person.avatar, width: 800, height: 800, alt: person.name }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "The Perdices Paper: Mariano Perdices builds where data, software and design meet" }],
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {

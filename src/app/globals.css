@@ -411,6 +411,7 @@ ol {
   top: 0;
   z-index: 50;
   background: color-mix(in srgb, var(--paper) 94%, transparent);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--ink);
@@ -683,6 +684,7 @@ ol {
 }
 .story p {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
   -webkit-hyphens: auto;
   line-height: 1.7;
@@ -1047,6 +1049,7 @@ a:hover .continued {
 }
 .job-body p {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 .job-body p + p {
@@ -1081,6 +1084,7 @@ a:hover .continued {
   margin-top: 0.9rem;
   font-size: var(--step-0);
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 .features {
@@ -1593,9 +1597,6 @@ a:hover .continued {
   .chart-hint {
     display: block;
   }
-  .story p {
-    text-align: left;
-  }
 }
 
 
@@ -2012,6 +2013,7 @@ html {
   overflow-y: hidden;
   scrollbar-width: none;
   cursor: grab;
+  -webkit-user-select: none;
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-x pan-y;
@@ -2459,6 +2461,7 @@ html {
   font-size: 0.98rem;
   line-height: 1.55;
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 
@@ -2502,6 +2505,7 @@ html {
 }
 .dispatch p:not(.kicker) {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
 }
 .campus-side {
@@ -2533,6 +2537,7 @@ html {
 }
 .editorial p:not(.kicker) {
   text-align: justify;
+  -webkit-hyphens: auto;
   hyphens: auto;
   line-height: 1.7;
 }
@@ -3043,6 +3048,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
 .markets-note,
 .dispatch p:not(.kicker) {
   text-align: left;
+  -webkit-hyphens: manual;
   hyphens: manual;
 }
 .job-body .pull {
@@ -3123,6 +3129,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
    ========================================================= */
 .section-front h2 {
   overflow-wrap: break-word;
+  -webkit-hyphens: manual;
   hyphens: manual;
 }
 @media (max-width: 480px) {
@@ -3130,7 +3137,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
   .paper p,
   .story-body p,
   .lead-body p {
-    text-align: left !important;
+    -webkit-hyphens: auto;
     hyphens: auto;
   }
 }
@@ -3249,11 +3256,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
     margin: 0.35rem 1.4rem 0.9rem 0;
   }
 }
-@media (max-width: 820px) {
-  .paper p {
-    text-align: left !important;
-  }
-}
+
 @media (min-width: 1001px) {
   .review > .press-fig {
     float: left;
@@ -3264,11 +3267,7 @@ html[data-edition="evening"] .advert-box .btn.primary {
     display: flow-root;
   }
 }
-@media (max-width: 1100px) {
-  .paper p {
-    text-align: left !important;
-  }
-}
+
 
 /* Skills wire logos: printed in ink like a newspaper's agate marks; the
    brand colour comes through on hover. */
@@ -3641,6 +3640,7 @@ html[data-edition="evening"] .sky-thumb {
   }
   .honour-title {
     overflow-wrap: normal;
+    -webkit-hyphens: auto;
     hyphens: auto;
   }
 }
@@ -3718,6 +3718,7 @@ html[data-edition="evening"] .feature-plate {
 .plate-title.plate-long {
   font-size: clamp(1.3rem, 2vw, 1.75rem);
   line-height: 1.05;
+  -webkit-hyphens: none;
   hyphens: none;
   text-wrap: balance;
 }
@@ -4292,6 +4293,7 @@ html[data-edition="evening"] .feature-plate {
 }
 html.curling,
 html.curling * {
+  -webkit-user-select: none !important;
   user-select: none !important;
   cursor: grabbing;
 }
@@ -4794,6 +4796,368 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
     padding: 1.1rem 1.25rem;
   }
 }
+.op-excerpt {
+  margin: 0.6rem 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--green);
+  font-family: var(--display);
+  font-style: italic;
+  line-height: 1.35;
+}
+.op-cover {
+  margin: 0.5rem 0 0.7rem;
+}
+.credit-line {
+  margin: 0.4rem 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+.honour-team {
+  display: block;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+.feature-lead p.credit-line,
+.feature p.credit-line {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  text-align: left;
+  text-indent: 0;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* =========================================================
+   Newsprint scale (Dec 25): set closer to a real paper's
+   type size. Everything sized in rem shrinks with it.
+   ========================================================= */
+html {
+  font-size: 87.5%;
+}
+:root {
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: clamp(2.25rem, 5.5vw, 4.25rem);
+  --step-hero: clamp(2.75rem, 9vw, 8.5rem);
+}
+@media (max-width: 720px) {
+  html {
+    font-size: 81.25%;
+  }
+}
+.headline {
+  font-size: clamp(2.1rem, 4.6vw, 4.25rem);
+}
+.section-front h2 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+}
+.feature-lead h3 {
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+}
+.contact-title {
+  font-size: clamp(2.1rem, 5.5vw, 3.75rem);
+}
+.cited {
+  margin-top: 1.4rem;
+  padding-top: 0.6rem;
+  border-top: 3px double var(--ink);
+}
+.cited h4 {
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cited ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cited li {
+  padding: 0.3rem 0;
+  border-bottom: 1px dotted var(--rule);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Phones: Fig. 1 sits beside the opening paragraph, and the
+   nameplate runs the full width of the page. */
+.lead-photo {
+  display: none;
+}
+@media (max-width: 720px) {
+  .front-side .plate {
+    display: none;
+  }
+  .story .lead-photo {
+    display: block;
+    float: right;
+    width: 40%;
+    margin: 0.2rem 0 0.6rem 0.9rem;
+  }
+  .story .lead-photo figcaption {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+  .flag {
+    font-size: calc((100vw - 2 * var(--gutter)) / 8.4);
+  }
+  .front-page .kicker {
+    margin-top: 0;
+  }
+}
+
+/* Body copy is justified like a printed column. Zero specificity, so
+   any element that sets its own alignment (centred notes, labels) keeps it. */
+:where(main p, .op-ed p, .story p) {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+}
+:where(main .kicker, main .credit-line, main .op-module, main .filed, main .story-links, main .job-role, main .op-source, main .section-front p) {
+  text-align: left;
+}
+
+/* Phones (Dec 25): photos no longer fill the screen. A photo followed
+   by copy floats at half width with the text running beside it; a photo
+   standing alone stays full width but is cropped to a shorter plate. */
+@media (max-width: 720px) {
+  .press-fig .slot {
+    max-height: 18rem;
+  }
+  .press-fig:not(.lead-photo):has(+ p, + .job-body, + .op-excerpt) {
+    float: right;
+    width: 50%;
+    margin: 0.2rem 0 0.5rem 0.8rem;
+  }
+  .press-fig:not(.lead-photo):has(+ p, + .job-body, + .op-excerpt) .slot {
+    max-height: none;
+  }
+  .press-fig:not(.lead-photo):has(+ p, + .job-body, + .op-excerpt) figcaption {
+    font-size: 0.66rem;
+    line-height: 1.3;
+  }
+  :has(> .press-fig + p, > .press-fig + .job-body, > .press-fig + .op-excerpt) {
+    display: flow-root;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Project cards: the picture or title plate sits beside the copy. */
+  .features .feature {
+    display: block;
+  }
+  .features .feature > .feature-img {
+    float: right;
+    width: 42%;
+    margin: 0.15rem 0 0.4rem 0.8rem;
+  }
+  .features .feature-plate .plate-title {
+    font-size: 1rem;
+  }
+  .features .feature-plate .plate-sub,
+  .features .feature-plate .plate-kicker {
+    font-size: 0.5rem;
+  }
+  .features .feature .continued {
+    clear: both;
+    display: block;
+  }
+  .features .feature {
+    display: flow-root;
+  }
+  .press-fig .slot {
+    width: 100%;
+  }
+  .community-grid > * + *,
+  .business > * + *,
+  .dispatch + .dispatch {
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+  }
+}
+.feature-lead p.credit-line {
+  font-size: 0.68rem !important;
+  text-align: left !important;
+}
+@media (min-width: 721px) {
+  .explainers {
+    align-items: stretch;
+  }
+  .explainers > .bar-chart {
+    display: flex;
+    flex-direction: column;
+  }
+  .explainers > .bar-chart ul {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+}
+.xw-note {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--rule);
+  background: var(--paper-raised);
+}
+.xw-note h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--display);
+  font-size: 1rem;
+}
+.xw-note p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.sports-pull {
+  font-size: 1.1rem;
+}
+.rec-figures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+.rec-figures .fig-label {
+  font-size: 0.72rem;
+}
+@media (min-width: 1001px) {
+  /* Extra height from the tall sidebar goes to the dispatch row, where the
+     photos absorb it, so the field notes close the column at the foot. */
+  .dispatches {
+    grid-template-rows: 1fr auto;
+  }
+  .dispatches > .field-notes {
+    align-self: end;
+  }
+}
+@media (min-width: 1001px) {
+  .dispatches > .dispatch {
+    align-self: stretch;
+  }
+  .dispatches > .dispatch > .press-fig .slot {
+    aspect-ratio: auto;
+    min-height: 18rem;
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  .campus-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .campus-side > :nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .campus-side > .press-fig {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .front-side .stats {
+    grid-template-columns: 1fr;
+  }
+  .front-side .plate .slot {
+    max-height: 22rem;
+  }
+}
+/* Phones: a readability floor for small print (captions, credits, labels). */
+@media (max-width: 720px) {
+  .press-fig figcaption,
+  .story .lead-photo figcaption,
+  .press-fig:not(.lead-photo):has(+ p, + .job-body, + .op-excerpt) figcaption,
+  figcaption,
+  .credit-line,
+  .feature p.credit-line,
+  .op-module,
+  .photo-credit {
+    font-size: max(11px, 0.82rem) !important;
+    line-height: 1.4;
+  }
+  .kicker,
+  .fn-year,
+  .rec-when,
+  .flow-n,
+  .chart-source,
+  .fig-label,
+  th,
+  .inside-page,
+  .sky-kicker {
+    font-size: max(10px, 0.75rem);
+  }
+  .features .feature-plate .plate-sub,
+  .features .feature-plate .plate-kicker {
+    font-size: 8px;
+  }
+}
+
+@media (min-width: 1001px) {
+  .arts.fill-cols .review > .press-fig {
+    float: none;
+    width: 100%;
+    margin: 0 0 0.8rem;
+  }
+  .arts.fill-cols .review > .press-fig .slot {
+    aspect-ratio: auto;
+    min-height: 15rem;
+  }
+}
+
+/* Round 2 (Dec 26): tablet and desktop clean-up. */
+@media (min-width: 721px) {
+  /* The back page keeps clear of the turn tabs, like every other page. */
+  .paper > .page-back > .contact > .wrap {
+    padding-left: max(var(--gutter), 4.25rem);
+    padding-right: max(var(--gutter), 4.25rem);
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  /* Floated pictures inside fill-cols rows: let the copy wrap round them. */
+  .fill-cols > .job-lead,
+  .fill-cols > .review {
+    display: flow-root;
+  }
+  .fill-cols > .job-lead > .press-fig,
+  .fill-cols > .review > .press-fig {
+    display: block;
+  }
+  .fill-cols > .job-lead > .press-fig .slot,
+  .fill-cols > .review > .press-fig .slot {
+    flex: none;
+  }
+  /* Front: Fig. 1 fills its column beside In Brief. */
+  .front-side .plate .slot {
+    width: 100%;
+  }
+}
+@media (min-width: 721px) {
+  /* Short pages (the strip, the back page) sit in the middle of the sheet, not at the top of a blank one. */
+  .paper > #comics,
+  .paper > .page-back {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Auto margins centre the content but never push it above the top of a short screen. */
+  .paper > #comics > :first-child,
+  .paper > .page-back > :first-child {
+    margin-top: auto;
+  }
+  .paper > #comics > :last-child,
+  .paper > .page-back > :last-child {
+    margin-bottom: auto;
+  }
+}
 
 /* Business with one internship: the lead story and Markets share the row. */
 .business.business-solo {
@@ -4820,4 +5184,624 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
   .business.business-solo .job-lead > .press-fig .slot {
     width: 100%;
   }
+}
+.cert-note {
+  margin-top: 1.4rem;
+  padding: 0.9rem 0 0;
+  border-top: 3px double var(--ink);
+}
+.cert-note h4 {
+  margin: 0.25rem 0 0.3rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.cert-note p:last-child {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Round 5 (Dec 26): legibility. */
+:focus-visible {
+  outline-width: 2px;
+}
+.ticket .ticket-head,
+.ticket .ticket-no {
+  color: var(--ink-soft);
+}
+.ticket .ticket-main {
+  color: color-mix(in srgb, var(--green) 75%, var(--ink));
+}
+/* Opinion on wide screens: essays may run on into the next column, as in print, so both columns end level. */
+@media (min-width: 1001px) {
+  .op-eds .op-ed {
+    break-inside: auto;
+  }
+  .op-eds .op-ed .kicker,
+  .op-eds .op-ed h3,
+  .op-eds .op-ed .op-source,
+  .op-eds .op-ed .op-cover,
+  .op-eds .op-ed blockquote,
+  .op-eds .op-ed .op-module {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  .op-eds .op-ed p {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+/* =========================================================
+   Résumé edition (/resume): the whole paper on one sheet,
+   set to print on A4 or Letter.
+   ========================================================= */
+.rs {
+  min-height: 100vh;
+  padding: 1.5rem var(--gutter) 3rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.rs-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 52rem;
+  margin: 0 auto 1rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.rs-back {
+  color: var(--ink-soft);
+}
+.rs-sheet {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 2.25rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised, var(--paper));
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.rs-head {
+  text-align: center;
+  padding-bottom: 0.9rem;
+  border-bottom: 3px double var(--ink);
+}
+.rs-motto {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+.rs-name {
+  margin: 0.2rem 0 0.3rem;
+  font-family: var(--font-flag), var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  line-height: 1;
+}
+.rs-line {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+.rs-line a {
+  color: inherit;
+}
+.rs-dek {
+  max-width: 40rem;
+  margin: 0.7rem auto 0;
+  font-style: italic;
+}
+.rs-cols {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0 1.75rem;
+  margin-top: 0.4rem;
+}
+.rs-cols > section + section {
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule);
+}
+.rs h2 {
+  margin: 1rem 0 0.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+.rs h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+.rs-item {
+  margin-bottom: 0.55rem;
+  break-inside: avoid;
+}
+.rs-item p,
+.rs-cols p {
+  margin: 0.1rem 0 0;
+}
+.rs-meta,
+.rs-meta-inline {
+  font-style: italic;
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-family: var(--body, inherit);
+  font-size: 0.85rem;
+}
+.rs ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+}
+.rs-list {
+  list-style: none;
+  padding-left: 0 !important;
+}
+.rs-list li {
+  margin-bottom: 0.2rem;
+}
+.rs-foot {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+@media (max-width: 720px) {
+  .rs-sheet {
+    padding: 1.25rem 1rem;
+  }
+  .rs-cols {
+    grid-template-columns: 1fr;
+  }
+  .rs-cols > section + section {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 12mm;
+  }
+  html {
+    font-size: 10.5px !important;
+  }
+  .rs {
+    padding: 0;
+    background: #fff;
+    color: #000;
+  }
+  .rs-tools,
+  .grain {
+    display: none !important;
+  }
+  .rs-sheet {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: #fff;
+  }
+  .rs a {
+    text-decoration: none;
+  }
+}
+.rs p,
+.rs li {
+  text-align: left !important;
+}
+.rs-line {
+  text-align: center !important;
+}
+.rs h2,
+.rs h3 {
+  font-weight: 700;
+}
+
+/* Back-page index of skills */
+.skill-index {
+  max-width: 52rem;
+  margin: 1.75rem auto 0;
+}
+.skill-index-note {
+  margin: 0.4rem 0 0.6rem;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-align: center !important;
+}
+.skill-index ul {
+  columns: 3;
+  column-gap: 1.5rem;
+  column-rule: 1px solid var(--rule);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-index li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  break-inside: avoid;
+  padding: 0.12rem 0;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+.si-skill {
+  font-family: var(--display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.si-dots {
+  flex: 1;
+  min-width: 0.75rem;
+  border-bottom: 1px dotted var(--ink-faint);
+  transform: translateY(-0.25em);
+}
+.si-refs {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-align: right;
+}
+.si-refs a {
+  color: var(--green);
+  text-decoration: none;
+}
+.si-refs a:hover,
+.si-refs a:focus-visible {
+  text-decoration: underline;
+}
+@media (max-width: 720px) {
+  .skill-index ul {
+    columns: 2;
+    column-gap: 1rem;
+  }
+  .skill-index li {
+    font-size: max(11px, 0.85rem);
+  }
+  .si-refs {
+    font-size: max(10px, 0.72rem);
+  }
+}
+@media (max-width: 360px) {
+  .skill-index ul {
+    columns: 1;
+  }
+}
+@media (max-width: 480px) {
+  .skill-index ul {
+    columns: 1;
+  }
+}
+/* Phones: the map is drawn at half size, so set the place names larger and let the caption carry the dates. */
+@media (max-width: 720px) {
+  .route-map .rm-name {
+    font-size: 27px;
+    stroke-width: 6px;
+  }
+  .route-map .rm-note {
+    display: none;
+  }
+}
+/* Phones, round 8: the two school plates share a row, and the field notes read at body size. */
+@media (max-width: 720px) {
+  .school-plates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+  .school-plates .press-fig .slot {
+    aspect-ratio: 4 / 3;
+  }
+  .fn-text {
+    font-size: max(12px, 0.92rem);
+    line-height: 1.4;
+  }
+}
+/* Write-ups on phones: screenshots two to a row, like a contact sheet. */
+@media (max-width: 720px) and (min-width: 340px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+  .gallery figcaption {
+    font-size: max(11px, 0.78rem);
+  }
+}
+/* Touch targets: small controls get an invisible 44px hit area. */
+.edition-toggle {
+  position: relative;
+}
+.edition-toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+/* "Clip" button in each section tab */
+.clip-link {
+  margin-left: auto;
+  margin-right: 1rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--paper) 45%, transparent);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.clip-link:hover,
+.clip-link:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media print {
+  .clip-link {
+    display: none;
+  }
+}
+.section-tab {
+  align-items: center;
+}
+.section-tab .clip-link + .section-tab-name {
+  margin-left: 0;
+}
+/* Fold covers (~280px): a narrower photo leaves the lead paragraph a usable measure. */
+@media (max-width: 340px) {
+  .story .lead-photo {
+    width: 34%;
+    margin-left: 0.7rem;
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  /* Second Business story beside Markets: the photo grows, but no taller than a portrait plate. */
+  .business .job:not(.job-lead) > .press-fig {
+    flex: none;
+  }
+  .business .job:not(.job-lead) > .press-fig .slot {
+    flex: none;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+}
+
+/* =========================================================
+   Technology: every story and its diagram share one ruled box
+   ========================================================= */
+.proj-block,
+.proj-pair,
+#projects .features {
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.proj-block {
+  padding: 1.25rem;
+}
+.proj-block .feature-lead {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--ink);
+}
+.proj-block .flow,
+.proj-pair .flow,
+.proj-pair .bar-chart {
+  margin: 0;
+  border: 0;
+}
+.proj-block .flow {
+  margin: 0 -1.25rem -1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+.proj-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.proj-pair > .feature {
+  padding: 1.25rem;
+  border: 0;
+  border-right: 1px solid var(--ink);
+}
+.proj-pair > .flow,
+.proj-pair > .bar-chart {
+  padding: 1.25rem;
+}
+.proj-pair > .bar-chart {
+  display: flex;
+  flex-direction: column;
+}
+.proj-pair > .bar-chart ul {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+#projects .features {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#projects .features .feature {
+  padding: 1.25rem;
+  border: 0;
+}
+#projects .features .feature + .feature {
+  border-left: 1px solid var(--ink);
+}
+#projects .proj-pair:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .proj-pair,
+  #projects .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-pair > .feature {
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  #projects .features .feature + .feature {
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  #projects .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #projects .features .feature + .feature {
+    border-top: 0;
+    border-left: 1px solid var(--ink);
+  }
+  #projects .features .feature {
+    padding: 1rem;
+  }
+}
+@media (max-width: 720px) {
+  .proj-block,
+  .proj-pair > .feature,
+  .proj-pair > .flow,
+  .proj-pair > .bar-chart,
+  #projects .features .feature {
+    padding: 0.9rem;
+  }
+  .proj-block .flow {
+    margin: 0 -0.9rem -0.9rem;
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+  .proj-block .feature-lead {
+    padding-bottom: 0.9rem;
+  }
+  .proj-block,
+  .proj-pair,
+  #projects .features {
+    margin-bottom: 0.9rem;
+  }
+}
+@media (max-width: 720px) {
+  .proj-pair > .feature {
+    display: flow-root;
+  }
+  .proj-pair > .feature > .feature-img {
+    float: right;
+    width: 42%;
+    margin: 0.15rem 0 0.4rem 0.8rem;
+  }
+  .proj-pair .feature-plate .plate-title {
+    font-size: 1rem;
+  }
+  .proj-pair .feature-plate .plate-sub,
+  .proj-pair .feature-plate .plate-kicker {
+    font-size: 0.5rem;
+  }
+  .proj-pair > .feature .continued {
+    clear: both;
+    display: block;
+  }
+}
+
+/* Phones: four-step diagrams sit two by two, read left to right, then down. */
+@media (max-width: 720px) {
+  .flow.flow .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.4rem;
+  }
+  .flow.flow .flow-steps .flow-step {
+    flex: none;
+    min-width: 0;
+  }
+  .flow.flow .flow-steps .flow-step:nth-child(even)::before {
+    left: -1.3rem;
+    top: 50%;
+    width: 1rem;
+    height: 0;
+    border: 0;
+    border-top: 1.5px solid var(--ink);
+  }
+  .flow.flow .flow-steps .flow-step:nth-child(even)::after {
+    left: -0.45rem;
+    top: calc(50% - 0.3rem);
+    border: 0.3rem solid transparent;
+    border-left: 0.4rem solid var(--ink);
+    border-right: 0;
+  }
+  .flow.flow .flow-steps .flow-step:nth-child(odd)::before {
+    left: 50%;
+    top: calc(-1rem + 1px);
+    width: calc(100% + 1.4rem);
+    height: 0.5rem;
+    border: 0;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .flow.flow .flow-steps .flow-step:nth-child(odd)::after {
+    left: calc(50% - 0.3rem + 0.5px);
+    top: -0.5rem;
+    border: 0.3rem solid transparent;
+    border-top: 0.45rem solid var(--ink);
+    border-bottom: 0;
+  }
+  .flow.flow .flow-steps .flow-step:first-child::before,
+  .flow.flow .flow-steps .flow-step:first-child::after {
+    content: none;
+  }
+  .flow.flow .flow-label {
+    font-size: 0.95rem;
+  }
+  .flow.flow .flow-note {
+    font-size: 0.8rem;
+  }
+}
+
+/* =========================================================
+   Blocky pages: every module on a section page is one ruled box
+   ========================================================= */
+.page.section > :not(.section-front):not(.press-fig) {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.page.section > .flow,
+.page.section > .comic {
+  border-top: 1px solid var(--ink);
+}
+.page.section > .features,
+.page.section > .proj-pair {
+  padding: 0;
+}
+.page.section > :last-child {
+  margin-bottom: 0;
+}
+.page.section > .press-fig {
+  margin: 0 0 1.25rem;
+  padding: 0.6rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+@media (max-width: 720px) {
+  .page.section > :not(.section-front):not(.press-fig) {
+    margin-bottom: 0.9rem;
+    padding: 0.9rem;
+  }
+  .page.section > .features,
+  .page.section > .proj-pair {
+    padding: 0;
+  }
+}
+.page.section > .corrections {
+  max-width: none;
+  width: auto;
+  margin-left: 0;
+  margin-right: 0;
 }

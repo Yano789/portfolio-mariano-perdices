@@ -15,7 +15,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  const images = project.cover ? [{ url: project.cover, alt: project.title }] : undefined;
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: { title: project.title, description: project.summary, type: "article", images },
+    twitter: { card: images ? "summary_large_image" : "summary", title: project.title, description: project.summary },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -62,7 +69,7 @@ export default async function ProjectPage({ params }: Props) {
                 style={{ width: "100%", height: "auto" }}
               />
             </div>
-            <figcaption><strong>Fig. 1.</strong> {project.title}, from the project&rsquo;s presentation.</figcaption>
+            <figcaption><strong>Fig. 1.</strong> A slide from the {project.title} presentation.</figcaption>
           </figure>
         )}
 
@@ -74,6 +81,12 @@ export default async function ProjectPage({ params }: Props) {
               {s.list && <ul>{s.list.map((li) => <li key={li}>{li}</li>)}</ul>}
             </section>
           ))}
+          {!project.team && project.teamNote && (
+            <section data-reveal>
+              <h2>The team</h2>
+              <p>Built with {project.teamNote}.</p>
+            </section>
+          )}
           {project.team && (
             <section data-reveal>
               <h2>The team</h2>
@@ -96,14 +109,14 @@ export default async function ProjectPage({ params }: Props) {
                 <div className="halftone">
                   <Image
                     src={src}
-                    alt={`${project.title} screen ${i + 1}`}
+                    alt={`${project.title}, image ${i + 1}`}
                     width={1600}
                     height={900}
                     sizes="(max-width: 640px) 100vw, 560px"
                     style={{ width: "100%", height: "auto" }}
                   />
                 </div>
-                <figcaption><strong>Fig. {i + 2}.</strong> Screen {i + 1}.</figcaption>
+                <figcaption><strong>Fig. {i + 2}.</strong> {project.title}, from the project materials.</figcaption>
               </figure>
             ))}
           </div>
@@ -117,13 +130,13 @@ export default async function ProjectPage({ params }: Props) {
                 <span className="kicker">{p.myRole} · {p.year}</span>
                 <span className="more-title">{p.title}</span>
                 <span className="more-summary">{p.summary}</span>
-                <span className="continued">Turn to page C{projects.indexOf(p) + 2} →</span>
+                <span className="continued">Continued on page C{projects.indexOf(p) + 2} →</span>
               </Link>
             ))}
           </div>
         </aside>
       </main>
-      <Contact />
+      <Contact showIndex={false} />
     </>
   );
 }
