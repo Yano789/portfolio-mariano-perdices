@@ -54,7 +54,7 @@ const stats = [
 
 /** The paper's sections, in order. Drives the front-page index and the mobile page turner. */
 const sections = [
-  { id: "work", letter: "B", name: "Business", hook: "Power Apps at FUJIFILM, and third place at Innovfest" },
+  { id: "work", letter: "B", name: "Business", hook: "FUJIFILM Power Apps, and third place in Innovfest" },
   { id: "projects", letter: "C", name: "Technology", hook: "Six projects, from a clinic chatbot to cosmetics search" },
   { id: "campus", letter: "D", name: "Campus", hook: "Letters from Berkeley and Madrid, and the road from Cebu" },
   { id: "opinion", letter: "E", name: "Opinion", hook: "Why an engineer should read history" },
@@ -187,7 +187,7 @@ export default function Home() {
               <span className="hl-line">builds where data, software <em>and design</em> meet</span>
             </h1>
             <p className="deck">
-              Top of his batch in Cebu, now a final-year ASEAN Scholar at SUTD. Two internships, six projects and a CFA national final so far. He graduates in 2027 and wants a job in data, AI or software.
+              Top of his batch in Cebu, now a final-year SUTD ASEAN Scholar. Two internships, six projects and a CFA national final so far. He graduates in 2027 and wants a job in data, AI or software.
             </p>
             <div className="byline">
               <span>By <strong>Yano</strong>, staff writer</span>
@@ -198,7 +198,7 @@ export default function Home() {
               <div className="story columns-3">
                 <PressFigure slot={slots.headshot} fig="Fig. 1." className="plate lead-photo" />
                 <p className="dropcap">
-                  Hi, I&rsquo;m <strong>Yano</strong>, a final-year Computer Science and Design student at SUTD. Lately I have built a food-security model, a scanner that reads medicine labels and a chatbot for clinics.
+                  Hi, I&rsquo;m <strong>Yano</strong>, a final-year SUTD student in Computer Science and Design. Lately I have built a food-security model, a scanner that reads medicine labels and a chatbot for clinics.
                 </p>
                 <p>
                   I grew up in Cebu and moved to Singapore at 18. I took a diploma at PSB and a data internship at Aboitiz, then won an ASEAN Scholarship to SUTD and interned at FUJIFILM. I graduate in 2027 and want a data, AI or software role. {person.availability}
@@ -263,7 +263,7 @@ export default function Home() {
         {/* ================= Section B: Business ================= */}
         <section className="page wrap section" id="work" aria-labelledby="work-title" data-page="B1" data-name="Business">
           <SectionFront letter="B" name="Business" id="work-title" title="Business">
-            Two internships, two years apart. At Aboitiz in 2022 he turned partner PDFs into a database. At FUJIFILM in 2025 he built apps to replace manual work.
+            Two internships, two years apart. In 2022 he turned Aboitiz’s partner PDFs into a database. In 2025 he built FUJIFILM apps to replace manual work.
           </SectionFront>
 
           <div className="business fill-cols">
@@ -273,13 +273,13 @@ export default function Home() {
                 {fujifilm.start} to {fujifilm.end} · {fujifilm.place}
               </p>
               <h3>
-                FUJIFILM digital team takes third at Innovfest
+                FUJIFILM digital team takes third in Innovfest
               </h3>
               <p className="job-role">{fujifilm.role}, <em>{fujifilm.org}</em></p>
               <PressFigure slot={slots.innovfest} fig="Fig. 2." />
               <div className="job-body">
                 <p className="dropcap small">
-                  FUJIFILM Business Innovation&rsquo;s digital transformation team placed third at FBSG Innovfest, the company&rsquo;s innovation competition, in December 2025. Perdices, an intern on the team, built internal apps in Power Apps and automated workflows with Power Automate and SharePoint.
+                  FUJIFILM Business Innovation&rsquo;s digital transformation team placed third in FBSG Innovfest, the company&rsquo;s innovation competition, in December 2025. Perdices, an intern on the team, built internal apps in Power Apps and automated workflows with Power Automate and SharePoint.
                 </p>
                 <p className="pull small-pull">
                   &ldquo;Success isn&rsquo;t about trying to be the smartest person in the room or outperforming everyone around
@@ -299,7 +299,7 @@ export default function Home() {
               <PressFigure slot={slots.aboitiz} fig="Fig. 3." />
               <div className="job-body">
                 <p className="dropcap small">
-                  At the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices wrote Python on Databricks to turn partner PDFs into a database, then mapped it in Gephi.
+                  Working for the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices wrote Python on Databricks to turn partner PDFs into a database, then mapped it in Gephi.
                 </p>
               </div>
               <p className="filed">Filed under: {aboitiz.skills.join(", ")}</p>
@@ -480,7 +480,7 @@ export default function Home() {
               <h3>A semester of AI in Madrid</h3>
               <PressFigure slot={slots.madrid} fig="Fig. 9." />
               <p>
-                From January to May 2026 Perdices left Upper Changi for an exchange semester at IE University in Madrid, studying Computer Science and Artificial Intelligence. His Spanish is still at beginner level.
+                From January to May 2026 Perdices left Upper Changi for an IE University exchange semester in Madrid, studying Computer Science and Artificial Intelligence. His Spanish is still beginner level.
               </p>
             </article>
             <aside className="field-notes">
@@ -488,7 +488,7 @@ export default function Home() {
               <ul>
                 <li>
                   <span className="fn-year">1934 to 1963</span>
-                  <span className="fn-title">Security at its finest</span>
+                  <span className="fn-title">Maximum security</span>
                   <span className="fn-text">Alcatraz, the prison that held Al Capone, now one of the Bay&rsquo;s biggest draws.</span>
                 </li>
                 <li>
@@ -534,7 +534,7 @@ export default function Home() {
         {/* ================= Section E: Opinion ================= */}
         <section className="page wrap section" id="opinion" aria-labelledby="opinion-title" data-page="E1" data-name="Opinion">
           <SectionFront letter="E" name="Opinion" id="opinion-title" title="Opinion &amp; Essays">
-            SUTD&rsquo;s Computer Science and Design degree carries humanities modules, and so did a summer at Berkeley. Most pieces below name the class they were written for.
+            SUTD&rsquo;s Computer Science and Design degree carries humanities modules, and so did a Berkeley summer. Most pieces below name the class they were written for.
           </SectionFront>
           <div className="opinion">
             <article className="editorial">
@@ -630,7 +630,7 @@ export default function Home() {
         {/* ================= Section F: Sports ================= */}
         <section className="page wrap section" id="sports" aria-labelledby="sports-title" data-page="F1" data-name="Sports">
           <SectionFront letter="F" name="Sports" id="sports-title" title="Sports">
-            Volleyball and golf at SUTD, and two Singapore University Games.
+            SUTD volleyball and golf, and two Singapore University Games.
           </SectionFront>
           <div className="sports-photos">
             <PressFigure slot={slots.spike} fig="Fig. 11." />
@@ -642,11 +642,11 @@ export default function Home() {
               <p className="kicker">Volleyball · 2024 to 2025</p>
               <h3>Perdices named Vice President of SUTD Volleyball</h3>
               <p>
-                As vice president of the SUTD Volleyball Club, Perdices ran the club&rsquo;s recreational sessions on Tuesdays, Fridays and Sundays, all year round. The intro sessions drew 80 people. About 40 kept coming. He represented SUTD at the 2024 Singapore University Games and staffed the club&rsquo;s booth at the Fifth Row Showcase and at Open House. In 2025 he went back to the Games as a player.
+                As vice president of the SUTD Volleyball Club, Perdices ran the club&rsquo;s recreational sessions on Tuesdays, Fridays and Sundays, all year round. The intro sessions drew 80 people. About 40 kept coming. He represented SUTD at the 2024 Singapore University Games and staffed the club&rsquo;s booth for the Fifth Row Showcase and Open House. In 2025 he went back to the Games as a player.
               </p>
               <ul className="figures figures-tight rec-figures" aria-label="Recreational sessions in figures">
                 <li><span className="fig-num">3</span><span className="fig-label">sessions a week: Tuesday, Friday, Sunday</span></li>
-                <li><span className="fig-num">80</span><span className="fig-label">at the intro sessions</span></li>
+                <li><span className="fig-num">80</span><span className="fig-label">drawn to intro sessions</span></li>
                 <li><span className="fig-num">40</span><span className="fig-label">or so kept coming after that</span></li>
               </ul>
             </article>
@@ -654,7 +654,7 @@ export default function Home() {
               <p className="kicker">Golf · 2025 to now</p>
               <h3>Perdices made Secretary of SUTD golf group</h3>
               <p>
-                Perdices has been Secretary of SUTD&rsquo;s Golf Interest Group since 2025. He helped manage the club&rsquo;s virtual golf simulator and guided members on their swing and form at the range. He also played in the SIT Golf Tournament. His handicap is not for publication.
+                Perdices has been Secretary of SUTD&rsquo;s Golf Interest Group since 2025. He helped manage the club&rsquo;s virtual golf simulator and guided members on their swing and form on the range. He also played in the SIT Golf Tournament. His handicap is not for publication.
               </p>
               <PressFigure slot={slots.putt} fig="Fig. 14." />
             </article>
@@ -785,8 +785,8 @@ export default function Home() {
             <h3 className="col-head">In the community</h3>
             <ul className="figures" aria-label="Community work in figures">
               <li><span className="fig-num">200</span><span className="fig-label">buckets of relief goods to typhoon-hit towns</span></li>
-              <li><span className="fig-num">500</span><span className="fig-label">at SUGBU charity events</span></li>
-              <li><span className="fig-num">1,000</span><span className="fig-label">at school events during COVID</span></li>
+              <li><span className="fig-num">500</span><span className="fig-label">reached by SUGBU charity events</span></li>
+              <li><span className="fig-num">1,000</span><span className="fig-label">joined school events during COVID</span></li>
               <li><span className="fig-num">5</span><span className="fig-label">years with SUGBU Young Leaders, Cebu</span></li>
             </ul>
             <div className="community-grid fill-cols">
@@ -818,7 +818,7 @@ export default function Home() {
               The Sports pages gave Perdices&rsquo; golf handicap as &ldquo;not for publication.&rdquo; The Paper has checked. It is still not for publication.
             </p>
             <p>
-              An earlier edition described Perdices as fluent in three languages. He is fluent in English; his Spanish and Cebuano are at beginner level. His Python is unaffected.
+              An earlier edition described Perdices as fluent in three languages. He is fluent in English; his Spanish and Cebuano are beginner level. His Python is unaffected.
             </p>
           </aside>
         </section>

@@ -12,7 +12,7 @@ type Selected = { label: string; note: string };
 
 const defaultSelected: Selected = {
   label: "Now",
-  note: "Final stretch of Computer Science and Design at SUTD, graduating in 2027. Select any bar to see what happened when.",
+  note: "Final stretch of SUTD’s Computer Science and Design degree, graduating in 2027. Select any bar to see what happened when.",
 };
 
 export function Timeline() {

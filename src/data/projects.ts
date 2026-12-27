@@ -138,7 +138,7 @@ export const projects: Project[] = [
     sections: [
       {
         heading: "The problem",
-        body: "At SUTD, class schedules, campus events and fifth-row (co-curricular) activities sit on different platforms. Kairo pulls them into one app and syncs the class timetable automatically, so students no longer hop between sites.",
+        body: "SUTD’s class schedules, campus events and fifth-row (co-curricular) activities all sit on different platforms. Kairo pulls them into one app and syncs the class timetable automatically, so students no longer hop between sites.",
       },
       {
         heading: "Features",
@@ -163,7 +163,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Recognition",
-        body: "Kairo won an Honourable Mention in Singtel’s Information Systems and Programming Award at SUTD, June 2025.",
+        body: "Kairo won an Honourable Mention in Singtel’s Information Systems and Programming Award, presented through SUTD in June 2025.",
       },
     ],
   },
@@ -176,7 +176,7 @@ export const projects: Project[] = [
       "Image search for make-up. Upload a photo of a product and GlamScan names the type, then finds similar-looking products and ranks them by how close the shade is.",
     tags: ["CLIP", "FAISS", "Computer vision", "Python"],
     link: { label: "Source on GitHub", href: "https://github.com/Yano789/GlamScan" },
-    teamNote: "my groupmates at IE University",
+    teamNote: "my IE University groupmates",
     sections: [
       {
         heading: "My part",
@@ -214,7 +214,7 @@ export const projects: Project[] = [
       },
       {
         heading: "How we prepared",
-        body: "Most of the work happened at the whiteboards in SUTD’s Data Analytics lab. Our faculty advisor, Douglas Streeter Rolph, coached us on valuation and on presenting research as a clear story. Our industry mentor, Melvin (TJ) Tan, pushed us to question our own analysis and showed us how far we still had to go.",
+        body: "Most of the work happened around the whiteboards in SUTD’s Data Analytics lab. Our faculty advisor, Douglas Streeter Rolph, coached us on valuation and on presenting research as a clear story. Our industry mentor, Melvin (TJ) Tan, pushed us to question our own analysis and showed us how far we still had to go.",
       },
     ],
   },

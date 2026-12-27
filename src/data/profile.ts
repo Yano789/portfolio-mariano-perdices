@@ -5,7 +5,7 @@ export const site = {
   url: "https://mariano-perdices.vercel.app",
   title: "Mariano Perdices",
   description:
-    "Mariano (Yano) Perdices. Computer Science and Design student at SUTD, ASEAN Scholar, and CFA Research Challenge national finalist. Data, AI and software projects.",
+    "Mariano (Yano) Perdices. SUTD Computer Science and Design student, ASEAN Scholar, and CFA Research Challenge national finalist. Data, AI and software projects.",
 };
 
 export const person = {
@@ -13,7 +13,7 @@ export const person = {
   nickname: "Yano",
   headline: "ASEAN Scholar and CFA Research Challenge national finalist",
   intro:
-    "I study Computer Science and Design at SUTD. I build machine learning models, AI apps and small tools that automate repetitive work.",
+    "I study Computer Science and Design in Singapore, at SUTD. I build machine learning models, AI apps and small tools that automate repetitive work.",
   location: "Singapore",
   timeZone: "Asia/Singapore",
   availability: "Open to on-site or hybrid roles in Singapore, and to remote work.",
@@ -47,7 +47,7 @@ export const experience: Experience[] = [
     place: "Singapore, hybrid",
     points: [
       "Built internal apps and automated manual workflows with Microsoft Power Apps, Power Automate and SharePoint.",
-      "Placed 3rd at FBSG Innovfest as part of the digital transformation team.",
+      "Placed 3rd in FBSG Innovfest as part of the digital transformation team.",
     ],
     skills: ["Power Apps", "Power Automate", "SharePoint", "Excel"],
   },
@@ -105,9 +105,9 @@ export const education = [
 ];
 
 export const honors = [
-  { title: "Singtel Information Systems and Programming Award, Honourable Mention, for Kairo", by: "Singtel, at SUTD", year: "2025", team: "kairo" },
+  { title: "Singtel Information Systems and Programming Award, Honourable Mention, for Kairo", by: "Singtel and SUTD", year: "2025", team: "kairo" },
   { title: "CFA Institute Research Challenge, national finalist", by: "CFA Institute", year: "2024", team: "cfa-research-challenge" },
-  { title: "CFA Institute Research Challenge, 1st place in SUTD’s internal selection", by: "CFA Institute, at SUTD", year: "2023", team: "cfa-research-challenge" },
+  { title: "CFA Institute Research Challenge, 1st place in SUTD’s internal selection", by: "CFA Institute and SUTD", year: "2023", team: "cfa-research-challenge" },
   { title: "ASEAN Undergraduate Scholarship", by: "SUTD", year: "2023" },
   { title: "Bene Award", by: "PAREF Springdale School", year: "2022" },
   { title: "Best Research Presenter", by: "PAREF Springdale School", year: "2022", with: "Ethan Ong" },
@@ -141,7 +141,7 @@ export const timeline: { range: [number, number]; now: number; rows: { name: str
       bars: [
         { label: "Aboitiz", start: 2022.75, end: 2023.6, kind: "work", note: "Data Solutions intern. Python and Databricks pipelines that turned PDFs into a partner database." },
         { label: "CFA Challenge", start: 2023.75, end: 2024.12, kind: "work", note: "Equity research team of four. Argued a contrarian SELL on Sembcorp Industries and reached the national finals." },
-        { label: "FUJIFILM", start: 2025.67, end: 2025.99, kind: "work", note: "Digital Transformation intern. Built Power Apps tools; the team placed 3rd at FBSG Innovfest." },
+        { label: "FUJIFILM", start: 2025.67, end: 2025.99, kind: "work", note: "Digital Transformation intern. Built Power Apps tools; the team came 3rd in FBSG Innovfest." },
       ],
     },
     {
@@ -162,21 +162,21 @@ export const timeline: { range: [number, number]; now: number; rows: { name: str
     {
       name: "Leadership",
       bars: [
-        { label: "Student body", start: 2020.45, end: 2022.2, kind: "lead", note: "Secretary, then Vice President of the student body at PAREF Springdale." },
+        { label: "Student body", start: 2020.45, end: 2022.2, kind: "lead", note: "Secretary, then Vice President of the PAREF Springdale student body." },
         { label: "Orientation, then RA", start: 2024.27, end: 2025.65, kind: "lead", note: "Led an orientation group in 2024, then served as a House Guardian in the SUTD residences from Sep 2024 to Aug 2025." },
       ],
     },
     {
       name: "Stage",
       bars: [
-        { label: "Bands Club", start: 2023.7, end: 2025.15, kind: "lead", note: "Performed with the SUTD Bands Club at Camp Rock, SpringHeads 2024 and 2025, Night Fiesta and more." },
+        { label: "Bands Club", start: 2023.7, end: 2025.15, kind: "lead", note: "Performed with the SUTD Bands Club in Camp Rock, SpringHeads 2024 and 2025, Night Fiesta and more." },
       ],
     },
     {
       name: "Clubs",
       bars: [
         { label: "Volleyball VP", start: 2024.0, end: 2025.0, kind: "lead", note: "Vice President of the SUTD Volleyball Club. Managed the recreational sessions three times a week, year-round." },
-        { label: "Golf", start: 2025.0, end: 2026.9, kind: "lead", note: "Secretary of the SUTD Golf Interest Group. Helped manage the virtual golf simulator and guided members at the range." },
+        { label: "Golf", start: 2025.0, end: 2026.9, kind: "lead", note: "Secretary of the SUTD Golf Interest Group. Helped manage the virtual golf simulator and guided members on the range." },
       ],
     },
   ],
@@ -209,7 +209,7 @@ export const fixtures = [
 /** Campus and community roles outside the classroom. */
 export const campusLife = [
   { title: "Orientation Group Leader", detail: "Led a group of freshmen through Freshmen Orientation 2024 for the Student Government.", when: "Apr to Sep 2024" },
-  { title: "Open House campus guide", detail: "Showed visitors round as a House Guardian guide, and helped at the Volleyball Club’s booth.", when: "2024 and 2025" },
+  { title: "Open House campus guide", detail: "Showed visitors round as a House Guardian guide, and helped run the Volleyball Club’s booth.", when: "2024 and 2025" },
   { title: "Senior House Guardian", detail: "Back in the residences as a senior House Guardian.", when: "Sep 2026 to May 2027" },
   { title: "Marketwatch Club", detail: "Member of SUTD’s investing and markets club.", when: "Jul 2023 to Jan 2024" },
   { title: "Rotaract beach cleanup", detail: "Volunteered with the Rotaract Club.", when: "Oct 2023" },
@@ -243,7 +243,7 @@ export const community = [
   {
     title: "Rotaract Club beach cleanup",
     when: "Oct 2023",
-    detail: "First-term volunteering at SUTD with the Rotaract Club.",
+    detail: "First-term volunteering with the SUTD Rotaract Club.",
   },
 ];
 
