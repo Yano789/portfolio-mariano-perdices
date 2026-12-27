@@ -6,14 +6,14 @@ export function Contact({ showIndex = true }: { showIndex?: boolean }) {
   return (
     <footer className="contact" id="contact">
       <div className="wrap">
-        <div className="advert" data-progress>
-          <p className="advert-label">Advertisement</p>
-          <div className="advert-box" data-reveal>
-            <p className="advert-kicker">Situations wanted</p>
+        <div className="wanted" data-progress>
+          <p className="wanted-label">Advertisement</p>
+          <div className="wanted-box" data-reveal>
+            <p className="wanted-kicker">Situations wanted</p>
             <h2 className="contact-title">
               Let&rsquo;s work on something <em>together.</em>
             </h2>
-            <p className="advert-rule" aria-hidden="true">✦ ✦ ✦</p>
+            <p className="wanted-rule" aria-hidden="true">✦ ✦ ✦</p>
             <p>{person.availability} Email is the quickest way to reach me, or you can book a 30-minute call.</p>
             <div className="actions">
               <a className="btn primary" href={`mailto:${person.email}`}>
@@ -23,7 +23,7 @@ export function Contact({ showIndex = true }: { showIndex?: boolean }) {
               <a className="btn ghost" href={person.calendar} target="_blank" rel="noreferrer"><Brand name="calendar" />Book a call</a>
               <a className="btn ghost" href="/resume">One-page résumé</a>
             </div>
-            <p className="advert-small">Apply in confidence. Replies within a day or two.</p>
+            <p className="wanted-small">Apply in confidence. Replies within a day or two.</p>
           </div>
         </div>
         {showIndex && <SkillIndex />}
