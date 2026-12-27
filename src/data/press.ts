@@ -27,7 +27,7 @@ export const slots = {
   innovfest: {
     shot: "FUJIFILM Innovfest",
     brief: "You and the team on stage or with the 3rd-place award at FBSG Innovfest, 2025.",
-    caption: "Third place in FBSG Innovfest, December 2025. Credit to the whole digital transformation team.",
+    caption: "Third place, FBSG Innovfest, December 2025. Credit to the whole digital transformation team.",
     ratio: "wide",
     src: "/images/press/innovfest-fbsg.jpg",
     size: [1280, 1117],
@@ -144,7 +144,7 @@ export const slots = {
   putt: {
     shot: "The putt",
     brief: "On the green.",
-    caption: "Putting in the SIT Golf Tournament.",
+    caption: "Putting during the SIT Golf Tournament.",
     ratio: "wide",
     src: "/images/press/golf-putt.jpg",
     size: [854, 1280],

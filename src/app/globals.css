@@ -4621,25 +4621,6 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
     align-self: start;
   }
 }
-@media (min-width: 1001px) {
-  .opinion {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-  }
-  .op-eds {
-    columns: 2;
-    column-gap: 0;
-    column-rule: 1px solid var(--rule);
-  }
-  .op-ed {
-    break-inside: avoid;
-    padding: 0 1.5rem 1.1rem 1.75rem;
-    margin-bottom: 1.1rem;
-  }
-  .op-ed h3 {
-    font-size: 1.3rem;
-  }
-}
-
 /* Society: honours side column */
 .honours-side {
   display: grid;
@@ -4765,35 +4746,6 @@ html.anim .page.live .field-notes li:nth-child(3) { transition-delay: 0.7s; }
   }
   .dispatches > .dispatch > .press-fig .slot {
     flex: 1 0 auto;
-  }
-}
-/* Tablet: Opinion runs full width, editorial and op-eds each set in two columns. */
-@media (min-width: 721px) and (max-width: 1000px) {
-  .opinion {
-    grid-template-columns: 1fr;
-  }
-  .editorial {
-    padding-right: 0;
-    columns: 2;
-    column-gap: 2rem;
-    column-rule: 1px solid var(--rule);
-  }
-  .editorial > * {
-    break-inside: avoid;
-  }
-  .op-eds {
-    border-left: 0;
-    border-top: 1px solid var(--ink);
-    columns: 2;
-    column-gap: 0;
-    column-rule: 1px solid var(--rule);
-  }
-  .op-eds {
-    margin: 0 -1.25rem;
-  }
-  .op-ed {
-    break-inside: avoid;
-    padding: 1.1rem 1.25rem;
   }
 }
 .op-excerpt {
@@ -5212,25 +5164,6 @@ html {
 }
 .ticket .ticket-main {
   color: color-mix(in srgb, var(--green) 75%, var(--ink));
-}
-/* Opinion on wide screens: essays may run on into the next column, as in print, so both columns end level. */
-@media (min-width: 1001px) {
-  .op-eds .op-ed {
-    break-inside: auto;
-  }
-  .op-eds .op-ed .kicker,
-  .op-eds .op-ed h3,
-  .op-eds .op-ed .op-source,
-  .op-eds .op-ed .op-cover,
-  .op-eds .op-ed blockquote,
-  .op-eds .op-ed .op-module {
-    break-inside: avoid;
-    break-after: avoid;
-  }
-  .op-eds .op-ed p {
-    orphans: 3;
-    widows: 3;
-  }
 }
 
 /* =========================================================
@@ -5821,4 +5754,216 @@ html {
 }
 .press-fig:has(> .slot.whole) {
   flex: none !important;
+}
+
+/* Column widths follow the copy: the longer the story, the wider its block. */
+@media (min-width: 1001px) {
+  .business.fill-cols { grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr) minmax(0, 1.2fr); }
+  .campus-list { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .dispatches { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.45fr); }
+  .sports.fill-cols { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr) minmax(0, 1.2fr); }
+}
+@media (min-width: 901px) {
+  #projects .features { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  #projects .proj-pair { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  #projects .proj-pair:last-child { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .community-grid.fill-cols { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1.1fr); }
+}
+
+/* =========================================================
+   Tiles: each module is a framed block, rows of blocks end level,
+   and lines never strand a single word.
+   ========================================================= */
+.paper h2, .paper h3, .paper h4, .paper .section-front p, .paper blockquote {
+  text-wrap: balance;
+}
+.paper p, .paper li, .paper figcaption, .paper dd, .paper td, .paper .s {
+  text-wrap: pretty;
+}
+.sports {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.sports > * {
+  margin: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--ink);
+}
+.page.section > .sports,
+.page.section > .opinion {
+  padding: 0;
+  border: 0;
+}
+#opinion .opinion > .editorial,
+#opinion .op-eds > * {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+#opinion .op-eds {
+  display: grid;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row dense;
+  gap: 1rem;
+  columns: auto;
+}
+.op-eds > .op-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (min-width: 721px) {
+  #opinion .op-eds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #opinion .op-eds > :has(.op-cover) { grid-row: span 2; }
+  #opinion .opinion > .editorial { display: flex; flex-direction: column; justify-content: space-between; }
+}
+#opinion .opinion {
+  gap: 1rem;
+  align-items: stretch;
+}
+#opinion .op-eds { border: 0; }
+@media (min-width: 721px) and (max-width: 1000px) {
+  #opinion .opinion { grid-template-columns: minmax(0, 1fr); }
+  #opinion .opinion > .editorial { display: block; columns: 2; column-gap: 2rem; }
+  #opinion .opinion > .editorial > * { break-inside: avoid; }
+}
+@media (min-width: 1001px) {
+  #opinion .opinion { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
+}
+
+/* Campus dispatches: three columns of tiles that close on one line. */
+#campus .dispatches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  gap: 1rem;
+  align-items: stretch;
+}
+.page.section#campus > .dispatches { padding: 0; border: 0; }
+#campus .dispatches > *,
+#campus .dispatch-col > * {
+  grid-column: auto;
+  grid-row: auto;
+  margin: 0;
+  align-self: stretch;
+}
+#campus .dispatches > .dispatch,
+#campus .dispatches > .campus-side,
+#campus .dispatch-col > * {
+  padding: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.dispatch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#campus .dispatch-col > .dispatch { flex: 1 0 auto; }
+#campus .dispatch-col .field-notes ul { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+#campus .campus-side { display: flex; flex-direction: column; justify-content: space-between; }
+@media (min-width: 721px) {
+  #campus .dispatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #campus .dispatches > .campus-side {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (min-width: 1001px) {
+  #campus .dispatches { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.25fr); }
+  #campus .dispatches > .campus-side { grid-column: auto; display: flex; align-items: stretch; }
+}
+
+.sports .scoreboard { border: 1px solid var(--ink); margin: 0; padding: 0.9rem; }
+@media (min-width: 721px) {
+  .sports .fixtures { grid-column: auto; margin: 0; padding: 0.9rem; border: 1px solid var(--ink); }
+  .sports .match { display: flex; flex-direction: column; }
+  .sports .rec-figures { margin-top: auto; }
+}
+@media (max-width: 720px) {
+  .sports .fixtures { margin: 0; padding: 0.9rem; border: 1px solid var(--ink); }
+}
+
+/* A diagram beside its story runs the full height of the block. */
+@media (min-width: 901px) {
+  #projects .proj-pair:last-child > .flow { display: flex; flex-direction: column; }
+  #projects .proj-pair:last-child > .flow .flow-steps { flex: 1; justify-content: space-between; }
+  #projects .proj-pair:last-child > .flow .flow-step { flex: 1 0 auto; justify-content: center; }
+}
+
+/* The tower photo takes up whatever height its column has to spare. */
+@media (min-width: 1001px) {
+  #campus .dispatch > .press-fig.stretch { flex: 1 1 0 !important; min-height: 12rem; }
+  #campus .dispatches > .dispatch > .press-fig.stretch { min-height: 22rem; }
+  #campus .press-fig.stretch .slot { flex: 1 1 0; min-height: 0; aspect-ratio: auto; position: relative; }
+  #campus .press-fig.stretch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+
+@media (min-width: 1001px) {
+  .business.fill-cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr); }
+  .honours-wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
+.sports .scoreboard { display: flex; flex-direction: column; }
+#sports .sports > * { margin: 0; padding: 0.9rem; border: 1px solid var(--ink); }
+#sports .sports > .tile { display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 721px) {
+  #sports .sports { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #sports .sports > .team-tile { grid-column: span 6; order: -1; }
+  #sports .sports > .match, #sports .sports > .golf-tile, #sports .sports > .scoreboard { grid-column: span 6; }
+}
+@media (min-width: 1001px) {
+  #sports .sports > .match, #sports .sports > .golf-tile { grid-column: span 3; }
+}
+.sports .scoreboard table { flex: 1; height: 100%; }
+
+/* Front page: a ragged standfirst (justified display type gaps badly), and
+   the contact links close the lead column. */
+.paper .deck { text-align: left; text-wrap: pretty; }
+.paper p, .paper .fn-text, .paper figcaption { hyphens: auto; -webkit-hyphens: auto; }
+.community-item p { text-align: left; }
+.op-tile { font-size: 1.6rem !important; }
+@media (min-width: 721px) {
+  .front-grid > .story { display: flex; flex-direction: column; }
+  .front-grid > .story > :last-child { margin-top: auto; }
+}
+
+/* Sports on wide screens: two team photos, then two stories beside the two golf shots. */
+@media (min-width: 1001px) {
+  #sports .sports { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 1.2fr); }
+  #sports .sports > .team-tile, #sports .sports > .scoreboard { grid-column: span 2; }
+  #sports .sports > .match, #sports .sports > .golf-tile { grid-column: auto; }
+}
+@media (min-width: 721px) {
+  .honours-side { align-content: space-between; justify-content: space-between; }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  #campus .dispatch > .press-fig.stretch { flex: 1 1 0 !important; min-height: 20rem; }
+  #campus .press-fig.stretch .slot { flex: 1 1 0; min-height: 0; aspect-ratio: auto; position: relative; }
+  #campus .press-fig.stretch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* Phones: no narrow wrap-around columns beside small pictures. */
+@media (max-width: 600px) {
+  .arts .review > .press-fig, .op-ed .op-cover { float: none !important; width: 100% !important; max-width: none !important; margin: 0 0 0.75rem !important; }
+}
+
+@media (min-width: 1001px) {
+  #opinion .opinion { grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); }
+  #sports .sports { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(0, 1.35fr); }
+  #opinion .op-tile { font-size: 2rem !important; }
+}
+
+#campus .dispatch:has(> .press-fig.stretch) { display: flex; flex-direction: column; }
+@media (min-width: 721px) {
+  #campus .dispatch > .press-fig.stretch { display: flex; flex-direction: column; }
+}
+@media (min-width: 1001px) {
+  #opinion .opinion { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
+  /* Narrow columns read better ragged than justified with wide gaps. */
+  #sports .match p:not(.kicker) { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 }

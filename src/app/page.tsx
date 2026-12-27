@@ -54,12 +54,12 @@ const stats = [
 
 /** The paper's sections, in order. Drives the front-page index and the mobile page turner. */
 const sections = [
-  { id: "work", letter: "B", name: "Business", hook: "FUJIFILM Power Apps, and third place in Innovfest" },
+  { id: "work", letter: "B", name: "Business", hook: "Third place for FUJIFILM\u2019s digital team" },
   { id: "projects", letter: "C", name: "Technology", hook: "Six projects, from a clinic chatbot to cosmetics search" },
   { id: "campus", letter: "D", name: "Campus", hook: "Letters from Berkeley and Madrid, and the road from Cebu" },
-  { id: "opinion", letter: "E", name: "Opinion", hook: "Why an engineer should read history" },
-  { id: "sports", letter: "F", name: "Sports", hook: "A volleyball VP and two University Games" },
-  { id: "arts", letter: "G", name: "Arts", hook: "Six shows with the SUTD Bands Club, reviewed" },
+  { id: "opinion", letter: "E", name: "Opinion", hook: "A 99.91% score that proves little" },
+  { id: "sports", letter: "F", name: "Sports", hook: "80 turned up to volleyball. About 40 stayed" },
+  { id: "arts", letter: "G", name: "Arts", hook: "Six shows, from Camp Rock to SpringHeads" },
   { id: "society", letter: "H", name: "Society", hook: "Top of the batch, and 200 buckets of relief goods" },
   { id: "puzzles", letter: "J", name: "Puzzles", hook: "The Yano Crossword: every answer is in this paper" },
   { id: "comics", letter: "I", name: "Comics", hook: "" },
@@ -187,7 +187,7 @@ export default function Home() {
               <span className="hl-line">builds where data, software <em>and design</em> meet</span>
             </h1>
             <p className="deck">
-              Top of his batch in Cebu, now a final-year SUTD ASEAN Scholar. Two internships, six projects and a CFA national final so far. He graduates in 2027 and wants a job in data, AI or software.
+              He has built a food-security model, a scanner that reads medicine labels and a chatbot for clinics. Two internships and a CFA national final later, he wants a job in data, AI or software.
             </p>
             <div className="byline">
               <span>By <strong>Yano</strong>, staff writer</span>
@@ -198,10 +198,10 @@ export default function Home() {
               <div className="story columns-3">
                 <PressFigure slot={slots.headshot} fig="Fig. 1." className="plate lead-photo" />
                 <p className="dropcap">
-                  Hi, I&rsquo;m <strong>Yano</strong>, a final-year SUTD student in Computer Science and Design. Lately I have built a food-security model, a scanner that reads medicine labels and a chatbot for clinics.
+                  Hi, I&rsquo;m <strong>Yano</strong>, a final-year SUTD student in Computer Science and Design and an ASEAN Scholar. Before that, I was top of my batch in Cebu.
                 </p>
                 <p>
-                  I grew up in Cebu and moved to Singapore at 18. I took a diploma at PSB and a data internship at Aboitiz, then won an ASEAN Scholarship to SUTD and interned at FUJIFILM. I graduate in 2027 and want a data, AI or software role. {person.availability}
+                  I moved to Singapore at 18, took a diploma at PSB and a data internship at Aboitiz, then won an ASEAN Scholarship to SUTD and interned at FUJIFILM. I graduate in 2027 and want a data, AI or software role. {person.availability}
                 </p>
                 <RouteMap className="front-map" />
                 <p className="story-links">
@@ -273,13 +273,13 @@ export default function Home() {
                 {fujifilm.start} to {fujifilm.end} · {fujifilm.place}
               </p>
               <h3>
-                FUJIFILM digital team takes third in Innovfest
+                Third place for FUJIFILM&rsquo;s digital team
               </h3>
               <p className="job-role">{fujifilm.role}, <em>{fujifilm.org}</em></p>
               <PressFigure slot={slots.innovfest} fig="Fig. 2." />
               <div className="job-body">
                 <p className="dropcap small">
-                  FUJIFILM Business Innovation&rsquo;s digital transformation team placed third in FBSG Innovfest, the company&rsquo;s innovation competition, in December 2025. Perdices, an intern on the team, built internal apps in Power Apps and automated workflows with Power Automate and SharePoint.
+                  FUJIFILM Business Innovation&rsquo;s digital transformation team finished third in FBSG Innovfest, the company&rsquo;s innovation competition, in December 2025. Perdices, an intern on the team, built internal apps in Power Apps and automated workflows with Power Automate and SharePoint.
                 </p>
                 <p className="pull small-pull">
                   &ldquo;Success isn&rsquo;t about trying to be the smartest person in the room or outperforming everyone around
@@ -302,6 +302,16 @@ export default function Home() {
                   Working for the AI arm of one of the Philippines&rsquo; oldest conglomerates, Perdices wrote Python on Databricks to turn partner PDFs into a database, then mapped it in Gephi.
                 </p>
               </div>
+              <Flow
+                className="vertical"
+                title="From partner PDFs to a network map"
+                steps={[
+                  { label: "Partner PDFs", note: "Unstructured, scattered" },
+                  { label: "Python on Databricks", note: "Clean and parse" },
+                  { label: "Partner database", note: "One record per partner" },
+                  { label: "Network graph", note: "Mapped in Gephi" },
+                ]}
+              />
               <p className="filed">Filed under: {aboitiz.skills.join(", ")}</p>
             </article>
 
@@ -335,16 +345,6 @@ export default function Home() {
               </div>
             </aside>
           </div>
-          <Flow
-            className="business-flow"
-            title="Aboitiz: from partner PDFs to a network map"
-            steps={[
-              { label: "Partner PDFs", note: "Unstructured, scattered" },
-              { label: "Python on Databricks", note: "Clean and parse" },
-              { label: "Partner database", note: "One record per partner" },
-              { label: "Network graph", note: "Mapped in Gephi" },
-            ]}
-          />
         </section>
 
         {/* ================= Section C: Technology ================= */}
@@ -466,21 +466,14 @@ export default function Home() {
           </div>
 
           <div className="dispatches">
+            <div className="dispatch-col">
             <article className="dispatch">
               <p className="kicker">Dispatch · Berkeley, California · Summer 2024</p>
               <h3>Reading a city by walking it</h3>
-              <PressFigure slot={slots.berkeley} fig="Fig. 8." />
+              <PressFigure slot={slots.berkeley} fig="Fig. 8." className="stretch" crop />
               <p>
                 Two courses and a lot of walking: field reports on Alcatraz, Oakland&rsquo;s First Baptist Church and the clipped
                 &ldquo;broccoli trees&rdquo; of Jefferson Avenue.
-              </p>
-            </article>
-            <article className="dispatch">
-              <p className="kicker">Dispatch · Madrid · Spring 2026</p>
-              <h3>A semester of AI in Madrid</h3>
-              <PressFigure slot={slots.madrid} fig="Fig. 9." />
-              <p>
-                From January to May 2026 Perdices left Upper Changi for an IE University exchange semester in Madrid, studying Computer Science and Artificial Intelligence. His Spanish is still beginner level.
               </p>
             </article>
             <aside className="field-notes">
@@ -504,6 +497,15 @@ export default function Home() {
               </ul>
               <p className="fn-source">From Field Study of Buildings and Cities, UC Berkeley.</p>
             </aside>
+            </div>
+            <article className="dispatch">
+              <p className="kicker">Dispatch · Madrid · Spring 2026</p>
+              <h3>A semester of AI in Madrid</h3>
+              <PressFigure slot={slots.madrid} fig="Fig. 9." className="stretch" crop />
+              <p>
+                Perdices swapped Upper Changi for Madrid from January to May 2026, studying Computer Science and Artificial Intelligence on exchange with IE University. His Spanish is still beginner level.
+              </p>
+            </article>
             <div className="campus-side">
               <aside className="timetable">
                 <h3 className="col-head">On the timetable</h3>
@@ -541,7 +543,7 @@ export default function Home() {
               <p className="kicker">The editor&rsquo;s view</p>
               <h3>Why an engineer should read history</h3>
               <p className="dropcap small">
-                Who gains from a new technology depends on who already holds power. The essays opposite keep coming back to that idea. So does the best software Perdices has worked on, which started with the people who would use it.
+                Who gains from a new technology depends on who already holds power. The essays opposite range from a crime-prediction system to the Opium War. The best software Perdices has worked on started with the people who would use it.
               </p>
               <figure className="quad">
                 <p className="chart-title">Four kinds of power</p>
@@ -560,11 +562,6 @@ export default function Home() {
                   each: which one does a new technology hand to whom?
                 </figcaption>
               </figure>
-              <blockquote className="pull op-pull">
-                &ldquo;Understanding shows in explaining why and answering &lsquo;what if&rsquo; questions, not in scores
-                alone.&rdquo;
-                <span className="pull-credit">From the Oracle Cop report, Philosophy of AI, 2026</span>
-              </blockquote>
               <figure className="viva">
                 <p className="chart-title">The Ten-Year Series viva</p>
                 <div className="viva-grid" role="table" aria-label="Two students with the same score">
@@ -603,6 +600,11 @@ export default function Home() {
               </aside>
             </article>
             <div className="op-eds">
+              <blockquote className="pull op-pull op-tile">
+                &ldquo;Understanding shows in explaining why and answering &lsquo;what if&rsquo; questions, not in scores
+                alone.&rdquo;
+                <span className="pull-credit">From the Oracle Cop report, Philosophy of AI, 2026</span>
+              </blockquote>
               {essays.map((e) => (
                 <article className="op-ed" key={e.title}>
                   <p className="kicker">{e.kicker}</p>
@@ -632,15 +634,10 @@ export default function Home() {
           <SectionFront letter="F" name="Sports" id="sports-title" title="Sports">
             SUTD volleyball and golf, and two Singapore University Games.
           </SectionFront>
-          <div className="sports-photos">
-            <PressFigure slot={slots.spike} fig="Fig. 11." />
-            <PressFigure slot={slots.team} fig="Fig. 12." />
-            <PressFigure slot={slots.golf} fig="Fig. 13." className="fill golf-photo" />
-          </div>
-          <div className="sports fill-cols">
+          <div className="sports">
             <article className="match">
               <p className="kicker">Volleyball · 2024 to 2025</p>
-              <h3>Perdices named Vice President of SUTD Volleyball</h3>
+              <h3>Eighty turn up, and about forty stay</h3>
               <p>
                 As vice president of the SUTD Volleyball Club, Perdices ran the club&rsquo;s recreational sessions on Tuesdays, Fridays and Sundays, all year round. The intro sessions drew 80 people. About 40 kept coming. He represented SUTD at the 2024 Singapore University Games and staffed the club&rsquo;s booth for the Fifth Row Showcase and Open House. In 2025 he went back to the Games as a player.
               </p>
@@ -650,14 +647,17 @@ export default function Home() {
                 <li><span className="fig-num">40</span><span className="fig-label">or so kept coming after that</span></li>
               </ul>
             </article>
+            <PressFigure slot={slots.spike} fig="Fig. 11." className="tile team-tile" />
+            <PressFigure slot={slots.team} fig="Fig. 12." className="tile team-tile" />
             <article className="match">
               <p className="kicker">Golf · 2025 to now</p>
-              <h3>Perdices made Secretary of SUTD golf group</h3>
+              <h3>Golf secretary keeps his handicap quiet</h3>
               <p>
                 Perdices has been Secretary of SUTD&rsquo;s Golf Interest Group since 2025. He helped manage the club&rsquo;s virtual golf simulator and guided members on their swing and form on the range. He also played in the SIT Golf Tournament. His handicap is not for publication.
               </p>
-              <PressFigure slot={slots.putt} fig="Fig. 14." />
             </article>
+            <PressFigure slot={slots.golf} fig="Fig. 13." className="tile golf-tile" />
+            <PressFigure slot={slots.putt} fig="Fig. 14." className="tile golf-tile" />
             <div className="scoreboard">
               <h3 className="col-head">Leadership standings</h3>
               <table>
@@ -708,12 +708,12 @@ export default function Home() {
         {/* ================= Section G: Arts ================= */}
         <section className="page wrap section" id="arts" aria-labelledby="arts-title" data-page="G1" data-name="Arts">
           <SectionFront letter="G" name="Arts" id="arts-title" title="Arts &amp; Entertainment">
-            Six shows with the SUTD Bands Club, and where they played.
+            Six shows with the SUTD Bands Club between 2023 and 2025.
           </SectionFront>
           <div className="arts fill-cols">
             <article className="review">
               <p className="kicker">Live music · 2023 to 2025</p>
-              <h3>On stage with the SUTD Bands Club</h3>
+              <h3>From Camp Rock to SpringHeads</h3>
               <PressFigure slot={slots.stage} fig="Fig. 15." />
               <p>
                 Perdices played six shows with the Bands Club, from Camp Rock in his first year to SpringHeads 2025.
@@ -765,9 +765,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="research-note">
-                <strong>On the research.</strong> The Best Research Presenter award was for &ldquo;{research.title}.&rdquo; Perdices and Ethan Ong asked whether more screen time means taking longer to fall asleep.
-              </p>
             </div>
             <div className="honours-side">
               <PressFigure slot={slots.recognition} fig="Fig. 17." className="honours-photo" />
@@ -778,6 +775,9 @@ export default function Home() {
                   .map((y) => ({ label: y, value: honors.filter((h) => String(h.year) === y).length }))}
                 caption="Counted from the honours list opposite."
               />
+              <p className="research-note">
+                <strong>On the research.</strong> The Best Research Presenter award was for &ldquo;{research.title}.&rdquo; Perdices and Ethan Ong asked whether more screen time means taking longer to fall asleep.
+              </p>
             </div>
           </div>
 
@@ -811,8 +811,7 @@ export default function Home() {
           <aside className="corrections">
             <h3>Corrections &amp; clarifications</h3>
             <p>
-              The Paper&rsquo;s photographs are back from the darkroom. Campus photographs appear courtesy of the schools
-              pictured.
+              The Paper&rsquo;s photographs are back from the darkroom. Campus photographs appear courtesy of the schools pictured, apart from the public-domain IE Tower.
             </p>
             <p>
               The Sports pages gave Perdices&rsquo; golf handicap as &ldquo;not for publication.&rdquo; The Paper has checked. It is still not for publication.
