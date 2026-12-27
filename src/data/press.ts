@@ -10,6 +10,8 @@ export type PhotoSlot = {
   credit?: string;
   /** CSS object-position for the crop, e.g. "50% 30%". */
   focus?: string;
+  /** Pixel size of the photo, so it prints uncropped. */
+  size?: [number, number];
 };
 
 export const slots = {
@@ -19,6 +21,7 @@ export const slots = {
     caption: "Mariano “Yano” Perdices at the Louvre, Paris.",
     ratio: "portrait",
     src: "/images/press/portrait-louvre.jpg",
+    size: [862, 1149],
     focus: "50% 45%",
   },
   innovfest: {
@@ -27,6 +30,7 @@ export const slots = {
     caption: "Third place at FBSG Innovfest, December 2025. Credit to the whole digital transformation team.",
     ratio: "wide",
     src: "/images/press/innovfest-fbsg.jpg",
+    size: [1280, 1117],
     focus: "50% 45%",
   },
   aboitiz: {
@@ -35,6 +39,7 @@ export const slots = {
     caption: "With the Aboitiz Data Innovation team.",
     ratio: "square",
     src: "/images/press/aboitiz-team.jpg",
+    size: [1280, 853],
     focus: "22% 40%",
   },
   hackathon: {
@@ -49,6 +54,7 @@ export const slots = {
     caption: "Presenting the SELL call on Sembcorp Industries, CFA Institute Research Challenge.",
     ratio: "wide",
     src: "/images/press/cfa-sembcorp.jpg",
+    size: [1280, 720],
     focus: "50% 50%",
   },
   campus: {
@@ -57,6 +63,7 @@ export const slots = {
     caption: "The SUTD campus at Upper Changi. The residences are a short walk from the labs.",
     ratio: "wide",
     src: "/images/press/campus-sutd.jpg",
+    size: [1280, 720],
     credit: "SUTD",
     focus: "50% 60%",
   },
@@ -66,6 +73,7 @@ export const slots = {
     caption: "PAREF Springdale School, Cebu, where he studied from 2010 to 2022.",
     ratio: "wide",
     src: "/images/press/paref-springdale.jpg",
+    size: [1280, 591],
     credit: "PAREF Springdale",
     focus: "55% 50%",
   },
@@ -75,6 +83,7 @@ export const slots = {
     caption: "PSB Academy, Singapore.",
     ratio: "wide",
     src: "/images/press/psb-academy.jpg",
+    size: [1200, 801],
     credit: "PSB Academy",
   },
   houseGuardian: {
@@ -83,6 +92,7 @@ export const slots = {
     caption: "A post-House Guardian meal with Zhi Feng, KY and Fareed.",
     ratio: "wide",
     src: "/images/press/house-guardian-meal.jpg",
+    size: [1280, 766],
     focus: "50% 12%",
   },
   berkeley: {
@@ -91,17 +101,18 @@ export const slots = {
     caption: "Sather Tower over Memorial Glade, UC Berkeley.",
     ratio: "portrait",
     src: "/images/press/berkeley-campanile.jpg",
+    size: [1280, 850],
     credit: "UC Berkeley",
     focus: "46% 50%",
   },
   madrid: {
     shot: "Exchange in Madrid",
     brief: "You in Madrid or on the IE University campus during the exchange.",
-    caption: "IE University, Madrid.",
+    caption: "The IE Tower, IE University’s campus in Madrid.",
     ratio: "portrait",
-    src: "/images/press/ie-madrid.jpg",
-    credit: "IE University",
-    focus: "40% 50%",
+    src: "/images/press/ie-tower.jpg",
+    size: [853, 1280],
+    credit: "Wikimedia Commons, public domain",
   },
   spike: {
     shot: "Volleyball action",
@@ -109,6 +120,7 @@ export const slots = {
     caption: "The SUTD men’s volleyball squad.",
     ratio: "wide",
     src: "/images/press/volleyball-men.jpg",
+    size: [1280, 960],
     focus: "50% 55%",
   },
   team: {
@@ -117,6 +129,7 @@ export const slots = {
     caption: "The SUTD Volleyball Club.",
     ratio: "wide",
     src: "/images/press/volleyball-club.jpg",
+    size: [1280, 720],
     focus: "50% 50%",
   },
   golf: {
@@ -125,6 +138,7 @@ export const slots = {
     caption: "Teeing off from the tee box.",
     ratio: "portrait",
     src: "/images/press/golf-drive.jpg",
+    size: [854, 1280],
     focus: "50% 40%",
   },
   putt: {
@@ -133,6 +147,7 @@ export const slots = {
     caption: "Putting at the SIT Golf Tournament.",
     ratio: "wide",
     src: "/images/press/golf-putt.jpg",
+    size: [854, 1280],
     focus: "50% 45%",
   },
   stage: {
@@ -141,6 +156,7 @@ export const slots = {
     caption: "Mid-set at a Bands Club show.",
     ratio: "portrait",
     src: "/images/press/bands-stage.jpg",
+    size: [1280, 854],
     focus: "62% 40%",
   },
   band: {
@@ -149,6 +165,7 @@ export const slots = {
     caption: "The band after its set at SpringHeads.",
     ratio: "wide",
     src: "/images/press/springheads-band.jpg",
+    size: [1280, 960],
     focus: "50% 45%",
   },
   recognition: {
@@ -157,6 +174,7 @@ export const slots = {
     caption: "Graduation day at PAREF Springdale School, Cebu, 2022.",
     ratio: "portrait",
     src: "/images/press/graduation-paref.jpg",
+    size: [1280, 960],
     focus: "50% 40%",
   },
   outreach: {
@@ -165,6 +183,7 @@ export const slots = {
     caption: "With SUGBU Young Leaders on a relief drive in Cebu.",
     ratio: "wide",
     src: "/images/press/sugbu-relief.jpg",
+    size: [960, 720],
     focus: "50% 75%",
   },
   veil: {
@@ -173,6 +192,7 @@ export const slots = {
     caption: "The cover of Veil of Equality shows the library book that opens onto Khopeskia.",
     ratio: "wide",
     src: "/images/press/veil-cover.jpg",
+    size: [1000, 1000],
     focus: "50% 55%",
     credit: "AI illustration, made with Canva",
   },
@@ -182,6 +202,7 @@ export const slots = {
     caption: "As pictured: the red guitar, on stage at SpringHeads 2025.",
     ratio: "portrait",
     src: "/images/press/guitar-red.jpg",
+    size: [806, 1280],
     focus: "50% 40%",
   },
 } satisfies Record<string, PhotoSlot>;

@@ -422,7 +422,7 @@ export default function Home() {
           <SectionFront letter="D" name="Campus" id="campus-title" title="Campus">
             Five schools in four countries, and what happened when.
           </SectionFront>
-          <PressFigure slot={slots.campus} fig="Fig. 5." className="campus-banner" />
+          <PressFigure slot={slots.campus} fig="Fig. 5." className="campus-banner" crop />
           <div className="campus">
             <div className="campus-list">
               <div className="campus-col">

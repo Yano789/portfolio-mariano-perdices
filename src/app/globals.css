@@ -1252,11 +1252,11 @@ a:hover .continued {
   margin-top: clamp(4rem, 9vw, 6.5rem);
   padding-bottom: 2rem;
 }
-.advert {
+.wanted {
   max-width: 46rem;
   margin: 0 auto;
 }
-.advert-label {
+.wanted-label {
   margin-bottom: 0.4rem;
   font-family: var(--mono);
   font-size: 0.74rem;
@@ -1265,7 +1265,7 @@ a:hover .continued {
   text-align: center;
   color: var(--ink-faint);
 }
-.advert-box {
+.wanted-box {
   padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
   border: 6px double var(--paper);
   outline: 1px solid var(--green);
@@ -1273,7 +1273,7 @@ a:hover .continued {
   color: var(--paper);
   text-align: center;
 }
-.advert-kicker {
+.wanted-kicker {
   font-family: var(--mono);
   font-size: 0.82rem;
   letter-spacing: 0.14em;
@@ -1290,36 +1290,36 @@ a:hover .continued {
   font-weight: 400;
   color: #cfdcc9;
 }
-.advert-rule {
+.wanted-rule {
   margin: 1.1rem 0;
   letter-spacing: 0.6em;
   color: #cfd8c8;
 }
-.advert-box p:not(.advert-kicker):not(.advert-rule):not(.advert-small) {
+.wanted-box p:not(.wanted-kicker):not(.wanted-rule):not(.wanted-small) {
   max-width: 32rem;
   margin: 0 auto;
   font-size: var(--step-1);
   font-style: italic;
   line-height: 1.45;
 }
-.advert-box .btn {
+.wanted-box .btn {
   border-color: var(--paper);
   color: var(--paper);
 }
-.advert-box .btn.primary {
+.wanted-box .btn.primary {
   background: var(--paper);
   color: var(--green);
 }
-.advert-box .btn.primary:hover,
-.advert-box .btn.ghost:hover {
+.wanted-box .btn.primary:hover,
+.wanted-box .btn.ghost:hover {
   background: transparent;
   color: var(--paper);
 }
-.advert-box .btn.ghost:hover {
+.wanted-box .btn.ghost:hover {
   background: var(--paper);
   color: var(--green);
 }
-.advert-small {
+.wanted-small {
   margin-top: 1.25rem;
   font-family: var(--mono);
   font-size: 0.76rem;
@@ -2964,7 +2964,7 @@ html[data-edition="evening"] .comic {
   padding: 1rem;
   background: var(--paper);
 }
-html[data-edition="evening"] .contact .advert-box {
+html[data-edition="evening"] .contact .wanted-box {
   background: #1f3b2e;
   color: var(--ink);
   border-color: var(--paper);
@@ -3003,11 +3003,11 @@ html[data-edition="evening"] .contact .advert-box {
 html[data-edition="evening"] .xw-clues li.is-active button {
   background: #33443a;
 }
-html[data-edition="evening"] .advert-box .btn {
+html[data-edition="evening"] .wanted-box .btn {
   border-color: var(--ink);
   color: var(--ink);
 }
-html[data-edition="evening"] .advert-box .btn.primary {
+html[data-edition="evening"] .wanted-box .btn.primary {
   background: var(--ink);
   color: #1f3b2e;
 }
@@ -5804,4 +5804,21 @@ html {
   width: auto;
   margin-left: 0;
   margin-right: 0;
+}
+
+/* Photos print whole: the frame takes the photo's own shape, never a crop. */
+.press-fig .slot.photo.whole {
+  aspect-ratio: var(--ar) !important;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  flex: none !important;
+}
+.press-fig .slot.photo.whole img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.press-fig:has(> .slot.whole) {
+  flex: none !important;
 }
