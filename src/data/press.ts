@@ -18,7 +18,7 @@ export const slots = {
   headshot: {
     shot: "Headshot",
     brief: "Shoulders up, plain light background, natural light, looking at the camera.",
-    caption: "Mariano “Yano” Perdices at the Louvre, Paris.",
+    caption: "Mariano “Yano” Perdices in the Louvre, Paris.",
     ratio: "portrait",
     src: "/images/press/portrait-louvre.jpg",
     size: [862, 1149],
@@ -27,7 +27,7 @@ export const slots = {
   innovfest: {
     shot: "FUJIFILM Innovfest",
     brief: "You and the team on stage or with the 3rd-place award at FBSG Innovfest, 2025.",
-    caption: "Third place at FBSG Innovfest, December 2025. Credit to the whole digital transformation team.",
+    caption: "Third place, FBSG Innovfest, December 2025. Credit to the whole digital transformation team.",
     ratio: "wide",
     src: "/images/press/innovfest-fbsg.jpg",
     size: [1280, 1117],
@@ -144,7 +144,7 @@ export const slots = {
   putt: {
     shot: "The putt",
     brief: "On the green.",
-    caption: "Putting at the SIT Golf Tournament.",
+    caption: "Putting during the SIT Golf Tournament.",
     ratio: "wide",
     src: "/images/press/golf-putt.jpg",
     size: [854, 1280],
@@ -153,7 +153,7 @@ export const slots = {
   stage: {
     shot: "On stage",
     brief: "You playing guitar under stage lights with the Bands Club.",
-    caption: "Mid-set at a Bands Club show.",
+    caption: "Mid-set during a Bands Club show.",
     ratio: "portrait",
     src: "/images/press/bands-stage.jpg",
     size: [1280, 854],
@@ -162,7 +162,7 @@ export const slots = {
   band: {
     shot: "The band",
     brief: "The whole band after a show, instruments in hand.",
-    caption: "The band after its set at SpringHeads.",
+    caption: "The band after its SpringHeads set.",
     ratio: "wide",
     src: "/images/press/springheads-band.jpg",
     size: [1280, 960],
@@ -171,7 +171,7 @@ export const slots = {
   recognition: {
     shot: "Recognition Day",
     brief: "Your PAREF Springdale Recognition Day or graduation photo, medal on.",
-    caption: "Graduation day at PAREF Springdale School, Cebu, 2022.",
+    caption: "Graduation day, PAREF Springdale School, Cebu, 2022.",
     ratio: "portrait",
     src: "/images/press/graduation-paref.jpg",
     size: [1280, 960],
